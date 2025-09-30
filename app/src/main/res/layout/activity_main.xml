@@ -5,79 +5,166 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    tools:context=".MainActivity"
+    android:background="#6A0000FF">
 
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:text="@string/title"
+        android:textSize="64sp"
+        android:textStyle="bold|italic"
+        android:textColor="#F784FFFF"
 
-    <LinearLayout
+        />
+    <EditText
+        android:id="@+id/e_mail"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#27B085"
-        android:orientation="vertical"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintStart_toStartOf="parent"
+        android:textSize="22sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="32dp"
+        android:hint="@string/hint1"
+        android:background="@color/white"
+        android:inputType="textEmailAddress"
+
+        />
+
+    <EditText
+        android:id="@+id/username"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/e_mail"
+        app:layout_constraintStart_toStartOf="parent"
+        android:textSize="22sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="32dp"
+        android:hint="@string/hint2"
+        android:background="@color/white"
+        android:inputType="text"
+
+        />
+
+    <EditText
+        android:id="@+id/first_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/username"
+        app:layout_constraintStart_toStartOf="parent"
+        android:textSize="22sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="32dp"
+        android:hint="@string/hint3"
+        android:background="@color/white"
+        android:inputType="text"
+
+        />
+
+    <EditText
+        android:id="@+id/last_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/first_name"
+        app:layout_constraintStart_toStartOf="parent"
+        android:textSize="22sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="32dp"
+        android:hint="@string/hint4"
+        android:background="@color/white"
+        android:inputType="text"
+
+        />
+
+    <EditText
+        android:id="@+id/age"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/last_name"
+        app:layout_constraintStart_toStartOf="parent"
+        android:textSize="22sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="32dp"
+        android:hint="@string/hint5"
+        android:background="@color/white"
+        android:inputType="number"
+
+        />
+
+    <Button
+        android:id="@+id/save_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/age"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="32dp"
+        android:layout_marginStart="64dp"
+        android:layout_marginEnd="64dp"
+        android:textSize="32sp"
+        android:padding="32dp"
+        android:text="@string/save_button"
+        android:textAlignment="center"
+
+        />
+
+    <Button
+        android:id="@+id/clear_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/age"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="64dp"
+        android:layout_marginEnd="64dp"
+        android:layout_marginTop="32dp"
+        android:textSize="32sp"
+        android:padding="32dp"
+        android:text="@string/clear_button"
+        android:textAlignment="center"
+
+        />
+
+
+    <TextView
+        android:id="@+id/resultInfo"
+        android:layout_width="367dp"
+        android:layout_height="510dp"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginBottom="32dp"
+        android:background="@color/white"
         android:padding="16dp"
-        >
+        android:textSize="24sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintVertical_bias="0.0"
+        android:visibility="gone"/>
 
-        <EditText
-            android:id="@+id/numberInput"
-            style="@style/Widget.AppCompat.EditText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="32dp"
-            android:fontFamily="sans-serif"
-            android:hint="შეიყვანეთ რიცხვი [1,1000] შუალედიდან"
-            android:inputType="number"
-            android:maxLength="4"
-            android:padding="24dp"
-            android:textAlignment="center"
-            android:textAllCaps="false"
-            android:textSize="16sp"
-            android:textStyle="italic"
-            />
-        <LinearLayout
-            android:layout_height="wrap_content"
-            android:layout_width="match_parent"
-            android:orientation="horizontal"
-            android:gravity="center_horizontal"
-            >
+    <Button
+        android:id="@+id/again_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/resultInfo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="32dp"
+        android:text="@string/again_button"
+        android:textSize="32sp"
+        android:padding="32dp"
+        android:visibility="gone"
 
-            <Button
-                android:id="@+id/convertButton"
-                android:layout_width="191dp"
-                android:layout_height="match_parent"
-                android:layout_marginEnd="16dp"
-                android:padding="12dp"
-                android:text="რიცხვის გარდაქმნა ტექსტად"
-                android:textSize="16sp"
-                android:textStyle="italic"
-
-                />
-
-            <Button
-                android:id="@+id/toggleButton"
-                android:layout_width="176dp"
-                android:layout_height="142dp"
-                android:padding="12dp"
-                android:text="გადართვა ინგლისურ ენაზე(toggle to English)"
-                android:textSize="16sp"
-                android:textStyle="italic"
-                />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/result"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAlignment="center"
-            android:textSize="16sp"
-            android:padding="128dp"
-            android:layout_marginTop="64dp"
-            android:textColor="#000000"
-            android:textStyle="bold"
-            />
-
-    </LinearLayout>
-
-
-
-
+        />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

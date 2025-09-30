@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">homework3</string>
+    <string name="title">Profile Info</string>
+    <string name="hint1">Enter e-mail address</string>
+    <string name="hint2">Enter your username</string>
+    <string name="hint3">Enter your first name</string>
+    <string name="hint4">Enter your last name</string>
+    <string name="hint5">Enter your age</string>
+    <string name="save_button">Save</string>
+    <string name="clear_button">Clear</string>
+    <string name="again_button">Again</string>
+
 </resources>
