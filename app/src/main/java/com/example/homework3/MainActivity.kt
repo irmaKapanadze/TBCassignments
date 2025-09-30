@@ -45,7 +45,7 @@ class MainActivity : AppCompatActivity() {
         }
         val age = binding.age.text.toString()
         val trueAge=age.toIntOrNull()
-        if (trueAge==null||trueAge<=0) {
+        if (trueAge==null||"$trueAge"!=age||trueAge<=0) {
             isRight = false
         }
         if(isRight){
