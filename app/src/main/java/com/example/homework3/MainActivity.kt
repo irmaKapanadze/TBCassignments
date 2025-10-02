@@ -4,78 +4,81 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.homework3.databinding.ActivityMainBinding
 import android.util.Patterns
-import android.view.View
 import android.widget.Toast
 
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
-    private fun setViews(visibility:Int){
-        binding.eMail.visibility=visibility
-        binding.username.visibility=visibility
-        binding.firstName.visibility=visibility
-        binding.lastName.visibility=visibility
-        binding.age.visibility=visibility
-       binding.saveButton.visibility=visibility
-        binding.clearButton.visibility=visibility
-    }
+    val listOfUsers=mutableListOf<UserInfo>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding=ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.saveButton.setOnClickListener{
-           saveFunction()
+        binding.addButton.setOnClickListener {
+            addUser()
+            numberOfUsers()
         }
-        binding.clearButton.setOnLongClickListener{
-            clearFunction()
+        binding.getInfo.setOnClickListener {
+            userInfo()
         }
-        binding.againButton.setOnClickListener{
-            againFunction()
-        }
+        numberOfUsers()
     }
-    private fun saveFunction(){
-        var isRight = true
-        val email = binding.eMail.text.toString()
-        if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            isRight = false
+    private fun addUser(){
+        var isValid=true
+        val fullName=binding.fullName.text.toString().trim()
+        val email=binding.eMail.text.toString().trim()
+        if(fullName.isBlank()){
+            isValid=false
+        } else if(!Patterns.EMAIL_ADDRESS.matcher(email).matches()){
+            isValid=false
         }
-        val username = binding.username.text.toString()
-        if (username.isEmpty() || username.length < 10) {
-            isRight = false
+        if(email.isBlank()){
+            isValid=false
         }
-        val age = binding.age.text.toString()
-        val trueAge=age.toIntOrNull()
-        if (trueAge==null||"$trueAge"!=age||trueAge<=0) {
-            isRight = false
-        }
-        if(isRight){
-         setViews(View.GONE)
-            binding.resultInfo.visibility=View.VISIBLE
-            binding.againButton.visibility=View.VISIBLE
-            binding.resultInfo.text="${binding.eMail.text}\n\n" +
-                    "${binding.username.text}\n\n" +
-                    "${binding.firstName.text} " +
-                    "${binding.lastName.text}\n\n" +
-                    "${trueAge}"
-        } else{
-            Toast.makeText(this,"Invalid information.Try again.",
+        if(isValid){
+           val user=UserInfo(binding.fullName.text.toString(),
+               eMail =binding.eMail.text.toString())
+            val find=listOfUsers.find{
+                it.eMail.equals(email,true)
+            }
+            if(find==null){
+                listOfUsers.add(user)
+            }
+            else{
+                Toast.makeText(this,R.string.email_already_saved,
+                    Toast.LENGTH_LONG).show()
+            }
+        }  else{
+            Toast.makeText(this,R.string.error,
                 Toast.LENGTH_LONG).show()
         }
 
     }
-    private fun clearFunction():Boolean{
-     with(binding){
-         eMail.text?.clear()
-         username.text?.clear()
-         firstName.text?.clear()
-         lastName.text?.clear()
-         age.text?.clear()
-     }
-     return true
+    private fun userInfo() {
+        var isValid = true
+        val findEmail = binding.eMail.text.toString().trim()
+        if (findEmail.isBlank() || !Patterns.EMAIL_ADDRESS.matcher(findEmail).matches()) {
+            isValid = false
+        }
+        if (!isValid) {
+            Toast.makeText(this, R.string.error, Toast.LENGTH_LONG)
+                .show()
+            return
+        } else {
+            val findUser = listOfUsers.find {
+                it.eMail.equals(findEmail, true)
+            }
+            if (findUser == null) {
+                binding.resultInfo.text =getString(R.string.notFound)
+            } else {
+                binding.resultInfo.text=getString(R.string.user_full_info,findUser.fullName,findUser.eMail)
+            }
+        }
+
     }
-    private fun againFunction(){
-     setViews(View.VISIBLE)
-        binding.againButton.visibility=View.GONE
-        binding.resultInfo.visibility=View.GONE
+
+        private fun numberOfUsers() {
+            binding.numberOfUsers.text = getString(R.string.users_num, listOfUsers.size)
+
+        }
     }
-}
