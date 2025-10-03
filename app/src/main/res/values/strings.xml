@@ -1,15 +1,11 @@
 <resources>
     <string name="app_name">homework3</string>
-    <string name="hint1">Enter e-mail address</string>
-    <string name="hint6">Enter your full name</string>
-    <string name="add_button">Add user</string>
-    <string name="get_info_button">Get user info</string>
-    <string name="users_num">Users->%d</string>
-    <string name="notFound">User not found.</string>
-    <string name="email_already_saved">This email has already been saved,try again.</string>
-    <string name="error">Invalid information,try again</string>
-    <string name="user_full_info">\nFull Name: %1$s\n\nE-mail: %2$s</string>
-
+    <string name="enter_anagram">Enter Anagram</string>
+    <string name="save_button">save</string>
+    <string name="clear_button">clear</string>
+    <string name="connect_button">connect and transfer</string>
+    <string name="output_button">output</string>string>
+    <string name="empty_list">list is empty</string>
 
 
 </resources>
