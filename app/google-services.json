@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "90893030831",
+    "project_id": "fire-d-efcb9",
+    "storage_bucket": "fire-d-efcb9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:90893030831:android:d70db2dc5608e49c234b5a",
+        "android_client_info": {
+          "package_name": "com.example.homework3"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjhvHrgyN9OJnUEBSdjABBOp2QGw7EqNM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

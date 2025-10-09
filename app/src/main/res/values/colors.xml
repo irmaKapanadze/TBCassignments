@@ -2,12 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="background1">#4D1D1D1D</color>
-    <color name="price_color">#CAC8C8</color>
-    <color name="background2">#991D1D1D</color>
-    <color name="text_color">#1B1B1B</color>
-    <color name="time_color">#7E7E7E</color>
-    <color name="text2_color">#A5A5A5</color>
-    <color name="text2.2_color">#00000000</color>
-    <color name="hint_color">#FFFFFF</color>
+    <color name="linear_gradient1">#FF00D6</color>
+    <color name="linear_gradient2">#FF4D00</color>
+    <color name="color1">#000000</color>
+    <color name="color2">#FFFFFF</color>
+    <color name="color3">#CC000000</color>
 </resources>
