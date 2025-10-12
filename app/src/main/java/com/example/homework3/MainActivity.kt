@@ -14,11 +14,13 @@ import com.google.firebase.database.DatabaseError
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var database: DatabaseReference
-    private fun clearInput() {
-        binding.firstName.text?.clear()
-        binding.lastName.text?.clear()
-        binding.age.text?.clear()
-        binding.email.text?.clear()
+    fun clearInput() {
+        with(binding) {
+            firstName.text?.clear()
+            lastName.text?.clear()
+            age.text?.clear()
+            email.text?.clear()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
