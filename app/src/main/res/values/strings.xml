@@ -1,19 +1,25 @@
 <resources>
     <string name="app_name">homework3</string>
-    <string name="photo">photo</string>
-    <string name="name1">Pawel Czerwinski</string>
-    <string name="name2">\@pawel_czerwinski</string>
-    <string name="log_in">Log in</string>
-    <string name="register">Register</string>
-    <string name="next">next</string>
-    <string name="sign_up">sign up</string>
-    <string name="content">By signing up, you agree to Photo’s Terms of Service and
-     Privacy Policy.</string>
-    <string name="error">Please fill all of the fields.</string>
-    <string name="error2">Please enter valid e-mail.</string>
-    <string name="success">Log in successful.</string>
-    <string name="error3">This account does not exist.</string>
-    <string name="message">Sign up successful!</string>
-    <string name="error4">Error</string>
+    <string name="first_name_hint">Enter your first name.</string>
+    <string name="last_name_hint">Enter your last name.</string>
+    <string name="age_hint">Enter your age.</string>
+    <string name="email_hint">Enter your e-mail.</string>
+    <string name="add_user_button">Add User</string>
+    <string name="remove_user_button">Remove User</string>
+    <string name="update_user_button">Update User</string>
+    <string name="success">Success</string>
+    <string name="error">Error</string>
+    <string name="user_info">User Info</string>
+    <string name="empty_error">Please fill all fields.</string>
+    <string name="invalid_error">Please enter valid data.</string>
+    <string name="user_added_successfully">User added successfully!</string>
+    <string name="user_not_added">User already exists.</string>
+    <string name="id_error">ID generation problem.</string>
+    <string name="email_empty">Please fill the email field.</string>
+    <string name="removed">User removed successfully.</string>
+    <string name="remove_error">User does not exist.</string>
+    <string name="update_success">User updated successfully.</string>">
+    <string name="update_error">User does not exist.</string>
+    <string name="database_error">Database error.</string>"
 
 </resources>
