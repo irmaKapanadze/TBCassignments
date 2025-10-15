@@ -4,7 +4,7 @@
     <string name="last_name_hint">Enter your last name.</string>
     <string name="age_hint">Enter your age.</string>
     <string name="email_hint">Enter your e-mail.</string>
-    <string name="add_user_button">Add User</string>
+    <string name="add_user">Add User</string>
     <string name="remove_user_button">Remove User</string>
     <string name="update_user_button">Update User</string>
     <string name="success">Success</string>
@@ -19,7 +19,8 @@
     <string name="removed">User removed successfully.</string>
     <string name="remove_error">User does not exist.</string>
     <string name="update_success">User updated successfully.</string>">
-    <string name="update_error">User does not exist.</string>
-    <string name="database_error">Database error.</string>"
+    <string name="update_error">List of the users is empty.</string>
+    <string name="active_count">Active users: %1$s</string>
+    <string name="removed_count">Removed users: %1$s</string>
 
 </resources>
