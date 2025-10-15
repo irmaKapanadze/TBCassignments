@@ -22,5 +22,7 @@
     <string name="update_error">List of the users is empty.</string>
     <string name="active_count">Active users: %1$s</string>
     <string name="removed_count">Removed users: %1$s</string>
+    <string name="find">Find</string>
+    <string name="search_hint">Enter the identification information for search.</string>
 
 </resources>

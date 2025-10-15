@@ -1,111 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/background_image"
-    tools:context=".MainActivity">
+    android:padding="24dp"
+    tools:context="AddUserActivity">
 
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/title"
-        android:layout_width="380dp"
-        android:layout_height="54dp"
-        android:layout_marginTop="32dp"
-        android:fontFamily="@font/comfortaa_regular"
+        android:id="@+id/titleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:text="@string/add_user"
-        android:textFontWeight="900"
-        android:textSize="36sp"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:textSize="20sp"
+        android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginBottom="16dp"/>
 
     <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/first_name"
-        android:layout_width="380dp"
-        android:layout_height="54dp"
-        android:layout_marginTop="22dp"
-        android:backgroundTint="@color/deep_black"
+        android:id="@+id/firstNameInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:hint="@string/first_name_hint"
-        android:inputType="text"
-        android:padding="16dp"
-        android:textSize="22sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/title" />
+        android:inputType="textPersonName"
+        app:layout_constraintTop_toBottomOf="@id/titleText"
+        android:layout_marginTop="16dp"/>
 
     <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/last_name"
-        android:layout_width="380dp"
-        android:layout_height="54dp"
-        android:layout_marginTop="10dp"
-        android:backgroundTint="@color/deep_black"
+        android:id="@+id/lastNameInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:hint="@string/last_name_hint"
-        android:inputType="text"
-        android:padding="16dp"
-        android:textSize="22sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/first_name" />
+        android:inputType="textPersonName"
+        app:layout_constraintTop_toBottomOf="@id/firstNameInput"
+        android:layout_marginTop="8dp"/>
 
     <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/age"
-        android:layout_width="380dp"
-        android:layout_height="54dp"
-        android:layout_marginTop="10dp"
-        android:backgroundTint="@color/deep_black"
-        android:hint="@string/age_hint"
-        android:inputType="number"
-        android:padding="16dp"
-        android:textSize="22sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/last_name" />
+        android:id="@+id/addressInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter your address"
+        android:inputType="textPostalAddress"
+        app:layout_constraintTop_toBottomOf="@id/lastNameInput"
+        android:layout_marginTop="8dp"/>
 
     <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/email"
-        android:layout_width="380dp"
-        android:layout_height="54dp"
-        android:layout_marginTop="10dp"
-        android:backgroundTint="@color/deep_black"
+        android:id="@+id/emailInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:hint="@string/email_hint"
         android:inputType="textEmailAddress"
-        android:padding="16dp"
-        android:textSize="22sp"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/addressInput"
+        android:layout_marginTop="8dp"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/errorText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@android:color/holo_red_dark"
+        android:visibility="gone"
+        android:textSize="12sp"
+        tools:text="Please Enter valid information only"
+        app:layout_constraintTop_toBottomOf="@id/emailInput"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/age" />
+        android:layout_marginTop="4dp"/>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/birthdayInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Birthday date"
+        android:inputType="date"
+        app:layout_constraintTop_toBottomOf="@id/errorText"
+        android:layout_marginTop="8dp"/>
 
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/add_user_button"
-        android:layout_width="350dp"
+        android:id="@+id/saveButton"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="52dp"
-        android:background="@drawable/button_background"
-        android:fontFamily="@font/comfortaa_regular"
-        android:padding="16dp"
         android:text="@string/add_user"
-        android:textFontWeight="900"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/email" />
-
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/remove_user_button"
-        android:layout_width="350dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:background="@drawable/button_background"
-        android:fontFamily="@font/comfortaa_regular"
-        android:padding="16dp"
-        android:text="@string/remove_user_button"
-        android:textFontWeight="900"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_weight="1"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/add_user_button"
-        android:visibility="gone"/>
-
+        android:layout_marginBottom="32dp"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

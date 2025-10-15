@@ -1,122 +1,91 @@
 package com.example.homework3
 
-import android.os.Bundle
-import android.util.Patterns
-import androidx.appcompat.app.AppCompatActivity
-import com.example.homework3.databinding.ActivityMainBinding
 import android.app.Activity
-import androidx.activity.result.contract.ActivityResultContracts
 import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProvider
+import androidx.activity.result.contract.ActivityResultContracts
+import com.example.homework3.databinding.ActivityMainBinding
 
 
 class MainActivity : AppCompatActivity() {
+
     private lateinit var binding: ActivityMainBinding
-    private val addUserLauncher=registerForActivityResult(
+    private lateinit var viewModel: UserViewModel
+
+    private val addUserLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
-            val data: Intent? = result.data
-            val isSuccess = data?.getBooleanExtra(AddUserActivity.ADD_USER_STATUS, false)
-                ?: false
-            val isRemoveSuccess=data?.getBooleanExtra(AddUserActivity.REMOVE_USER_STATUS,false)
-                ?:false
-            if (isSuccess||isRemoveSuccess) {
-                updateCountView()
-                binding.result.text = getString(R.string.success)
-                binding.result.setTextColor(getColor(R.color.green))
-            } else {
-                binding.result.text = getString(R.string.error)
-                binding.result.setTextColor(getColor(R.color.red))
-            }
-        }else {
-            binding.result.text=""
+            Toast.makeText(this, getString(R.string.user_added_successfully), Toast.LENGTH_LONG).show()
         }
+        binding.search.setText("")
     }
-    private fun updateCountView(){
-        with(binding){
-            activeUsersNumber.text=getString(R.string.active_count,
-                DataManager.active_count.toString())
-            removedUsersNumber.text=getString(R.string.removed_count,
-                DataManager.removed_count.toString())
-        }
-    }
-    fun clearInput() {
-        with(binding) {
-            firstName.text?.clear()
-            lastName.text?.clear()
-            age.text?.clear()
-            email.text?.clear()
-        }
-    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        updateCountView()
-        binding.addUserButton.setOnClickListener {
+        viewModel = ViewModelProvider(this).get(UserViewModel::class.java)
+        binding.addButton.visibility = View.GONE
+        binding.messageText.visibility = View.GONE
+        binding.foundUserText.visibility = View.GONE
+
+        binding.searchButton.setOnClickListener {
+            val email = binding.search.text.toString().trim()
+            if (email.isNotBlank()) {
+                viewModel.searchUserByEmail(email)
+            } else {
+                Toast.makeText(this, getString(R.string.error), Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        binding.addButton.setOnClickListener {
             val intent = Intent(this, AddUserActivity::class.java)
             addUserLauncher.launch(intent)
         }
-        binding.removeUserButton.setOnClickListener {
-            if (removeUser()) {
-                updateCountView()
-                binding.result.text = getString(R.string.success)
-                binding.result.setTextColor(getColor(R.color.green))
+
+        viewModel.foundUser.observe(this, Observer { user ->
+            if (user != null) {
+                binding.foundUserText.text = formatUserDetails(user)
+                binding.foundUserText.visibility = View.VISIBLE
+                binding.addButton.visibility = View.GONE
+                binding.messageText.visibility = View.GONE
             } else {
-                binding.result.text = getString(R.string.error)
-                binding.result.setTextColor(getColor(R.color.red))
+                binding.foundUserText.visibility = View.GONE
             }
-        }
+        })
 
-        binding.updateUserButton.setOnClickListener {
-            if (DataManager.userList.isEmpty()) {
-                with(binding) {
-                    root.showSnackBar(getString(R.string.update_error))
-                    result.text = getString(R.string.error)
-                    result.setTextColor(getColor(R.color.red))
-                }
+        viewModel.message.observe(this, Observer { msg ->
+            if (msg == "User not found") {
+                binding.messageText.text = msg
+                binding.messageText.visibility = View.VISIBLE
+                binding.addButton.visibility = View.VISIBLE
+                binding.foundUserText.visibility = View.GONE
+            } else if (msg.isNullOrEmpty()) {
+                binding.messageText.visibility = View.GONE
             } else {
-                val randomIndex = (0 until DataManager.userList.size).random()
-                val userToUpdate = DataManager.userList[randomIndex]
-                val intent = Intent(this, AddUserActivity::class.java).apply {
-                    putExtra("ACTIVITY_KEY", "UPDATE")
-                    putExtra("USER_DATA", userToUpdate)
-                }
-                addUserLauncher.launch(intent)
+                binding.messageText.text = msg
+                binding.messageText.visibility = View.VISIBLE
             }
-        }
-
-
-    }
-    fun removeUser(): Boolean {
-        val email = binding.email.text.toString().trim()
-        if (email.isEmpty()) {
-            binding.root.showSnackBar(getString(R.string.email_empty))
-            return false
-        }
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            binding.root.showSnackBar(getString(R.string.invalid_error))
-            return false
-        }
-        val userToRemove = DataManager.userList.any { user ->
-            user.email.equals(email, true)
-        }
-        if (!userToRemove) {
-            binding.root.showSnackBar(getString(R.string.remove_error))
-            return false
-        } else {
-            DataManager.userList.removeAll { user ->
-                user.email.equals(email, true)
-            }
-            DataManager.removed_count++
-            DataManager.active_count--
-            binding.root.showSnackBar(getString(R.string.removed))
-            clearInput()
-        }
-        return true
+        })
     }
 
+
+    private fun formatUserDetails(user: User): String {
+        return "ID: ${user.id}\n" +
+                "Name: ${user.firstName} ${user.lastName}\n" +
+                "Email: ${user.email}\n" +
+                "Address: ${user.address}\n" +
+                "Birthday (Timestamp): ${user.birthday}"
+    }
 }
+
+
 
 
 

@@ -4,8 +4,12 @@ import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-data class Users(
-    var name: String, var lastName: String, var age: Int,
+data class User(
+    val id: Int,
+    val firstName: String,
+    val lastName: String,
+    val birthday: String,
+    val address: String,
     val email: String
 ): Parcelable
 
