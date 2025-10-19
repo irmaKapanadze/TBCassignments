@@ -7,5 +7,5 @@ import kotlinx.parcelize.Parcelize
 data class Users(
     var name: String, var lastName: String, var age: Int,
     val email: String
-): Parcelable
+) : Parcelable
 

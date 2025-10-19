@@ -14,13 +14,11 @@
     <string name="invalid_error">Please enter valid data.</string>
     <string name="user_added_successfully">User added successfully!</string>
     <string name="user_not_added">User already exists.</string>
-    <string name="id_error">ID generation problem.</string>
     <string name="email_empty">Please fill the email field.</string>
-    <string name="removed">User removed successfully.</string>
+    <string name="removed">User deleted successfully.</string>
     <string name="remove_error">User does not exist.</string>
     <string name="update_success">User updated successfully.</string>">
     <string name="update_error">List of the users is empty.</string>
     <string name="active_count">Active users: %1$s</string>
     <string name="removed_count">Removed users: %1$s</string>
-
 </resources>
