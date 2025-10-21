@@ -6,7 +6,8 @@
     <string name="email_hint">Enter your e-mail.</string>
     <string name="add_user">Add User</string>
     <string name="remove_user_button">Remove User</string>
-    <string name="update_user_button">Update User</string>
+    <string name="user_list_button">User List</string>
+    <string name="update_user">Update User</string>
     <string name="success">Success</string>
     <string name="error">Error</string>
     <string name="user_info">User Info</string>
@@ -21,4 +22,8 @@
     <string name="update_error">List of the users is empty.</string>
     <string name="active_count">Active users: %1$s</string>
     <string name="removed_count">Removed users: %1$s</string>
+    <string name="name">Name: %1$s</string>
+    <string name="lname">Last Name: %1$s</string>
+    <string name="age">Age: %1$s</string>
+    <string name="email">Email: %1$s</string>
 </resources>

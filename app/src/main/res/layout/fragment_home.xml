@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/background_image"
-    tools:context=".HomeFragment">
+    tools:context=".screen.home_fragment.HomeFragment">
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/title"
@@ -22,52 +22,10 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/first_name"
-        android:layout_width="380dp"
-        android:layout_height="54dp"
-        android:layout_marginTop="22dp"
-        android:backgroundTint="@color/deep_black"
-        android:hint="@string/first_name_hint"
-        android:inputType="text"
-        android:padding="16dp"
-        android:textSize="22sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/title" />
-
-    <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/last_name"
-        android:layout_width="380dp"
-        android:layout_height="54dp"
-        android:layout_marginTop="10dp"
-        android:backgroundTint="@color/deep_black"
-        android:hint="@string/last_name_hint"
-        android:inputType="text"
-        android:padding="16dp"
-        android:textSize="22sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/first_name" />
-
-    <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/age"
-        android:layout_width="380dp"
-        android:layout_height="54dp"
-        android:layout_marginTop="10dp"
-        android:backgroundTint="@color/deep_black"
-        android:hint="@string/age_hint"
-        android:inputType="number"
-        android:padding="16dp"
-        android:textSize="22sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/last_name" />
-
-    <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/email"
         android:layout_width="380dp"
         android:layout_height="54dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="50dp"
         android:backgroundTint="@color/deep_black"
         android:hint="@string/email_hint"
         android:inputType="textEmailAddress"
@@ -75,47 +33,45 @@
         android:textSize="22sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/age" />
+        app:layout_constraintTop_toBottomOf="@id/title" />
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/add_user_button"
-        android:layout_width="150dp"
+        android:layout_width="340dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="52dp"
         android:background="@drawable/button_background"
         android:fontFamily="@font/comfortaa_regular"
-        android:padding="16dp"
+        android:padding="8dp"
         android:text="@string/add_user"
         android:textFontWeight="900"
-        app:layout_constraintEnd_toStartOf="@id/remove_user_button"
-        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/email" />
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/remove_user_button"
-        android:layout_width="150dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="52dp"
-        android:background="@drawable/button_background"
-        android:fontFamily="@font/comfortaa_regular"
-        android:padding="16dp"
-        android:text="@string/remove_user_button"
-        android:textFontWeight="900"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_weight="1"
-        app:layout_constraintStart_toEndOf="@id/add_user_button"
-        app:layout_constraintTop_toBottomOf="@id/email" />
-
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/update_user_button"
-        android:layout_width="150dp"
+        android:layout_width="340dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:background="@drawable/button_background"
         android:fontFamily="@font/comfortaa_regular"
-        android:padding="16dp"
-        android:text="@string/update_user_button"
+        android:padding="8dp"
+        android:text="@string/remove_user_button"
+        android:textFontWeight="900"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/add_user_button" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/user_list"
+        android:layout_width="340dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/button_background"
+        android:fontFamily="@font/comfortaa_regular"
+        android:padding="8dp"
+        android:text="@string/user_list_button"
         android:textFontWeight="900"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -125,20 +81,20 @@
         android:id="@+id/result"
         android:layout_width="380dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="32dp"
         android:fontFamily="@font/comfortaa_regular"
         android:padding="16dp"
         android:textFontWeight="900"
         android:textSize="30sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/update_user_button" />
+        app:layout_constraintTop_toBottomOf="@id/user_list" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/active_users_number"
         android:layout_width="380dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="20dp"
         android:fontFamily="@font/comfortaa_regular"
         android:padding="5dp"
         android:textSize="22sp"
@@ -150,7 +106,7 @@
         android:id="@+id/removed_users_number"
         android:layout_width="380dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="20dp"
         android:fontFamily="@font/comfortaa_regular"
         android:padding="5dp"
         android:textFontWeight="400"
