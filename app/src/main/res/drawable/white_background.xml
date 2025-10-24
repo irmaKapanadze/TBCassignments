@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:size="http://schemas.android.com/aapt"
+    android:shape="rectangle">
+    <size
+        android:width="150dp"
+        android:height="210dp" />
+    <corners
+        android:radius="25dp" />
+    <solid
+        android:color="@color/mask_background"
+        />
+
+
+</shape>

@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
-    <color name="deep_black">#111111</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="transparent">#00000000</color>
     <color name="red">#FFFF0000</color>
     <color name="green">#00FF00</color>
+    <color name="transparent">#00000000</color>
+    <color name="linear_gradient_start_color">#22343C</color>
+    <color name="linear_gradient_end_color">#1F2E35</color>
+    <color name="mask_background">#EDF1FA</color>
+    <color name="oval_color">#FFFFFF</color>
+    <color name="text_color1">#96A7AF</color>
+    <color name="category_background">#30444E</color>
+    <color name="all_category_background">#3ED598</color>
 </resources>
