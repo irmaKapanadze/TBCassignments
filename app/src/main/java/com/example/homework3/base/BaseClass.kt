@@ -11,7 +11,6 @@ abstract class BaseClass<VB : ViewBinding>(private val inflate: (LayoutInflater,
     Fragment() {
     private var _binding: VB? = null
     protected val binding get() = _binding!!
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,

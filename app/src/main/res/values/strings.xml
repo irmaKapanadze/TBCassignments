@@ -1,13 +1,19 @@
 <resources>
     <string name="app_name">homework3</string>
-    <string name="suit">Belt suit blazer</string>
-    <string name="price">$120</string>
-    <string name="all_category">All</string>
-    <string name="camping_category">Camping</string>
-    <string name="party_category">Party</string>
-    <string name="category1">Category1</string>
-    <string name="category2">Category2</string>
-    <string name="category3">Category3</string>
-    <string name="camping_symbol">🏕</string>
-    <string name="party_symbol">🎉</string>"
+    <string name="send">send to</string>
+    <string name="office">My Office</string>
+    <string name="home">My Home</string>
+    <string name="office_address">SBI Building, street 3, Software Park</string>
+    <string name="home_address">SBI Building, street 3, Software Park</string>
+    <string name="edit"><u>Edit</u></string>
+    <string name="title">Delivery address</string>
+    <string name="add_address">Add new address</string>
+    <string name="add_address_hint">Enter your address</string>
+    <string name="general_address">Enter what you want to call this address</string>
+    <string name="edit_address">Edit address</string>
+    <string name="invalid_error">Invalid input</string>
+    <string name="add_error">Such address already exists.</string>
+    <string name="edit_error">Such address does not exist.</string>
+    <string name="add_successful">Address added successfully</string>
+    <string name="edit_successful">Address edited successfully"</string>
 </resources>

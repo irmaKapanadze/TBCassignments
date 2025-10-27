@@ -5,11 +5,8 @@
     <color name="red">#FFFF0000</color>
     <color name="green">#00FF00</color>
     <color name="transparent">#00000000</color>
-    <color name="linear_gradient_start_color">#22343C</color>
-    <color name="linear_gradient_end_color">#1F2E35</color>
-    <color name="mask_background">#EDF1FA</color>
-    <color name="oval_color">#FFFFFF</color>
-    <color name="text_color1">#96A7AF</color>
-    <color name="category_background">#30444E</color>
-    <color name="all_category_background">#3ED598</color>
+    <color name="list_item_borders_color">#F4F4F4</color>
+    <color name="send_color">#23262F</color>
+    <color name="neutrals">#777E90</color>
+    <color name="edit_button_color">#F80000</color>
 </resources>
