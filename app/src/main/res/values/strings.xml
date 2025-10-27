@@ -16,4 +16,6 @@
     <string name="edit_error">Such address does not exist.</string>
     <string name="add_successful">Address added successfully</string>
     <string name="edit_successful">Address edited successfully"</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
