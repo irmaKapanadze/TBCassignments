@@ -21,7 +21,7 @@ class GameFragment : BaseClass<FragmentGameBinding>(FragmentGameBinding::inflate
 
     override fun bind() {
         setUpRecyclerView()
-        restartGame()
+        initializeBoard()
     }
 
     private fun setUpRecyclerView() {
@@ -34,8 +34,8 @@ class GameFragment : BaseClass<FragmentGameBinding>(FragmentGameBinding::inflate
             setHasFixedSize(true)
         }
     }
-    private fun restartGame(){
-        currentPlayer=ItemType.X
+    private fun initializeBoard(){
+
         val cellCount=boardSize*boardSize
         val initialBoard=List(cellCount){index->GameItem(index,ItemType.EMPTY)}
         gameAdapter.submitList(initialBoard)

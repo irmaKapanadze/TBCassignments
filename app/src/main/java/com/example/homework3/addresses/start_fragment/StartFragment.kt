@@ -12,22 +12,21 @@ class StartFragment : BaseClass<FragmentStartBinding>(FragmentStartBinding::infl
 
     override fun listeners() {
         binding.addUserButton.setOnClickListener {
-            findNavController().navigate(R.id.action_startFragment_to_gameFragment)
+            handleStartGameClick()
         }
     }
 
     override fun bind() {
     }
     private fun handleStartGameClick() {
-        val boardSizeInput = binding.boardsizeInput.toString()
-
+        val boardSizeInput = binding.boardsizeInput.text.toString()
         if (boardSizeInput.isEmpty()) {
             showSnackBar("Empty input")
             return
         }
         val boardSize = boardSizeInput.toIntOrNull()
 
-        if (boardSize == null || boardSize !in 9 until 26) {
+        if (boardSize == null || boardSize !in 3 until 6) {
            showSnackBar("invalid board size")
             return
         }

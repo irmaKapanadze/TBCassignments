@@ -17,7 +17,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toTopOf="@id/add_user_button"
         android:inputType="number"
-        android:hint="Enter the board size(9-25)"
+        android:hint="Enter the board size(3-5)"
         />
 
     <androidx.appcompat.widget.AppCompatButton
