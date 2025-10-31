@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:padding="32dp"
+    android:background="@color/white">
+ <androidx.appcompat.widget.AppCompatTextView
+     android:id="@+id/title"
+     android:layout_width="wrap_content"
+     android:layout_height="wrap_content"
+     android:textSize="24sp"
+     android:fontFamily="@font/productsans_medium"
+     android:textFontWeight="500"
+     android:text="@string/order_specific"
+     app:layout_constraintStart_toStartOf="parent"
+     app:layout_constraintEnd_toEndOf="parent"
+     app:layout_constraintTop_toTopOf="parent"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tracking_num"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:fontFamily="@font/productsans_regular"
+        android:textFontWeight="400"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        android:text="@string/tracking_num"
+        android:layout_marginTop="24dp" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tracking_num_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="96dp"
+        android:fontFamily="@font/productsans_regular"
+        android:text="@string/tracking_num_val"
+        android:textAllCaps="true"
+        android:textFontWeight="400"
+        android:textSize="18sp"
+        app:layout_constraintStart_toEndOf="@id/tracking_num"
+        app:layout_constraintTop_toTopOf="@id/tracking_num" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/quantity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/quantity"
+        android:textSize="18sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tracking_num"
+        android:layout_marginTop="24dp"
+        android:fontFamily="@font/productsans_regular"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/quantity_val"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="160dp"
+        android:fontFamily="@font/productsans_regular"
+        android:textSize="18sp"
+        app:layout_constraintStart_toEndOf="@id/quantity"
+        app:layout_constraintTop_toTopOf="@id/quantity" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/subtotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/quantity"
+        android:layout_marginTop="24dp"
+        android:text="@string/subtotal"
+        android:fontFamily="@font/productsans_regular"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/subtotal_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="160dp"
+        android:fontFamily="@font/productsans_regular"
+        android:text="@string/subtotal_val"
+        android:textSize="18sp"
+        app:layout_constraintStart_toEndOf="@id/subtotal"
+        app:layout_constraintTop_toTopOf="@id/subtotal" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+       android:id="@+id/date"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="@string/date"
+      android:textSize="18sp"
+      android:fontFamily="@font/productsans_regular"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/subtotal"
+      android:layout_marginTop="24dp" />
+
+   <androidx.appcompat.widget.AppCompatTextView
+       android:id="@+id/date_value"
+       android:layout_width="wrap_content"
+       android:layout_height="wrap_content"
+       android:layout_marginStart="188dp"
+       android:layout_marginTop="4dp"
+       android:fontFamily="@font/productsans_regular"
+       android:textSize="18sp"
+       app:layout_constraintStart_toEndOf="@id/date"
+       app:layout_constraintTop_toTopOf="@id/date" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/delivered_change"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/canceled_change"
+        app:layout_constraintTop_toTopOf="@id/canceled_change"
+        android:textAllCaps="false"
+        android:text="@string/change_to_delivered"
+
+
+        />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/canceled_change"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="52dp"
+        android:text="@string/change_to_canceled"
+        android:textAllCaps="false"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/delivered_change"
+        app:layout_constraintTop_toBottomOf="@id/date" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

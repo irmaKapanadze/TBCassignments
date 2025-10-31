@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/order_item_layout"
+    android:layout_width="336dp"
+    android:layout_height="182dp"
+    android:layout_gravity="center"
+    android:layout_marginBottom="16dp"
+    android:background="@drawable/order_item_background"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="8dp"
+    app:contentPadding="16dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cardview_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/order_specific"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/productsans_regular"
+            android:letterSpacing="0"
+            android:lineSpacingExtra="0dp"
+            android:lineSpacingMultiplier="1"
+            android:text="@string/order_specific"
+            android:textColor="@color/order_textView_color"
+            android:textFontWeight="700"
+            android:textSize="18sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tracking_num"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/productsans_medium"
+            android:letterSpacing="0"
+            android:lineHeight="20dp"
+            android:text="@string/tracking_num"
+            android:textColor="@color/neutrals"
+            android:textFontWeight="400"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/order_specific" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tracking_num_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="@font/productsans_medium"
+            android:letterSpacing="0"
+            android:lineHeight="20dp"
+            android:text="@string/tracking_num_val"
+            android:textAllCaps="true"
+            android:textColor="@color/black"
+            android:textFontWeight="400"
+            android:textSize="14sp"
+            app:layout_constraintStart_toEndOf="@id/tracking_num"
+            app:layout_constraintTop_toTopOf="@id/tracking_num" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/quantity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/productsans_medium"
+            android:letterSpacing="0"
+            android:lineHeight="20dp"
+            android:text="@string/quantity"
+            android:textColor="@color/neutrals"
+            android:textFontWeight="400"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tracking_num" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/quantity_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:fontFamily="@font/productsans_medium"
+            android:letterSpacing="0"
+            android:lineHeight="20dp"
+            android:textColor="@color/black"
+            android:textFontWeight="400"
+            android:textSize="14sp"
+            app:layout_constraintStart_toEndOf="@id/quantity"
+            app:layout_constraintTop_toTopOf="@id/quantity" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:fontFamily="@font/productsans_medium"
+            android:letterSpacing="0"
+            android:lineHeight="20dp"
+            android:textFontWeight="400"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/quantity"
+            app:layout_constraintVertical_bias="0.692"
+            app:textAllCaps="true" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/productsans_medium"
+            android:letterSpacing="0"
+            android:lineHeight="20dp"
+            android:textColor="@color/neutrals"
+            android:textFontWeight="400"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/subtotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/productsans_medium"
+            android:letterSpacing="0"
+            android:lineHeight="20dp"
+            android:text="@string/subtotal"
+            android:textColor="@color/neutrals"
+            android:textFontWeight="400"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.696"
+            app:layout_constraintStart_toEndOf="@id/quantity_value"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.583" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/subtotal_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:fontFamily="@font/productsans_medium"
+            android:letterSpacing="0"
+            android:text="@string/subtotal_val"
+            android:textColor="@color/neutral2"
+            android:textFontWeight="700"
+            android:textSize="16sp"
+            app:layout_constraintStart_toEndOf="@id/subtotal"
+            app:layout_constraintTop_toTopOf="@id/subtotal" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/details_button"
+            android:layout_width="100dp"
+            android:layout_height="35dp"
+            android:background="@drawable/details_button_background"
+            android:fontFamily="@font/productsans_medium"
+            android:gravity="center"
+            android:hint="@string/details"
+            android:lineHeight="20dp"
+            android:textColorHint="@color/black"
+            android:textFontWeight="400"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>
+
+
+
+

@@ -26,9 +26,14 @@ abstract class BaseClass<VB : ViewBinding>(private val inflate: (LayoutInflater,
         bind()
     }
 
+    override fun onResume() {
+        super.onResume()
+        observeResult()
+    }
+
     abstract fun listeners()
     abstract fun bind()
-
+    abstract fun observeResult()
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

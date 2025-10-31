@@ -5,8 +5,13 @@
     <color name="red">#FFFF0000</color>
     <color name="green">#00FF00</color>
     <color name="transparent">#00000000</color>
-    <color name="list_item_borders_color">#F4F4F4</color>
-    <color name="send_color">#23262F</color>
+    <color name="order_item_border_color">#F9F9F9</color>
+    <color name="order_textView_color">#141416</color>
     <color name="neutrals">#777E90</color>
-    <color name="edit_button_color">#F80000</color>
+    <color name="pending_status_color">#CF6212</color>
+    <color name="delivered_status_color">#009254</color>
+    <color name="cancelled_status_color">#C50000</color>
+    <color name="neutral2">#141416</color>
+    <color name="filter_item_color">#43484B</color>
+
 </resources>

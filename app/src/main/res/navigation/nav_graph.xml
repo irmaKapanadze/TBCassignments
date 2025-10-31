@@ -5,24 +5,31 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/startFragment">
     <fragment
-        android:id="@+id/gameFragment"
-        android:name="com.example.homework3.addresses.add_user_fragment.GameFragment"
-        android:label="fragment_game"
-        tools:layout="@layout/fragment_game" >
-        <argument
-            android:name="boardSize"
-            app:argType="integer"
-            android:defaultValue="3"/>
-    </fragment>
-
-    <fragment
         android:id="@+id/startFragment"
-        android:name="com.example.homework3.addresses.start_fragment.StartFragment"
+        android:name="com.example.homework3.orders.start_fragment.StartFragment"
         android:label="fragment_start"
         tools:layout="@layout/fragment_start" >
+        <argument
+            android:name="success"
+            app:argType="boolean"
+            android:defaultValue="false" />
         <action
-            android:id="@+id/action_startFragment_to_gameFragment"
-            app:destination="@id/gameFragment" />
+            android:id="@+id/action_startFragment_to_detailsFragment"
+            app:destination="@id/detailsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/detailsFragment"
+        android:name="com.example.homework3.orders.details_fragment.DetailsFragment"
+        android:label="DetailsFragment"
+        tools:layout="@layout/fragment_details">
+        <argument
+            android:name="objectToUpdate"
+            app:argType="string"
+            app:nullable="true"
+             />
+        <action
+            android:id="@+id/action_detailsFragment_to_startFragment"
+            app:destination="@id/startFragment" />
     </fragment>
 </navigation>
 
