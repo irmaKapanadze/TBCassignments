@@ -6,4 +6,10 @@
     </style>
 
     <style name="Theme.Homework3" parent="Base.Theme.Homework3" />
+
+    <style name="RatingBarTheme" parent="Theme.AppCompat">
+        <item name="colorControlNormal">@android:color/white</item>
+        <item name="colorControlActivated">@android:color/white</item>
+    </style>
+
 </resources>
