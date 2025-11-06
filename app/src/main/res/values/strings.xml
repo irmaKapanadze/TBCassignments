@@ -1,20 +1,6 @@
 <resources>
     <string name="app_name">homework3</string>
-    <string name="title">My Orders</string>
-    <string name="color_quantity">%1$s | Quantity=%2$d</string>
-    <string name="price">$%1$d</string>
-    <string name="button_text">Leave a review</string>
-    <string name="buy_button">Buy again</string>
-    <string name="vase">vase</string>
-    <string name="chair">chair</string>
-    <string name="gold">Gold</string>
-    <string name="pink">Pink</string>
-    <string name="white">white</string>
-    <string name="brown">Brown</string>
-    <string name="active">Active</string>
-    <string name="completed">Completed</string>
-    <string name="question">How is your order?</string>
-    <string name="request">Please,give us your rating &amp; also your review...</string>
-    <string name="cancel_button">Cancel</string>
-    <string name="submit_button">Submit</string>
+    <string name="admin">Admin</string>
+    <string name="online">Online</string>
+    <string name="input_hint">Type your messages here</string>
 </resources>
