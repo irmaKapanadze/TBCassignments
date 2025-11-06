@@ -1,0 +1,20 @@
+[
+  {
+    "cardNumber": 1234567890123456,
+    "cardHolderName": "John Brown",
+    "date": "05/27",
+    "type": "VISA"
+  },
+  {
+    "cardNumber": 5674234587346743,
+    "cardHolderName": "Sara Brown",
+    "date": "05/29",
+    "type": "MASTERCARD"
+  },
+  {
+    "cardNumber": 8763937513259636,
+    "cardHolderName": "Dan Brown",
+    "date": "06/27",
+    "type": "VISA"
+  }
+]
