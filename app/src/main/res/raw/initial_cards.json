@@ -1,20 +1,64 @@
 [
+  [
   {
-    "cardNumber": 1234567890123456,
-    "cardHolderName": "John Brown",
-    "date": "05/27",
-    "type": "VISA"
+    "field_Id": 1,
+    "hint": "Username",
+    "field_type": "INPUT",
+    "keyboard": "text",
+    "required": false,
+    "is_active": false,
+    "icon": "https://jemala.png"
   },
   {
-    "cardNumber": 5674234587346743,
-    "cardHolderName": "Sara Brown",
-    "date": "05/29",
-    "type": "MASTERCARD"
-  },
-  {
-    "cardNumber": 8763937513259636,
-    "cardHolderName": "Dan Brown",
-    "date": "06/27",
-    "type": "VISA"
-  }
+    "field_Id": 2,
+    "hint": "Email",
+    "field_type": "INPUT",
+    "keyboard": "text",
+    "required": true,
+    "is_active": true,
+    "icon": "https://jemala.png"
+  },{
+  "field_Id": 3,
+  "hint": "phone",
+  "field_type": "INPUT",
+  "keyboard": "number",
+  "required": true,
+  "is_active": false,
+  "icon": "https://jemala.png"
+}
+],
+[
+{
+  "field_Id": 4,
+  "hint": "FullName",
+  "field_type": "INPUT",
+  "keyboard": "text",
+  "required": true,
+  "is_active": true,
+  "icon": "https://jemala.png"
+},{
+  "field_Id": 14,
+  "hint": "Jemali",
+  "field_type": "INPUT",
+  "keyboard": "text",
+  "required": false,
+  "is_active": true,
+  "icon": "https://jemala.png"
+},{
+  "field_Id": 89,
+  "hint": "Birthday",
+  "field_type": "CHOOSER",
+  "keyboard": "text",
+  "required": false,
+  "is_active": true,
+  "icon": "https://jemala.png"
+},{
+  "field_Id":898,
+  "hint":"Gender",
+  "field_type":"CHOOSER",
+  "keyboard": "text",
+  "required":false,
+  "is_active":true,
+  "icon":"https://jemala.png"}
+  ]
 ]

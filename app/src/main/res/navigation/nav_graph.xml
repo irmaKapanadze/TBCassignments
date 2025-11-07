@@ -9,7 +9,7 @@
 
     <fragment
         android:id="@+id/messagesFragment"
-        android:name="com.example.homework3.cards.cardsFragment.CardsFragment"
+        android:name="com.example.homework3.cards.infoFragment.PersonalInfoFragment"
         android:label="MessagesFragment" >
         <action
             android:id="@+id/action_messagesFragment_to_addNewCardFragment"
@@ -17,7 +17,7 @@
     </fragment>
     <fragment
         android:id="@+id/addNewCardFragment"
-        android:name="com.example.homework3.cards.cardsFragment.AddNewCardFragment"
+        android:name="com.example.homework3.cards.infoFragment.AddNewCardFragment"
         android:label="fragment_add_new_card"
         tools:layout="@layout/fragment_add_new_card" >
         <action

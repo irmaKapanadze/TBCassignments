@@ -8,101 +8,62 @@
     android:paddingHorizontal="30dp"
     android:paddingVertical="40dp">
 
-    <androidx.cardview.widget.CardView
-        android:id="@+id/back_button"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:background="@drawable/back_button_background"
-        app:cardCornerRadius="20dp"
-        app:cardElevation="2dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
 
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/back_button_arrow"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:src="@drawable/frame_361" />
-    </androidx.cardview.widget.CardView>
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/touch_id_svgrepo_com"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
         android:layout_marginTop="4dp"
         android:fontFamily="@font/product_sans_regular"
         android:gravity="center"
-        android:text="@string/payment"
+        android:text="@string/title"
+        android:textAllCaps="true"
         android:textFontWeight="700"
         android:textSize="18sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@id/icon"
         app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/card_management"
+        android:id="@+id/register"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="40dp"
-        android:fontFamily="@font/product_sans_regular"
-        android:text="@string/card_managment"
-        android:textFontWeight="700"
+        android:fontFamily="@font/mulish_variable_font_wght"
+        android:text="@string/register"
+        android:textColor="@color/blue"
+        android:textFontWeight="400"
         android:textSize="18sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/back_button" />
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/add_plus_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/product_sans_regular"
-        android:text="@string/add_new"
-        android:textColor="@color/red"
-        android:textFontWeight="700"
-        android:textSize="14sp"
-        app:layout_constraintBottom_toBottomOf="@id/card_management"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/card_list"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/card_management" />
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/checkout"
+        android:id="@+id/common_recycler"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="20dp"
+        app:layout_constraintBottom_toTopOf="@id/register_plus"
+        app:layout_constraintTop_toBottomOf="@id/title" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/register_plus"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="60dp"
-        android:fontFamily="@font/product_sans_medium"
-        android:gravity="center_vertical"
-        android:letterSpacing="-0.01"
-        android:text="@string/check_out"
-        android:textFontWeight="400"
-        android:textSize="12sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/card_list" />
-
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/visa_card"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="60dp"
-        android:src="@drawable/method_visa"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/checkout" />
-
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/mastercard"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:src="@drawable/method_mastercard"
-        app:layout_constraintStart_toEndOf="@id/visa_card"
-        app:layout_constraintTop_toTopOf="@id/visa_card" />
+        android:background="@drawable/add_button_background"
+        android:backgroundTint="@color/blue"
+        android:text="@string/register_plus"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
