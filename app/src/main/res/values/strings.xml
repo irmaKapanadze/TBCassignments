@@ -1,6 +1,13 @@
 <resources>
     <string name="app_name">homework3</string>
     <string name="title">e auth</string>
-    <string name="register"><u>Register</u></string>
-    <string name="register_plus">Register+</string>
+    <string name="register">Register</string>
+    <string name="register_success">register was successful</string>
+    <string name="empty_input">field %1$s is empty</string>
+    <string name="email">Email</string>>
+    <string name="welcome">Welcome</string>
+    <string name="login">Login</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="invalid_inputs">Invalid inputs.Log in failed!</string>
 </resources>
