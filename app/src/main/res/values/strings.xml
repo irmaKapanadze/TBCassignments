@@ -3,6 +3,7 @@
     <string name="title">e auth</string>
     <string name="register">Register</string>
     <string name="register_success">register was successful</string>
+    <string name="register_fail">register failed at %1$d %2$s</string>
     <string name="empty_input">field %1$s is empty</string>
     <string name="email">Email</string>>
     <string name="welcome">Welcome</string>
@@ -10,4 +11,8 @@
     <string name="username">Username</string>
     <string name="password">Password</string>
     <string name="invalid_inputs">Invalid inputs.Log in failed!</string>
+    <string name="no_token">No token</string>
+    <string name="one_and_only_email">eve.holt@reqres.in</string>
+    <string name="log_in_success">Login successful! Token: %1$s</string>
+    <string name="log_in_failed">Login failed at %1$d</string>
 </resources>

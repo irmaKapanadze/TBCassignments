@@ -8,6 +8,7 @@ import com.example.homework3.AuthRepository
 import com.example.homework3.AuthViewModelFactory
 import androidx.lifecycle.ViewModelProvider
 import com.example.homework3.RetrofitInstance
+import com.example.homework3.R
 
 
 class LogInFragment : BaseFragment<FragmentLogInBinding>(FragmentLogInBinding::inflate) {
@@ -22,9 +23,9 @@ class LogInFragment : BaseFragment<FragmentLogInBinding>(FragmentLogInBinding::i
     override fun observes() {
         viewModel.loginResponse.observe(viewLifecycleOwner) { response ->
             if (response.isSuccessful) {
-                binding.root.showSnackbar("Login successful! Token: ${response.body()?.token}")
+                binding.root.showSnackbar(getString(R.string.log_in_success,response.body()?.token))
             } else {
-                binding.root.showSnackbar("Login failed: ${response.code()}")
+                binding.root.showSnackbar(getString(R.string.log_in_failed,response.code()))
             }
         }
     }
@@ -35,7 +36,7 @@ class LogInFragment : BaseFragment<FragmentLogInBinding>(FragmentLogInBinding::i
             val password = binding.passwordInput.text.toString()
 
             if (email.isEmpty() || password.isEmpty()) {
-                binding.root.showSnackbar("Fields cannot be empty!")
+                binding.root.showSnackbar(getString(R.string.invalid_inputs))
                 return@setOnClickListener
             }
 

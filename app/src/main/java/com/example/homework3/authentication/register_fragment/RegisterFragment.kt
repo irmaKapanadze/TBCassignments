@@ -23,12 +23,12 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(FragmentRegisterB
     override fun observes() {
         viewModel.registerResponse.observe(viewLifecycleOwner) { response ->
             if (response.isSuccessful) {
-                val token = response.body()?.token ?: "No token"
-                binding.root.showSnackbar("Register successful!")
+                val token = response.body()?.token ?: getString(R.string.no_token)
+                binding.root.showSnackbar(getString(R.string.register_success))
                 findNavController().navigate(R.id.action_registerFragment_to_logInFragment)
             } else {
                 val errorMsg = response.errorBody()?.string()
-                binding.root.showSnackbar("Register failed: ${response.code()} $errorMsg")
+                binding.root.showSnackbar(getString(R.string.register_fail,response.code(),errorMsg))
             }
         }
     }
@@ -38,7 +38,7 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(FragmentRegisterB
             val email = emailInput.text.toString().trim()
             val username=usernameInput.text.toString().trim()
             val password = passwordInput.text.toString().trim()
-            if(email.isEmpty()||email!="eve.holt@reqres.in"||password.isEmpty()||username.isEmpty()){
+            if(email.isEmpty()||email!=getString(R.string.one_and_only_email)||password.isEmpty()||username.isEmpty()){
                 binding.root.showSnackbar(getString(R.string.invalid_inputs))
                 return@setOnClickListener
             } else {
