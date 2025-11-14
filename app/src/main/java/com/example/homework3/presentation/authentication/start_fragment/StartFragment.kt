@@ -1,10 +1,9 @@
-package com.example.homework3.authentication.start_fragment
+package com.example.homework3.presentation.authentication.start_fragment
 
-import com.example.homework3.base.BaseFragment
-import com.example.homework3.databinding.FragmentStartBinding
 import androidx.navigation.fragment.findNavController
 import com.example.homework3.R
-
+import com.example.homework3.databinding.FragmentStartBinding
+import com.example.homework3.presentation.common.BaseFragment
 
 class StartFragment : BaseFragment<FragmentStartBinding>(FragmentStartBinding::inflate) {
     override fun bind() {

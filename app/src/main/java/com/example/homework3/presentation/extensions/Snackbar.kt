@@ -1,4 +1,4 @@
-package com.example.homework3.extensions
+package com.example.homework3.presentation.extensions
 
 import android.view.View
 import com.google.android.material.snackbar.Snackbar

@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".authentication.start_fragment.StartFragment"
+    tools:context=".presentation.authentication.start_fragment.StartFragment"
     android:background="@color/white"
     android:id="@+id/start_fragment_layout">
     <androidx.appcompat.widget.AppCompatImageView
