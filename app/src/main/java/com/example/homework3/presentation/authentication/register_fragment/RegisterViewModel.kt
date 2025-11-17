@@ -2,45 +2,47 @@ package com.example.homework3.presentation.authentication.register_fragment
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homework3.data.HttpClient
-import com.example.homework3.data.auth.models.RequestRegisterDto
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import com.example.homework3.data.network.RegisterRepository
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 
-class RegistrationViewModel : ViewModel() {
+class RegistrationViewModel(private val registerRepository: RegisterRepository) : ViewModel() {
+    sealed class RegisterResultState {
+        object Loading : RegisterResultState()
+        data class Success(val email: String) : RegisterResultState()
+        data class Error(val message: String) : RegisterResultState()
+    }
 
-    private val registrationService = HttpClient.registrationService
-    private val _isLoading = MutableStateFlow(false)
-    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
-    private val _isSuccess = MutableStateFlow(false)
-    val isSuccess: StateFlow<Boolean> = _isSuccess.asStateFlow()
-    private val _errorMessage = MutableStateFlow<String?>(null)
-    val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
+    private val _registerEvent = MutableSharedFlow<RegisterResultState>()
+    val registerEvent = _registerEvent.asSharedFlow()
 
-    fun register(email: String, password: String) {
-        if (_isLoading.value) return
-        _errorMessage.value = null
-        _isSuccess.value = false
-        _isLoading.value = true
+    private val _navigateToLogin = MutableSharedFlow<Unit>()
+    val navigateToLogin = _navigateToLogin.asSharedFlow()
 
-        viewModelScope.launch {
-            try {
-                val registrationDto = RequestRegisterDto(email = email, password = password)
-                val response = registrationService.register(registrationDto)
-                if (response.isSuccessful) {
-                    _isSuccess.value = true
-
-                } else {
-                    val errorBody = response.errorBody()?.string() ?: "Unknown server error"
-                    _errorMessage.value = "registration failed: $errorBody"
-                }
-            } catch (e: Exception) {
-                _errorMessage.value = "Network connection error: ${e.message}"
-            } finally {
-                _isLoading.value = false
+    fun register(email: String, password: String, repeatPassword: String) {
+        if (password != repeatPassword) {
+            viewModelScope.launch {
+                _registerEvent.emit(RegisterResultState.Error("Passwords do not match"))
             }
+            return
+        }
+        viewModelScope.launch {
+            registerRepository.register(email, password)
+                .collect { result ->
+                    when (result) {
+                        is RegisterRepository.RegisterResult.Loading -> {
+                            _registerEvent.emit(RegisterResultState.Loading)
+                        }
+                        is RegisterRepository.RegisterResult.Success -> {
+                            _registerEvent.emit(RegisterResultState.Success(result.email))
+                            _navigateToLogin.emit(Unit)
+                        }
+                        is RegisterRepository.RegisterResult.Error -> {
+                            _registerEvent.emit(RegisterResultState.Error(result.message))
+                        }
+                    }
+                }
         }
     }
 }

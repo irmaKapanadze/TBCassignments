@@ -6,54 +6,67 @@ import com.example.homework3.presentation.extensions.showSnackbar
 import com.example.homework3.R
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.launch
-import androidx.lifecycle.repeatOnLifecycle
-import androidx.lifecycle.Lifecycle
+import kotlinx.coroutines.flow.launchIn
+import androidx.fragment.app.setFragmentResult
 import androidx.navigation.fragment.findNavController
+import androidx.core.os.bundleOf
+import com.example.homework3.data.auth.storage.AuthDataStore
+import kotlinx.coroutines.flow.onEach
 
 class RegisterFragment : BaseFragment<FragmentRegisterBinding>(FragmentRegisterBinding::inflate) {
-    private val viewModel: RegistrationViewModel by viewModels()
+
+    private val viewModel: RegistrationViewModel by viewModels {
+        object : androidx.lifecycle.ViewModelProvider.Factory {
+            override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T {
+                if (modelClass.isAssignableFrom(RegistrationViewModel::class.java)) {
+                    val authDataStore = AuthDataStore(requireContext())
+                    val registerRepository = com.example.homework3.data.network.RegisterRepository(authDataStore)
+
+                    @Suppress("UNCHECKED_CAST")
+                    return RegistrationViewModel(registerRepository) as T
+                }
+                throw IllegalArgumentException("Unknown ViewModel class")
+            }
+        }
+    }
+
     override fun bind() {
-        //...
+        // ..
     }
 
     override fun listeners() = with(binding) {
         registerButton.setOnClickListener {
             val email = emailInput.text.toString()
             val password = passwordInput.text.toString()
-            if (email.isBlank() || password.isBlank()) {
-                root.showSnackbar(getString(R.string.empty_input))
-            } else if (email != getString(R.string.one_and_only_email)) {
-                root.showSnackbar(getString(R.string.invalid_inputs))
-            }
-            viewModel.register(email, password)
+            val repeatPassword = passwordInput2.text.toString()
+            viewModel.register(email, password, repeatPassword)
+        }
+
+        backButton.setOnClickListener {
+            findNavController().navigateUp()
         }
     }
 
     override fun observes() {
-        viewLifecycleOwner.lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch {
-                    viewModel.isLoading.collect { isLoading ->
-                        binding.registerButton.isEnabled = !isLoading
-                    }
+        viewModel.registerEvent.onEach { result ->
+            when (result) {
+                is RegistrationViewModel.RegisterResultState.Loading -> {
+                    //...
                 }
-                launch {
-                    viewModel.errorMessage.collect { message ->
-                        if (message != null) {
-                            binding.root.showSnackbar(message)
-                        }
-                    }
+                is RegistrationViewModel.RegisterResultState.Success -> {
+                    setFragmentResult(
+                        "register_result",
+                        bundleOf(
+                            "email" to result.email,
+                            "password" to binding.passwordInput.text.toString()
+                        )
+                    )
+                    findNavController().navigate(R.id.action_registerFragment2_to_logInFragment2)
                 }
-                launch {
-                    viewModel.isSuccess.collect { isSuccess ->
-                        if (isSuccess) {
-                            binding.root.showSnackbar(getString(R.string.register_success))
-                            findNavController().navigate(R.id.action_registerFragment_to_logInFragment)
-                        }
-                    }
+                is RegistrationViewModel.RegisterResultState.Error -> {
+                    binding.root.showSnackbar(result.message)
                 }
             }
-        }
+        }.launchIn(viewLifecycleOwner.lifecycleScope)
     }
 }

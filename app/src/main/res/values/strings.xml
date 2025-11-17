@@ -15,6 +15,10 @@
     <string name="one_and_only_email">eve.holt@reqres.in</string>
     <string name="log_in_success">Login successful! Token: %1$s</string>
     <string name="log_in_failed">Login failed at %1$d</string>
+    <string name="remember">Remember me</string>
+    <string name="repeat">Repeat password</string>
+    <string name="my_profile_info">my profile info</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="log_out">log out</string>
 </resources>

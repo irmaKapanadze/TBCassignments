@@ -8,7 +8,6 @@ import retrofit2.http.Headers
 import retrofit2.http.POST
 
 interface LogInService {
-    @Headers("x-api-key: reqres-free-v1")
     @POST(value="login")
     suspend fun login(
         @Body request: RequestLogInDto

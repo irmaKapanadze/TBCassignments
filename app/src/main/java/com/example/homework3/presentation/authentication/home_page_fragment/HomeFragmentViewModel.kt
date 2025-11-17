@@ -1,22 +1,26 @@
 package com.example.homework3.presentation.authentication.home_page_fragment
 
-import com.example.homework3.data.HttpClient
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homework3.data.auth.storage.AuthDataStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import com.example.homework3.data.auth.models.User
+import com.example.homework3.data.network.UsersRepository
+import kotlinx.coroutines.flow.asStateFlow
+import com.example.homework3.App
 
 class HomeFragmentViewModel:ViewModel(){
-    private val authDataStore = AuthDataStore
-    private val _isLoggedOut = MutableStateFlow(false)
-    val isLoggedOut: StateFlow<Boolean> = _isLoggedOut.asStateFlow()
-    fun logout() {
+    private val repository = UsersRepository(App.retrofitClient.usersService)
+
+    private val _users = MutableStateFlow<List<User>>(emptyList())
+    val users: StateFlow<List<User>> = _users.asStateFlow()
+
+    fun loadUsers() {
         viewModelScope.launch {
-            authDataStore.clearToken()
-            _isLoggedOut.value = true
+            repository.getUsers().collect { userList ->
+                _users.value = userList
+            }
         }
     }
 }
