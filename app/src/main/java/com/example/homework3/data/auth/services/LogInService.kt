@@ -9,7 +9,7 @@ import retrofit2.http.POST
 
 interface LogInService {
     @POST(value="login")
-    suspend fun login(
+    fun login(
         @Body request: RequestLogInDto
     ): Response<ResponseLogInDto>
 }

@@ -25,10 +25,10 @@ class RetrofitClient(context: Context) {
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .client(client).build()
     }
-    val authService: LogInService by lazy{
+    val authService: LogInService by lazy {
         retrofitClient.create(LogInService::class.java)
     }
-    val registrationService: RegisterService by lazy{
+    val registrationService: RegisterService by lazy {
         retrofitClient.create(RegisterService::class.java)
     }
     val usersService: UsersService by lazy {

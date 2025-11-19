@@ -1,34 +1,50 @@
 package com.example.homework3.presentation.authentication.splash_fragment
 
-import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import com.example.homework3.presentation.common.BaseFragment
+import com.example.homework3.databinding.FragmentSplashBinding
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.Lifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.homework3.R
 import com.example.homework3.data.auth.storage.AuthDataStore
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 
-class SplashFragment : Fragment() {
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        return inflater.inflate(R.layout.fragment_splash, container, false)
+class SplashFragment : BaseFragment<FragmentSplashBinding>(FragmentSplashBinding::inflate) {
+    private val viewModel: SplashFragmentViewModel by viewModels()
+    override fun bind() {
+        viewModel.onEvent(
+            SplashEvent.CheckAuthentication(
+                SplashFragmentRepository(
+                    AuthDataStore(
+                        requireContext()
+                    )
+                )
+            )
+        )
     }
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
 
-        lifecycleScope.launch {
-            val token = AuthDataStore(requireContext()).readToken().first()
+    override fun listeners() {
+        //this section not needed
+    }
 
-            if (!token.isNullOrEmpty()) {
-                findNavController().navigate(R.id.action_splashFragment_to_homePageFragment2)
-            } else {
-                findNavController().navigate(R.id.action_splashFragment_to_logInFragment2)
+    override fun observes() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                if (findNavController().currentDestination?.id == R.id.splashFragment) {
+                    viewModel.sideEffect.collect {
+                        when (it) {
+                            is SplashSideEffect.NavigateToHome -> findNavController().navigate(
+                                SplashFragmentDirections.actionSplashFragmentToHomePageFragment2()
+                            )
+
+                            SplashSideEffect.NavigateToLogin -> findNavController().navigate(
+                                SplashFragmentDirections.actionSplashFragmentToLogInFragment2()
+                            )
+                        }
+                    }
+                }
             }
         }
     }

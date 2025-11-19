@@ -13,26 +13,26 @@ class AuthInterceptor(private val context: Context) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val originalRequest = chain.request()
         val requestBuilder = originalRequest.newBuilder()
-    if (!originalRequest.url.pathSegments.contains("login") &&
-    !originalRequest.url.pathSegments.contains("register")
-    ) {
-        val token = runBlocking {
-            authDataStore.readToken().first()
+        if (!originalRequest.url.pathSegments.contains("login") &&
+            !originalRequest.url.pathSegments.contains("register")
+        ) {
+            val token = runBlocking {
+                authDataStore.readToken().first()
+            }
+
+            if (token != null) {
+                requestBuilder.addHeader("Authorization", "Bearer $token")
+            }
         }
 
-        if (token != null) {
-            requestBuilder.addHeader("Authorization", "Bearer $token")
+        val newRequest = requestBuilder.build()
+        val response = chain.proceed(newRequest)
+        if (response.code == 401) {
+            runBlocking {
+                System.out.println("Token expired or unauthorized: 401 received. Clearing token.")
+                authDataStore.clearToken()
+            }
         }
+        return response
     }
-
-    val newRequest = requestBuilder.build()
-    val response = chain.proceed(newRequest)
-    if (response.code == 401) {
-        runBlocking {
-            System.out.println("Token expired or unauthorized: 401 received. Clearing token.")
-            authDataStore.clearToken()
-        }
-    }
-    return response
-}
 }

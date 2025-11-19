@@ -2,7 +2,8 @@ package com.example.homework3
 
 import android.app.Application
 import com.example.homework3.data.network.RetrofitClient
-class App:Application (){
+
+class App : Application() {
     companion object {
         lateinit var retrofitClient: RetrofitClient
             private set

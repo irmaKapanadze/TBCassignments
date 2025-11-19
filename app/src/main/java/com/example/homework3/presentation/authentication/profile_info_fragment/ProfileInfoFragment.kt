@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.example.homework3.App
 import com.example.homework3.R
 import com.example.homework3.data.auth.storage.AuthDataStore
 import com.example.homework3.data.network.AuthRepository
@@ -12,16 +13,17 @@ import com.example.homework3.databinding.FragmentProfileInfoBinding
 import com.example.homework3.presentation.common.BaseFragment
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
-import com.example.homework3.App
 
-class ProfileInfoFragment : BaseFragment<FragmentProfileInfoBinding>(FragmentProfileInfoBinding::inflate) {
+class ProfileInfoFragment :
+    BaseFragment<FragmentProfileInfoBinding>(FragmentProfileInfoBinding::inflate) {
 
     private val viewModel: ProfileInfoViewModel by viewModels {
         object : ViewModelProvider.Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 if (modelClass.isAssignableFrom(ProfileInfoViewModel::class.java)) {
                     val authDataStore = AuthDataStore(requireContext())
-                    val authRepository = AuthRepository(App.retrofitClient.authService, authDataStore)
+                    val authRepository =
+                        AuthRepository(App.retrofitClient.authService, authDataStore)
                     @Suppress("UNCHECKED_CAST")
                     return ProfileInfoViewModel(authRepository) as T
                 }

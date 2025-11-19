@@ -8,6 +8,7 @@ import kotlinx.coroutines.launch
 import com.example.homework3.data.auth.models.User
 import com.example.homework3.data.network.UsersRepository
 import kotlinx.coroutines.flow.asStateFlow
+import com.example.homework3.data.network.RetrofitClient
 import com.example.homework3.App
 
 class HomeFragmentViewModel:ViewModel(){
