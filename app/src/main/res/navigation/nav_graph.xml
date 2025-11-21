@@ -3,57 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/splashFragment">
+    app:startDestination="@id/homePageFragment">
     <fragment
-        android:id="@+id/splashFragment"
-        android:name="com.example.homework3.presentation.authentication.splash_fragment.SplashFragment"
-        android:label="SplashFragment" >
-        <action
-            android:id="@+id/action_splashFragment_to_logInFragment2"
-            app:destination="@id/logInFragment2"
-            app:popUpTo="@id/splashFragment"
-            app:popUpToInclusive="true"/>
-        <action
-            android:id="@+id/action_splashFragment_to_homePageFragment2"
-            app:destination="@id/homePageFragment2"
-            app:popUpTo="@id/splashFragment"
-            app:popUpToInclusive="true"/>
-    </fragment>
-    <fragment
-        android:id="@+id/homePageFragment2"
-        android:name="com.example.homework3.presentation.authentication.home_page_fragment.HomePageFragment"
-        android:label="HomePageFragment" >
-        <action
-            android:id="@+id/action_homePageFragment2_to_profileInfoFragment"
-            app:destination="@id/profileInfoFragment" />
-    </fragment>
-    <fragment
-        android:id="@+id/logInFragment2"
-        android:name="com.example.homework3.presentation.authentication.log_in_fragment.LogInFragment"
-        android:label="fragment_log_in"
-        tools:layout="@layout/fragment_log_in" >
-        <action
-            android:id="@+id/action_logInFragment2_to_homePageFragment2"
-            app:destination="@id/homePageFragment2" />
-        <action
-            android:id="@+id/action_logInFragment2_to_registerFragment2"
-            app:destination="@id/registerFragment2" />
-    </fragment>
-    <fragment
-        android:id="@+id/registerFragment2"
-        android:name="com.example.homework3.presentation.authentication.register_fragment.RegisterFragment"
-        android:label="fragment_register"
-        tools:layout="@layout/fragment_register" >
-        <action
-            android:id="@+id/action_registerFragment2_to_logInFragment2"
-            app:destination="@id/logInFragment2" />
-    </fragment>
-    <fragment
-        android:id="@+id/profileInfoFragment"
-        android:name="com.example.homework3.presentation.authentication.profile_info_fragment.ProfileInfoFragment"
-        android:label="ProfileInfoFragment" >
-        <action
-            android:id="@+id/action_profileInfoFragment_to_logInFragment2"
-            app:destination="@id/logInFragment2" />
-    </fragment>
+        android:id="@+id/homePageFragment"
+        android:name="com.example.homework3.presentation.chats.HomePageFragment"
+        android:label="HomePageFragment" />
 </navigation>

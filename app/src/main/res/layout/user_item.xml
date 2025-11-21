@@ -1,84 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/user_item_layout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="50dp"
-    android:background="@color/white">
+    android:paddingHorizontal="20dp"
+    android:paddingVertical="20dp"
+    android:layout_marginBottom="20dp">
 
     <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/avatar"
-        android:layout_width="128dp"
-        android:layout_height="128dp"
+        android:id="@+id/user_item_photo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/email_title"
+        android:id="@+id/user_textview"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/roboto_medium"
-        android:text="@string/email_declaration"
-        android:textSize="22sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/avatar" />
+        android:layout_marginStart="4dp"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@id/user_item_photo"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/email_text_view"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="20dp"
-        android:fontFamily="@font/roboto_medium"
-        android:textSize="18sp"
-        android:textStyle="bold|italic"
-        app:layout_constraintBottom_toBottomOf="@id/email_title"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/email_title"
-        app:layout_constraintTop_toTopOf="@id/email_title" />
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/first_name_title"
+        android:id="@+id/message"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/roboto_medium"
-        android:text="@string/first_name"
-        android:textSize="22sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/email_title" />
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/name_text_view"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
         android:layout_marginStart="20dp"
-        android:fontFamily="@font/roboto_medium"
-        android:textSize="18sp"
-        android:textStyle="bold|italic"
-        app:layout_constraintBottom_toBottomOf="@id/first_name_title"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/first_name_title"
-        app:layout_constraintTop_toTopOf="@id/first_name_title" />
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@id/user_item_photo"
+        app:layout_constraintBottom_toBottomOf="parent "/>
 
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/last_name_title"
+        android:id="@+id/time"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/roboto_medium"
-        android:text="@string/last_name"
-        android:textSize="22sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/first_name_title" />
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/lname_text_view"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="20dp"
-        android:fontFamily="@font/roboto_medium"
-        android:textSize="18sp"
-        android:textStyle="bold|italic"
-        app:layout_constraintBottom_toBottomOf="@id/last_name_title"
+        android:textColor="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/last_name_title"
-        app:layout_constraintTop_toTopOf="@id/last_name_title" />
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

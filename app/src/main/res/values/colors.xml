@@ -9,4 +9,7 @@
     <color name="blue">#0000FF</color>
     <color name="purple">#700BEF</color>
     <color name="light_purple">#4D700BEF</color>
+    <color name="starting_color">#22343C</color>
+    <color name="ending_color">#1F2E35</color>
+    <color name="search_background">#1A282F</color>
 </resources>
