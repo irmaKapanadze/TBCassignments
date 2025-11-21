@@ -2,30 +2,46 @@ package com.example.homework3.presentation.authentication.profile_info_fragment
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homework3.data.network.AuthRepository
+import com.example.homework3.data.repositories.ProfileInfoFragmentRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import kotlinx.coroutines.flow.asStateFlow
 
-class ProfileInfoViewModel(private val authRepository: AuthRepository) : ViewModel() {
+@HiltViewModel
+class ProfileInfoViewModel @Inject constructor(private val repository: ProfileInfoFragmentRepository) :
+    ViewModel() {
+    private val _uiState = MutableStateFlow(ProfileUiState())
+    val uiState = _uiState.asStateFlow()
+    private val _uiEvent = MutableSharedFlow<ProfileNavigationEvent>()
+    val uiEvent = _uiEvent.asSharedFlow()
 
-    private val _logoutEvent = MutableSharedFlow<Unit>()
-    val logoutEvent = _logoutEvent.asSharedFlow()
+    init {
+        loadUserEmail()
+    }
 
-    private val _emailFlow = MutableSharedFlow<String?>()
-    val emailFlow = _emailFlow.asSharedFlow()
-
-    fun loadEmail() {
-        viewModelScope.launch {
-            val email = authRepository.getEmail()
-            _emailFlow.emit(email)
+    fun onEvent(event: ProfileInfoEvent) {
+        when (event) {
+            is ProfileInfoEvent.OnLogoutClicked -> {
+                logout()
+            }
         }
     }
 
-    fun onLogoutClicked() {
+    private fun loadUserEmail() {
         viewModelScope.launch {
-            authRepository.logout()
-            _logoutEvent.emit(Unit)
+            val email = repository.getUserEmail()
+            _uiState.value = _uiState.value.copy(userEmail = email)
+        }
+    }
+
+    private fun logout() {
+        viewModelScope.launch {
+            repository.logout()
+            _uiEvent.emit(ProfileNavigationEvent.NavigateToLogin)
         }
     }
 }

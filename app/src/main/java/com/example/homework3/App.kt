@@ -1,16 +1,7 @@
 package com.example.homework3
 
 import android.app.Application
-import com.example.homework3.data.network.RetrofitClient
+import dagger.hilt.android.HiltAndroidApp
 
-class App : Application() {
-    companion object {
-        lateinit var retrofitClient: RetrofitClient
-            private set
-    }
-
-    override fun onCreate() {
-        super.onCreate()
-        retrofitClient = RetrofitClient(this)
-    }
-}
+@HiltAndroidApp
+class App : Application()

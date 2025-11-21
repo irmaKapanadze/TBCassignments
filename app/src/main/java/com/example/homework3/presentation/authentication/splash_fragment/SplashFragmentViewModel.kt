@@ -2,29 +2,36 @@ package com.example.homework3.presentation.authentication.splash_fragment
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.homework3.data.repositories.SplashFragmentRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import javax.inject.Inject
 
-class SplashFragmentViewModel : ViewModel() {
+@HiltViewModel
+class SplashFragmentViewModel @Inject constructor(private val repository: SplashFragmentRepository) :
+    ViewModel() {
     private val _sideEffect = MutableSharedFlow<SplashSideEffect>()
     val sideEffect = _sideEffect.asSharedFlow()
     fun onEvent(event: SplashEvent) {
         when (event) {
             is SplashEvent.CheckAuthentication -> {
-                observeSideEffects(event.repository)
+                checkUserAuthentication()
             }
         }
     }
 
-    private fun observeSideEffects(repository: SplashFragmentRepository) {
+    private fun checkUserAuthentication() {
         viewModelScope.launch {
-            launch {
-                repository.navigationEffect.collect { effectFromRepo ->
-                    _sideEffect.emit(effectFromRepo)
-                }
+            val isLoggedIn = repository.isUserLoggedIn()
+            kotlinx.coroutines.delay(2000)
+            val sideEffect = if (isLoggedIn) {
+                SplashSideEffect.NavigateToHome
+            } else {
+                SplashSideEffect.NavigateToLogin
             }
-            repository.checkUserAndEmitEffect()
+            _sideEffect.emit(sideEffect)
         }
     }
 }
