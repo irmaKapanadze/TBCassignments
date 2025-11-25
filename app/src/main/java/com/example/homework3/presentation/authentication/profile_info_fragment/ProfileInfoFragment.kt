@@ -5,7 +5,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.homework3.R
 import com.example.homework3.databinding.FragmentProfileInfoBinding
-import com.example.homework3.data.common.BaseFragment
+import com.example.homework3.presentation.common.BaseFragment
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach

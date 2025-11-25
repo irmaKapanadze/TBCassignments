@@ -3,7 +3,7 @@ package com.example.homework3.presentation.authentication.log_in_fragment
 import androidx.core.view.isVisible
 import androidx.fragment.app.setFragmentResultListener
 import androidx.lifecycle.lifecycleScope
-import com.example.homework3.data.common.BaseFragment
+import com.example.homework3.presentation.common.BaseFragment
 import androidx.navigation.fragment.findNavController
 import com.example.homework3.databinding.FragmentLogInBinding
 import kotlinx.coroutines.launch

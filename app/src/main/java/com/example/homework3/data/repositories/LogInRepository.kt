@@ -26,16 +26,12 @@ class LogInRepository @Inject constructor(
         return handleResponse.safeApiCall {
             authService.login(request)
         }.onEach { resource ->
-            if (resource is Resource.Success && resource.data != null) {
+            if (resource is Resource.Success) {
                 authDataStore.saveEmail(request.email)
                 if (rememberMe) {
                     authDataStore.saveToken(resource.data.token)
                 }
             }
         }
-    }
-
-    suspend fun getEmail(): String? {
-        return authDataStore.getEmail().firstOrNull()
     }
 }

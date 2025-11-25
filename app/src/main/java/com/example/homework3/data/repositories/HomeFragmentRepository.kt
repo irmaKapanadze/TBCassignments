@@ -1,16 +1,24 @@
 package com.example.homework3.data.repositories
 
-import com.example.homework3.data.network.models.UsersListResponseDto
-import com.example.homework3.data.common.HandleResponse
-import com.example.homework3.data.common.Resource
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
+import com.example.homework3.data.network.UserPagingSource
+import com.example.homework3.data.network.models.UserDto
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import com.example.homework3.data.network.services.UserService
 
 class HomeFragmentRepository @Inject constructor(private val userService: UserService) {
-    fun getUsers(): Flow<Resource<UsersListResponseDto>> {
-        return HandleResponse().safeApiCall {
-            userService.getUsers(page = 1)
-        }
+    fun getUsersWithPaging(): Flow<PagingData<UserDto>> {
+        return Pager(
+            config = PagingConfig(
+                pageSize = 6,
+                enablePlaceholders = true
+            ),
+            pagingSourceFactory = {
+                UserPagingSource(api = userService)
+            }
+        ).flow
     }
 }

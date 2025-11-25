@@ -1,4 +1,4 @@
-package com.example.homework3.data.storage.di
+package com.example.homework3.data.storage.storage_module
 
 import android.content.Context
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory

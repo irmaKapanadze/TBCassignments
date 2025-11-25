@@ -11,8 +11,7 @@
         android:id="@+id/users_list_recycler"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        tools:listitem="@layout/user_item" />
+        android:layout_weight="1" />
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/profile_info_button"
@@ -24,4 +23,9 @@
         android:text="@string/my_profile_info"
         android:textSize="28sp" />
 
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        />
 </LinearLayout>

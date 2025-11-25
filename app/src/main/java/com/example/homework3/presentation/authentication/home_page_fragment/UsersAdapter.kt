@@ -2,14 +2,14 @@ package com.example.homework3.presentation.authentication.home_page_fragment
 
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.homework3.databinding.UserItemBinding
 import android.view.LayoutInflater
+import androidx.paging.PagingDataAdapter
 import com.example.homework3.data.network.models.UserDto
 import coil.load
 
-class UsersAdapter : ListAdapter<UserDto, UsersAdapter.UserViewHolder>(diffUtil) {
+class UsersAdapter : PagingDataAdapter<UserDto, UsersAdapter.UserViewHolder>(diffUtil) {
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -28,10 +28,10 @@ class UsersAdapter : ListAdapter<UserDto, UsersAdapter.UserViewHolder>(diffUtil)
         fun bind() {
             val user = getItem(adapterPosition)
             with(binding) {
-                emailTextView.text = user.email
-                nameTextView.text = user.firstName
-                lnameTextView.text = user.lastName
-                avatar.load(user.avatar)
+                emailTextView.text = user?.email
+                nameTextView.text = user?.firstName
+                lnameTextView.text = user?.lastName
+                avatar.load(user?.avatar)
             }
         }
     }

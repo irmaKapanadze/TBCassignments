@@ -1,4 +1,4 @@
-package com.example.homework3.data.common
+package com.example.homework3.presentation.common
 
 import android.os.Bundle
 import android.view.LayoutInflater

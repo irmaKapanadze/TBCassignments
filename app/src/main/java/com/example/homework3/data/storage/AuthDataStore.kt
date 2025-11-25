@@ -49,11 +49,4 @@ class AuthDataStore @Inject constructor(private val dataStore: DataStore<Prefere
             preferences[EMAIL_KEY]
         }
     }
-
-
-    suspend fun saveRememberMeState(rememberMe: Boolean) {
-        dataStore.edit { preferences ->
-            preferences[REMEMBER_ME_KEY] = rememberMe
-        }
-    }
 }

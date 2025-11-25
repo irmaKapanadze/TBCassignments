@@ -2,7 +2,7 @@ package com.example.homework3.presentation.authentication.splash_fragment
 
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
-import com.example.homework3.data.common.BaseFragment
+import com.example.homework3.presentation.common.BaseFragment
 import com.example.homework3.databinding.FragmentSplashBinding
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.repeatOnLifecycle
