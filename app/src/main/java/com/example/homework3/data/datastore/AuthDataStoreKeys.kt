@@ -1,4 +1,4 @@
-package com.example.homework3.di.datastore
+package com.example.homework3.data.datastore
 
 import androidx.datastore.preferences.core.stringPreferencesKey
 

@@ -2,8 +2,8 @@ package com.example.homework3.presentation.authentication.profile_info_fragment
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homework3.di.datastore.AuthDataStore
-import com.example.homework3.di.datastore.AuthDataStoreKeys.USER_EMAIL_KEY
+import com.example.homework3.domain.usecase.ClearAllUseCase
+import com.example.homework3.domain.usecase.ReadValueUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 
 @HiltViewModel
-class ProfileInfoViewModel @Inject constructor(private val authDataStore: AuthDataStore) :
+class ProfileInfoViewModel @Inject constructor(private val clearAll: ClearAllUseCase,private val readValue: ReadValueUseCase) :
     ViewModel() {
     private val _uiState = MutableStateFlow(ProfileUiState())
     val uiState = _uiState.asStateFlow()
@@ -35,14 +35,14 @@ class ProfileInfoViewModel @Inject constructor(private val authDataStore: AuthDa
 
     private fun loadUserEmail() {
         viewModelScope.launch {
-            val email = authDataStore.readValue(USER_EMAIL_KEY).first()
+            val email = readValue.execute("user_email_key",String::class.java).first()
             _uiState.value = _uiState.value.copy(userEmail = email)
         }
     }
 
     private fun logout() {
         viewModelScope.launch {
-            authDataStore.clearAll()
+            clearAll.execute()
             _uiEvent.emit(ProfileSideEffect.NavigateToLogin)
         }
     }

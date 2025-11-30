@@ -1,8 +1,10 @@
 package com.example.homework3.di.repository
 
+import com.example.homework3.data.repositories.AuthRepositoryImpl
 import com.example.homework3.data.repositories.LogInRepositoryImpl
 import com.example.homework3.data.repositories.RegisterRepositoryImpl
 import com.example.homework3.data.repositories.UserRepositoryImpl
+import com.example.homework3.domain.repository.AuthRepository
 import com.example.homework3.domain.repository.LogInRepository
 import com.example.homework3.domain.repository.RegisterRepository
 import com.example.homework3.domain.repository.UserRepository
@@ -30,4 +32,9 @@ abstract class RepositoryModule {
     abstract fun bindLogInRepository(
         impl: LogInRepositoryImpl
     ): LogInRepository
+    @Binds
+    @Singleton
+    abstract fun bindAuthRepository(
+        impl: AuthRepositoryImpl
+    ): AuthRepository
 }

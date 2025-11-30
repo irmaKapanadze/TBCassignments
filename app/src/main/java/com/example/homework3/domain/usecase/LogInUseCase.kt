@@ -1,6 +1,6 @@
 package com.example.homework3.domain.usecase
 
-import com.example.homework3.di.datastore.AuthDataStore
+import com.example.homework3.data.datastore.AuthDataStore
 import com.example.homework3.domain.common.Resource
 import com.example.homework3.domain.model.LogInResponse
 import com.example.homework3.domain.repository.LogInRepository

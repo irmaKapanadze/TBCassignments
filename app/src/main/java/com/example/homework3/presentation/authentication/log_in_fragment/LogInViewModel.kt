@@ -7,18 +7,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import androidx.lifecycle.viewModelScope
-import com.example.homework3.di.datastore.AuthDataStore
 import kotlinx.coroutines.launch
-import com.example.homework3.di.datastore.AuthDataStoreKeys.USER_EMAIL_KEY
-import com.example.homework3.di.datastore.AuthDataStoreKeys.USER_TOKEN_KEY
 import com.example.homework3.domain.common.Resource
 import com.example.homework3.domain.usecase.LogInUseCase
+import com.example.homework3.domain.usecase.SaveValueUseCase
 import kotlinx.coroutines.flow.StateFlow
 
 @HiltViewModel
 class LogInViewModel @Inject constructor(
     private val logInUseCase: LogInUseCase,
-    private val authDataStore: AuthDataStore
+    private val saveValue: SaveValueUseCase
 ) : ViewModel() {
 
     private val _loginState = MutableStateFlow(LogInState())
@@ -40,10 +38,10 @@ class LogInViewModel @Inject constructor(
                     }
 
                     is Resource.Success -> {
-                        authDataStore.saveValue(USER_EMAIL_KEY, email)
+                        saveValue.execute("user_email_key", email,String::class.java)
                         if (rememberMe) {
-                            resource.data?.token?.let { token ->
-                                authDataStore.saveValue(USER_TOKEN_KEY, token)
+                            resource.data.token?.let { token ->
+                                saveValue.execute("user_token_key", token,String::class.java)
                             }
                         }
 

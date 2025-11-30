@@ -2,8 +2,8 @@ package com.example.homework3.presentation.authentication.splash_fragment
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homework3.di.datastore.AuthDataStore
-import com.example.homework3.di.datastore.AuthDataStoreKeys
+import com.example.homework3.data.datastore.AuthDataStore
+import com.example.homework3.data.datastore.AuthDataStoreKeys
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableSharedFlow
