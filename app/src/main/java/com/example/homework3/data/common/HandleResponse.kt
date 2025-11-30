@@ -7,7 +7,7 @@ import retrofit2.HttpException
 import java.io.IOException
 import javax.inject.Inject
 
-class HandleResponse@Inject constructor() {
+class HandleResponse @Inject constructor() {
     fun <T : Any> safeApiCall(call: suspend () -> Response<T>) = flow {
         emit(Resource.Loader(isLoading = true))
         try {

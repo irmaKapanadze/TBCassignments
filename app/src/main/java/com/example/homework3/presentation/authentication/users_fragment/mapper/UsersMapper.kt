@@ -1,4 +1,4 @@
-package com.example.homework3.presentation.mapper
+package com.example.homework3.presentation.authentication.users_fragment.mapper
 
 import androidx.paging.PagingData
 import androidx.paging.map

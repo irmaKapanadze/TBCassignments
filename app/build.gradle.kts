@@ -71,7 +71,7 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.paging.runtime.ktx)
     implementation("androidx.datastore:datastore:1.1.1")
-    implementation("com.google.protobuf:protobuf-kotlin-lite:3.23.4")
+    implementation("com.google.protobuf:protobuf-kotlin-lite:3.25.3")
 
 }
 protobuf {
@@ -81,8 +81,8 @@ protobuf {
     generateProtoTasks {
         all().forEach { task ->
             task.builtins {
-                create("java") {}
-                create("kotlin") {}
+                create("java") {option("lite")}
+
             }
         }
     }

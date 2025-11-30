@@ -4,15 +4,12 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.navigation.fragment.R
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.homework3.databinding.FragmentUsersBinding
 import com.example.homework3.presentation.common.BaseFragment
-import com.example.homework3.presentation.extensions.showSnackbar
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import androidx.paging.PagingData
 import kotlinx.coroutines.flow.collectLatest
 
 @AndroidEntryPoint

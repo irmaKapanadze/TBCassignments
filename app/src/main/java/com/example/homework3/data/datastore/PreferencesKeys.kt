@@ -5,7 +5,6 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 
 object PreferencesKeys {
-
     inline fun <reified T> fromString(key: String): Preferences.Key<T> {
         return when (T::class) {
             String::class -> stringPreferencesKey(key) as Preferences.Key<T>

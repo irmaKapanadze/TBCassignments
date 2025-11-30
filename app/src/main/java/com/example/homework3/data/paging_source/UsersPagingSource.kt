@@ -4,9 +4,6 @@ import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import com.example.homework3.data.network.services.UserService
 import com.example.homework3.domain.model.GetUsers
-import com.example.homework3.domain.common.Resource
-import com.example.homework3.domain.repository.UserRepository
-import com.example.homework3.domain.usecase.GetUsersUseCase
 
 class UsersPagingSource(private val service: UserService) : PagingSource<Int, GetUsers.GetUser>() {
 
