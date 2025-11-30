@@ -5,7 +5,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.homework3.R
 import com.example.homework3.databinding.FragmentProfileInfoBinding
-import com.example.homework3.data.common.BaseFragment
+import com.example.homework3.presentation.common.BaseFragment
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -21,9 +21,12 @@ class ProfileInfoFragment :
         //...
     }
 
-    override fun listeners() {
-        binding.logOutButton.setOnClickListener {
+    override fun listeners()=with(binding){
+        logOutButton.setOnClickListener {
             viewModel.onEvent(ProfileInfoEvent.OnLogoutClicked)
+        }
+        backButton.setOnClickListener {
+            findNavController().navigateUp()
         }
     }
 
@@ -34,7 +37,7 @@ class ProfileInfoFragment :
             }.launchIn(this)
             viewModel.uiEvent.onEach { event ->
                 when (event) {
-                    is ProfileNavigationEvent.NavigateToLogin -> {
+                    is ProfileSideEffect.NavigateToLogin -> {
                         findNavController().navigate(R.id.action_profileInfoFragment_to_logInFragment2)
                     }
                 }

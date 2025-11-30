@@ -2,7 +2,7 @@ package com.example.homework3.presentation.authentication.register_fragment
 
 import android.os.Bundle
 import com.example.homework3.databinding.FragmentRegisterBinding
-import com.example.homework3.data.common.BaseFragment
+import com.example.homework3.presentation.common.BaseFragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -48,7 +48,7 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(FragmentRegisterB
                 repeatOnLifecycle(Lifecycle.State.STARTED) {
                     launch {
                         viewModel.state.collect { state ->
-                            registerButton.isEnabled = !state.isLoading
+                            registerButton.isEnabled = !state.loading
                         }
                     }
                     launch {

@@ -1,13 +1,11 @@
 package com.example.homework3.data.network.services
 
+import com.example.homework3.data.network.models.UsersDto
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query
-import com.example.homework3.data.network.models.UsersListResponseDto
 
-interface UserService {
+interface  UserService {
     @GET("users")
-    suspend fun getUsers(
-        @Query("page") page: Int
-    ): Response<UsersListResponseDto>
+    suspend fun getUsers(@Query("page") page: Int): Response<UsersDto>
 }

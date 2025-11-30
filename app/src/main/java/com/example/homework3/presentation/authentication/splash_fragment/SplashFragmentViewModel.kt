@@ -2,15 +2,17 @@ package com.example.homework3.presentation.authentication.splash_fragment
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homework3.data.repositories.SplashFragmentRepository
+import com.example.homework3.di.datastore.AuthDataStore
+import com.example.homework3.di.datastore.AuthDataStoreKeys
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
 @HiltViewModel
-class SplashFragmentViewModel @Inject constructor(private val repository: SplashFragmentRepository) :
+class SplashFragmentViewModel @Inject constructor(private val authDataStore: AuthDataStore) :
     ViewModel() {
     private val _sideEffect = MutableSharedFlow<SplashSideEffect>()
     val sideEffect = _sideEffect.asSharedFlow()
@@ -24,9 +26,9 @@ class SplashFragmentViewModel @Inject constructor(private val repository: Splash
 
     private fun checkUserAuthentication() {
         viewModelScope.launch {
-            val isLoggedIn = repository.isUserLoggedIn()
+            val token = authDataStore.readValue(AuthDataStoreKeys.USER_TOKEN_KEY).first()
             kotlinx.coroutines.delay(2000)
-            val sideEffect = if (isLoggedIn) {
+            val sideEffect = if (!token.isNullOrBlank()) {
                 SplashSideEffect.NavigateToHome
             } else {
                 SplashSideEffect.NavigateToLogin

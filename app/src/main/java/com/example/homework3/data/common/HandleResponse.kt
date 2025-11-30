@@ -1,11 +1,13 @@
 package com.example.homework3.data.common
 
+import com.example.homework3.domain.common.Resource
 import retrofit2.Response
 import kotlinx.coroutines.flow.flow
 import retrofit2.HttpException
 import java.io.IOException
+import javax.inject.Inject
 
-class HandleResponse {
+class HandleResponse@Inject constructor() {
     fun <T : Any> safeApiCall(call: suspend () -> Response<T>) = flow {
         emit(Resource.Loader(isLoading = true))
         try {

@@ -15,16 +15,16 @@
             app:popUpToInclusive="true"/>
         <action
             android:id="@+id/action_splashFragment_to_homePageFragment2"
-            app:destination="@id/homePageFragment2"
+            app:destination="@id/usersFragment2"
             app:popUpTo="@id/splashFragment"
             app:popUpToInclusive="true"/>
     </fragment>
     <fragment
-        android:id="@+id/homePageFragment2"
-        android:name="com.example.homework3.presentation.authentication.home_page_fragment.HomePageFragment"
-        android:label="HomePageFragment" >
+        android:id="@+id/usersFragment2"
+        android:name="com.example.homework3.presentation.authentication.users_fragment.UsersFragment"
+        android:label="UsersFragment" >
         <action
-            android:id="@+id/action_homePageFragment2_to_profileInfoFragment"
+            android:id="@+id/usersFragment2_to_profileInfoFragment"
             app:destination="@id/profileInfoFragment" />
     </fragment>
     <fragment
@@ -33,8 +33,8 @@
         android:label="fragment_log_in"
         tools:layout="@layout/fragment_log_in" >
         <action
-            android:id="@+id/action_logInFragment2_to_homePageFragment2"
-            app:destination="@id/homePageFragment2" />
+            android:id="@+id/action_logInFragment2_to_usersFragment2"
+            app:destination="@id/usersFragment2" />
         <action
             android:id="@+id/action_logInFragment2_to_registerFragment2"
             app:destination="@id/registerFragment2" />
