@@ -4,9 +4,7 @@
     <color name="white">#FFFFFFFF</color>
     <color name="transparent">#00000000</color>
     <color name="red">#ED0006</color>
-    <color name="neutrals">#7A869A99</color>
-    <color name="neutrals2">#FCFCFC</color>
     <color name="blue">#0000FF</color>
-    <color name="purple">#700BEF</color>
-    <color name="light_purple">#4D700BEF</color>
+    <color name="gray">#8E8E93</color>
+    <color name="green">#32D74B</color>
 </resources>
