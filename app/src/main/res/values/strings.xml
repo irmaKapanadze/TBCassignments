@@ -1,7 +1,12 @@
 <resources>
     <string name="app_name">homework3</string>
-    <string name="security">Security screen</string>
-    <string name="statement">Enter your passcode</string>
-    <string name="question">Forgot password?</string>
-    <string name="success">Password correct!</string>
+    <string name="title">Users list</string>
+    <string name="id">Id:</string>
+    <string name="full_name">Full name:</string>
+    <string name="email">Email:</string>
+    <string name="last_active_description">Activation status:</string>
+    <string name="last_active_epoch">Last active at:</string>
+    <string name="offline">You are offline!</string>
+    <string name="online">You are online!</string>
+    <string name="clear_cache_button">clear cache</string>
 </resources>

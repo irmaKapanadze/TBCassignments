@@ -2,9 +2,9 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/securityFragment">
+    app:startDestination="@id/usersFragment">
     <fragment
-        android:id="@+id/securityFragment"
-        android:name="com.example.homework3.presentation.screen.SecurityFragment"
-        android:label="SecurityFragment" />
+        android:id="@+id/usersFragment"
+        android:name="com.example.homework3.presentation.screen.UsersFragment"
+        android:label="UsersFragment" />
 </navigation>

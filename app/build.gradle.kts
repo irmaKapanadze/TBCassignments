@@ -8,7 +8,6 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.protobuf)
 }
-
 android {
     namespace = "com.example.homework3"
     compileSdk = 36
@@ -24,14 +23,31 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
     buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
+        buildTypes {
+            debug {
+                isMinifyEnabled = false
+                buildConfigField(
+                    "String",
+                    "BASE_URL",
+                    "\"https://mocki.io/v1/\""
+                )
+            }
+
+            release {
+                isMinifyEnabled = false
+                proguardFiles(
+                    getDefaultProguardFile("proguard-android-optimize.txt"),
+                    "proguard-rules.pro"
+                )
+                buildConfigField(
+                    "String",
+                    "BASE_URL",
+                    "\"https://mocki.io/v1/\""
+                )
+            }
         }
     }
     compileOptions {
@@ -44,7 +60,10 @@ android {
 }
 
 dependencies {
-
+    val room_version = "2.8.4"
+    implementation("androidx.room:room-runtime:${room_version}")
+    ksp("androidx.room:room-compiler:$room_version")
+    annotationProcessor("androidx.room:room-compiler:$room_version")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -71,9 +90,8 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.paging.runtime.ktx)
-    implementation("androidx.datastore:datastore:1.1.1")
-    implementation("com.google.protobuf:protobuf-kotlin-lite:3.25.3")
-
+    implementation(libs.androidx.dataStore)
+    implementation(libs.google.protobuf.kotlin.lite)
 }
 protobuf {
     protoc {
@@ -82,7 +100,7 @@ protobuf {
     generateProtoTasks {
         all().forEach { task ->
             task.builtins {
-                create("java") {option("lite")}
+                create("java") { option("lite") }
 
             }
         }
