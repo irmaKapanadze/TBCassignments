@@ -92,6 +92,7 @@ dependencies {
     implementation(libs.androidx.paging.runtime.ktx)
     implementation(libs.androidx.dataStore)
     implementation(libs.google.protobuf.kotlin.lite)
+    implementation("androidx.viewpager2:viewpager2:1.1.0")
 }
 protobuf {
     protoc {
