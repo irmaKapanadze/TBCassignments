@@ -2,9 +2,17 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/usersFragment">
+    app:startDestination="@id/splashFragment">
     <fragment
-        android:id="@+id/usersFragment"
-        android:name="com.example.homework3.presentation.screen.UsersFragment"
-        android:label="UsersFragment" />
+        android:id="@+id/splashFragment"
+        android:name="com.example.homework3.presentation.screen.splash_fragment.SplashFragment"
+        android:label="SplashFragment" >
+        <action
+            android:id="@+id/action_splashFragment_to_locationFragment"
+            app:destination="@id/locationFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/locationFragment"
+        android:name="com.example.homework3.presentation.screen.home_fragment.LocationFragment"
+        android:label="LocationFragment" />
 </navigation>

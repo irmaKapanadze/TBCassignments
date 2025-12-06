@@ -1,4 +1,4 @@
-package com.example.homework3.presentation.screen
+package com.example.homework3.presentation.screen.home_fragment
 
 import androidx.lifecycle.viewModelScope
 import com.example.homework3.domain.use_case.GetLocationsUseCase
@@ -8,8 +8,8 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class LocationsViewModel@Inject constructor(
-    private val getLocationsUseCase: GetLocationsUseCase
+class LocationsViewModel @Inject constructor(
+    private val getLocationsUseCase: GetLocationsUseCase,
 ) : BaseViewModel<LocationsUiState>(LocationsUiState()) {
 
     init {

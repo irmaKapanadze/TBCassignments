@@ -1,4 +1,4 @@
-package com.example.homework3.presentation.screen.adapters
+package com.example.homework3.presentation.screen.home_fragment.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -22,6 +22,11 @@ class LocationsListAdapter :
                 number.text = loc.altitude.toString()
                 locationConcrete.text = loc.title
                 location.text = loc.location
+                image.load(loc.image) {
+                    placeholder(R.mipmap.unknown_4)
+                    error(R.mipmap.unknown_4)
+                    fallback(R.mipmap.unknown_4)
+                }
                 val stars = listOf(
                     star1,
                     star2,
@@ -31,11 +36,6 @@ class LocationsListAdapter :
                 )
                 stars.forEachIndexed { index, star ->
                     star.isSelected = index < loc.stars
-                }
-                image.load(loc.image) {
-                    placeholder(R.mipmap.unknown_4)
-                    error(R.mipmap.unknown_4)
-                    fallback(R.mipmap.unknown_4)
                 }
             }
         }
