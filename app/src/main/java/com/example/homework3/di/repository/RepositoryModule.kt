@@ -1,7 +1,7 @@
 package com.example.homework3.di.repository
 
-import com.example.homework3.data.network.repositories.LocationRepositoryImpl
-import com.example.homework3.domain.repository.LocationRepository
+import com.example.homework3.data.repositories.StoriesRepositoryImpl
+import com.example.homework3.domain.repository.StoriesRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -13,7 +13,5 @@ import javax.inject.Singleton
 abstract class RepositoryModule {
     @Binds
     @Singleton
-    abstract fun provideLocationRepositoryImpl(
-        impl: LocationRepositoryImpl,
-    ): LocationRepository
+    abstract fun bindStoriesRepository(impl: StoriesRepositoryImpl): StoriesRepository
 }

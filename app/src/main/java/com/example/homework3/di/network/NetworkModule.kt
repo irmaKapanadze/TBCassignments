@@ -1,7 +1,8 @@
 package com.example.homework3.di.network
 
 import com.example.homework3.BuildConfig
-import com.example.homework3.data.network.services.ApiService
+import com.example.homework3.data.services.PostsService
+import com.example.homework3.data.services.StoriesService
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
@@ -53,7 +54,13 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideLocationService(retrofit: Retrofit): ApiService {
-        return retrofit.create(ApiService::class.java)
+    fun provideStoriesService(retrofit: Retrofit): StoriesService {
+        return retrofit.create(StoriesService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun providePostsService(retrofit: Retrofit): PostsService {
+        return retrofit.create(PostsService::class.java)
     }
 }

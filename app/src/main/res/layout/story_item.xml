@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/story_item_layout"
+    android:layout_width="143dp"
+    android:layout_height="200dp"
+    app:cardCornerRadius="25dp"
+    app:cardElevation="16dp">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/story_item"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|bottom"
+        android:layout_margin="24dp"
+        android:fontFamily="@font/sf_pro_display_regular"
+        android:textColor="@color/white"
+        android:textFontWeight="600"
+        android:textSize="16sp" />
+</androidx.cardview.widget.CardView>

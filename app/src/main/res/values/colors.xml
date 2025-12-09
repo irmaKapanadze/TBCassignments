@@ -5,6 +5,10 @@
     <color name="transparent">#00000000</color>
     <color name="red">#ED0006</color>
     <color name="blue">#0000FF</color>
-    <color name="gray">#8E8E93</color>
     <color name="green">#32D74B</color>
+    <color name="screen_gradient_start">#22343C</color>
+    <color name="screen_gradient_final">#1F2E35</color>
+    <color name="card_color">#30444E</color>
+    <color name="comment_like_share_date">#96A7AF</color>
+    <color name="comment_section_color">#2A3C44</color>
 </resources>

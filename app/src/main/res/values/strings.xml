@@ -1,13 +1,7 @@
 <resources>
     <string name="app_name">homework3</string>
-    <string name="title">Statistics</string>
-    <string name="id">Id:</string>
-    <string name="full_name">Full name:</string>
-    <string name="email">Email:</string>
-    <string name="last_active_description">Activation status:</string>
-    <string name="last_active_epoch">Last active at:</string>
-    <string name="offline">You are offline!</string>
-    <string name="online">You are online!</string>
-    <string name="clear_cache_button">clear cache</string>
-    <string name="price">$%1$d</string>
+    <string name="comments">%1$s Comments</string>
+    <string name="likes">%1$s Likes</string>
+    <string name="shares">Share</string>
+    <string name="write_comment">Write comment…</string>
 </resources>
