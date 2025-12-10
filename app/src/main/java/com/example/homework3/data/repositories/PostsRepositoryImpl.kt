@@ -1,8 +1,8 @@
 package com.example.homework3.data.repositories
 
 import com.example.homework3.data.common.HandleResponse
-import com.example.homework3.data.mapper.toDomain
-import com.example.homework3.data.mapper.toEntity
+import com.example.homework3.data.mappers.toDomain
+import com.example.homework3.data.mappers.toEntity
 import com.example.homework3.data.room.dao.PostsDao
 import com.example.homework3.data.services.PostsService
 import com.example.homework3.domain.common.Resource
@@ -19,7 +19,6 @@ class PostsRepositoryImpl @Inject constructor(
 ) : PostsRepository {
 
     override fun getPosts(): Flow<Resource<List<Post>>> = flow {
-
         emit(Resource.Loader(true))
         handleResponse.safeApiCall { service.getPosts() }
             .collect { resource ->

@@ -1,8 +1,8 @@
 package com.example.homework3.data.repositories
 
 import com.example.homework3.data.common.HandleResponse
-import com.example.homework3.data.mapper.toDomain
-import com.example.homework3.data.mapper.toEntity
+import com.example.homework3.data.mappers.toDomain
+import com.example.homework3.data.mappers.toEntity
 import com.example.homework3.data.room.dao.StoriesDao
 import com.example.homework3.data.services.StoriesService
 import com.example.homework3.domain.common.Resource

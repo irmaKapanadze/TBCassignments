@@ -1,12 +1,15 @@
 package com.example.homework3.di.network
 
+import android.content.Context
 import com.example.homework3.BuildConfig
+import com.example.homework3.NetworkManager
 import com.example.homework3.data.services.PostsService
 import com.example.homework3.data.services.StoriesService
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -62,5 +65,12 @@ object NetworkModule {
     @Singleton
     fun providePostsService(retrofit: Retrofit): PostsService {
         return retrofit.create(PostsService::class.java)
+    }
+    @Provides
+    @Singleton
+    fun provideNetworkManager(
+        @ApplicationContext context: Context
+    ): NetworkManager {
+        return NetworkManager(context)
     }
 }

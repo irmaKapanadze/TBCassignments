@@ -1,7 +1,10 @@
 <resources>
     <string name="app_name">homework3</string>
-    <string name="comments">%1$s Comments</string>
-    <string name="likes">%1$s Likes</string>
+    <string name="comments">%1$d Comments</string>
+    <string name="likes">%1$d Likes</string>
     <string name="shares">Share</string>
     <string name="write_comment">Write comment…</string>
+    <string name="full_name">%1$s %2$s</string>
+    <string name="online">online</string>
+    <string name="offline">offline</string>
 </resources>

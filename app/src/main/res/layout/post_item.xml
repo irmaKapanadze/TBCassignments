@@ -2,10 +2,11 @@
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/card"
-    android:layout_width="317dp"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
     app:cardBackgroundColor="@color/card_color"
-    app:cardCornerRadius="25dp">
+    app:cardCornerRadius="25dp"
+    android:layout_marginBottom="24dp">
 
     <LinearLayout
         android:id="@+id/card_layout"
@@ -25,6 +26,7 @@
                 android:id="@+id/avatar"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
+                android:scaleType="centerCrop"
                 app:strokeColor="@android:color/white"
                 app:strokeWidth="2dp" />
 
@@ -40,6 +42,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:fontFamily="@font/sf_pro_display_regular"
+                    android:text="@string/full_name"
                     android:textColor="@color/white"
                     android:textFontWeight="700"
                     android:textSize="16sp" />
@@ -65,12 +68,16 @@
             android:textFontWeight="400"
             android:textSize="14sp" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/photos_list"
+        <LinearLayout
+            android:id="@+id/imagesContainer"
+            android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="24dp"
-            android:layout_marginBottom="16dp" />
+            android:visibility="gone">
+            <include
+                android:id="@+id/imagesLayout"
+                layout="@layout/item_post_images" />
+        </LinearLayout>
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/line1"
@@ -164,6 +171,7 @@
                 android:id="@+id/my_profile_avatar"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
+                android:src="@drawable/my_profile"
                 app:strokeColor="@android:color/white"
                 app:strokeWidth="2dp" />
 

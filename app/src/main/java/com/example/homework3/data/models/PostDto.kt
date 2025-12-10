@@ -11,7 +11,7 @@ data class PostDto(
     val postDate: Long,
     @SerialName("firstName")
     val firstName: String,
-    @SerialName("LastName")
+    @SerialName("lastName")
     val lastName: String,
     @SerialName("images")
     val images: List<String>,
