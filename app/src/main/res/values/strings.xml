@@ -1,15 +1,24 @@
 <resources>
-    <string name="app_name">homework3</string>
-    <string name="title">Statistics</string>
-    <string name="id">Id:</string>
-    <string name="full_name">Full name:</string>
-    <string name="email">Email:</string>
-    <string name="last_active_description">Activation status:</string>
-    <string name="last_active_epoch">Last active at:</string>
-    <string name="offline">You are offline!</string>
-    <string name="online">You are online!</string>
-    <string name="clear_cache_button">clear cache</string>
-    <string name="price">$250</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="app_name">sky-style</string>
+    <string name="email">Enter email</string>
+    <string name="password">Enter password</string>
+    <string name="register">Registration</string>
+    <string name="register_button">Register</string>
+    <string name="name">Enter name</string>
+    <string name="register_statement">To register,fill the following fields.</string>
+    <string name="home_fragment_statement">Hello!Welcome to sky-style.In this
+        application you will be able to plan your outfits easily according to the weather
+        and daily activity.If you do not have an account,click on the register button and if
+        you have,click on the log in button.</string>
+    <string name="hint_email">Enter email</string>
+    <string name="female">female</string>
+    <string name="male">male</string>
+    <string name="gender">Enter your gender</string>
+    <string name="repeat_pass">Repeat password</string>
+    <string name="registration_question">Already have an account?</string>
+    <string name="switch_to_log_in"><u>switch to log in.</u></string>
+    <string name="log_in">Log In</string>
+    <string name="log_in_statement">\tHello!To log in,fill the following fields.</string>
+    <string name="log_in_question">Don\'t you have an account?</string>
+    <string name="switch_to_register"><u>switch to register.</u></string>
 </resources>

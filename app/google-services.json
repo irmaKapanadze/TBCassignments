@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "885479936036",
+    "project_id": "sky-style",
+    "storage_bucket": "sky-style.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:885479936036:android:665ff9bd9d842a227708b1",
+        "android_client_info": {
+          "package_name": "com.example.tbc_projects"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDavZaTwj8HOM9bKto5JNJ4oNoqOkZq9iU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

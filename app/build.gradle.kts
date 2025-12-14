@@ -7,13 +7,14 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
     alias(libs.plugins.protobuf)
+    id("com.google.gms.google-services")
 }
 android {
-    namespace = "com.example.homework3"
+    namespace = "com.example.tbc_projects"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.homework3"
+        applicationId = "com.example.tbc_projects"
         minSdk = 31
         targetSdk = 36
         versionCode = 1
@@ -93,6 +94,10 @@ dependencies {
     implementation(libs.androidx.dataStore)
     implementation(libs.google.protobuf.kotlin.lite)
     implementation("androidx.viewpager2:viewpager2:1.1.0")
+    implementation(platform("com.google.firebase:firebase-bom:34.6.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
+
 }
 protobuf {
     protoc {
