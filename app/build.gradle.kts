@@ -14,19 +14,25 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.tbc_projects"
-        minSdk = 31
-        targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        resValue(
+            "string",
+            "google_maps_key",
+            "AIzaSyCKhvEfGX7lV1K4wpmG3SW3hCQNtbfEkVU"
+        )
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-    buildFeatures {
-        viewBinding = true
-        buildConfig = true
-    }
-    buildTypes {
+        defaultConfig {
+            applicationId = "com.example.tbc_projects"
+            minSdk = 31
+            targetSdk = 36
+            versionCode = 1
+            versionName = "1.0"
+
+            testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
+        buildFeatures {
+            viewBinding = true
+            buildConfig = true
+        }
         buildTypes {
             debug {
                 isMinifyEnabled = false
@@ -97,7 +103,9 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:34.6.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
-
+    implementation("com.google.android.gms:play-services-maps:18.2.0")
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+    implementation("com.google.maps.android:android-maps-utils:3.8.0")
 }
 protobuf {
     protoc {
