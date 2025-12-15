@@ -22,11 +22,11 @@ abstract class BaseFragment<VB : ViewBinding>(private val inflate: (LayoutInflat
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        listeners()
+        bind()
         observes()
     }
     protected abstract fun observes()
-    protected abstract fun listeners()
+    protected abstract fun bind()
     override fun onDestroyView() {
         _binding = null
         super.onDestroyView()

@@ -66,7 +66,11 @@ class RegistrationFragment : BaseFragment<FragmentRegistrationBinding>(FragmentR
         }
     }
 
-    override fun listeners() {
+    override fun bind() {
+        listeners()
+    }
+
+    private fun listeners() {
         with(binding) {
             binding.registerButton.setOnClickListener {
                 val name = name.text.toString().trim()

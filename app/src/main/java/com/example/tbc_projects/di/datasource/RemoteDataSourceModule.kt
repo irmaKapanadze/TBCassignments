@@ -2,8 +2,11 @@ package com.example.tbc_projects.di.datasource
 
 import com.example.tbc_projects.data.remote.AuthRemoteDataSource
 import com.example.tbc_projects.data.remote.AuthRemoteDataSourceImpl
+import com.example.tbc_projects.data.remote.ClothesRemoteDataSource
+import com.example.tbc_projects.data.remote.ClothesRemoteDataSourceImpl
 import com.example.tbc_projects.data.remote.UserRemoteDataSource
 import com.example.tbc_projects.data.remote.UserRemoteDataSourceImpl
+import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -12,16 +15,22 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-class RemoteDataSourceModule {
-    @Provides
+abstract class RemoteDataSourceModule {
+    @Binds
     @Singleton
-    fun provideAuthRemoteDataSource(
+    abstract fun provideAuthRemoteDataSource(
         impl: AuthRemoteDataSourceImpl,
-    ): AuthRemoteDataSource = impl
+    ): AuthRemoteDataSource
 
-    @Provides
+    @Binds
     @Singleton
-    fun provideUserRemoteDataSource(
+    abstract fun provideUserRemoteDataSource(
         impl: UserRemoteDataSourceImpl,
-    ): UserRemoteDataSource = impl
+    ): UserRemoteDataSource
+
+    @Binds
+    @Singleton
+    abstract fun bindGarmentRemoteDataSource(
+        impl: ClothesRemoteDataSourceImpl
+    ): ClothesRemoteDataSource
 }

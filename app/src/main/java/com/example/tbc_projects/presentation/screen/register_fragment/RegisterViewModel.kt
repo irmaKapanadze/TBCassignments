@@ -17,8 +17,6 @@ class RegisterViewModel @Inject constructor(
     private val deleteUserCompletelyUseCase: DeleteUserCompletelyUseCase
 ) : BaseViewModel<RegisterState>(RegisterState()) {
     private var registerJob: Job? = null
-    private val _sideEffect = Channel<RegisterSideEffect>(Channel.BUFFERED)
-    val sideEffect = _sideEffect.receiveAsFlow()
     fun onEvent(event: RegisterEvent) {
         when (event) {
             is RegisterEvent.Submit -> handleSubmit(event)

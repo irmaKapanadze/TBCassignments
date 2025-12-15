@@ -30,7 +30,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         }
     }
 
-    override fun listeners() = with(binding) {
+    override fun bind() {
+        listeners()
+    }
+
+    private fun listeners() = with(binding) {
         logInButton.setOnClickListener {
             viewModel.onEvent(HomeEvent.ClickOnLogIn)
         }

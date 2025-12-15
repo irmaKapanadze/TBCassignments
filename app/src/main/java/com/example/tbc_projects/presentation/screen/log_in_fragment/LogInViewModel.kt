@@ -17,8 +17,6 @@ class LogInViewModel @Inject constructor(
     private val logInUseCase: LogInUseCase,
 ) : BaseViewModel<LogInState>(LogInState()) {
     private var logInJob: Job? = null
-    private val _sideEffect = Channel<LogInSideEffect>(Channel.BUFFERED)
-    val sideEffect = _sideEffect.receiveAsFlow()
     fun onEvent(event: LogInEvent) {
         when (event) {
             is LogInEvent.Submit -> {

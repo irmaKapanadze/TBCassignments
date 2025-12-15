@@ -68,7 +68,11 @@ class LogInFragment : BaseFragment<FragmentLogInBinding>(FragmentLogInBinding::i
         }
     }
 
-    override fun listeners() {
+    override fun bind() {
+        listeners()
+    }
+
+    private fun listeners() {
         with(binding) {
             logInButton.setOnClickListener {
                 val email = email.text.toString().trim()
