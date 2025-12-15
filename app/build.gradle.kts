@@ -14,6 +14,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
+        resValue(
+            "string",
+            "google_maps_key",
+            "AIzaSyCKhvEfGX7lV1K4wpmG3SW3hCQNtbfEkVU"
+        )
         applicationId = "com.example.tbc_projects"
         minSdk = 31
         targetSdk = 36
@@ -27,30 +32,29 @@ android {
         buildConfig = true
     }
     buildTypes {
-        buildTypes {
-            debug {
-                isMinifyEnabled = false
-                buildConfigField(
-                    "String",
-                    "BASE_URL",
-                    "\"https://mocki.io/v1/\""
-                )
-            }
+        debug {
+            isMinifyEnabled = false
+            buildConfigField(
+                "String",
+                "BASE_URL",
+                "\"https://mocki.io/v1/\""
+            )
+        }
 
-            release {
-                isMinifyEnabled = false
-                proguardFiles(
-                    getDefaultProguardFile("proguard-android-optimize.txt"),
-                    "proguard-rules.pro"
-                )
-                buildConfigField(
-                    "String",
-                    "BASE_URL",
-                    "\"https://mocki.io/v1/\""
-                )
-            }
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            buildConfigField(
+                "String",
+                "BASE_URL",
+                "\"https://mocki.io/v1/\""
+            )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -97,6 +101,9 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:34.6.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
+    implementation("com.google.android.gms:play-services-maps:18.2.0")
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+    implementation("com.google.maps.android:android-maps-utils:3.8.0")
 
 }
 protobuf {
