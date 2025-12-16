@@ -25,4 +25,6 @@
     <string name="clothes">Clothes</string>
     <string name="location">Location</string>
     <string name="personal_info">Personal Info</string>
+    <string name="choose_city">Choose a city</string>
+    <string name="select_city">Select a city</string>
 </resources>

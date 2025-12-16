@@ -20,9 +20,9 @@
     </fragment>
     <fragment
         android:id="@+id/locationFragment"
-        android:name="com.example.tbc_projects.presentation.screen.bottom_nav_fragments.location_fragment.LocationFragment"
+        android:name="com.example.tbc_projects.presentation.screen.bottom_nav_fragments.cities_fragment.CitiesFragment"
         android:label="fragment_location"
-        tools:layout="@layout/fragment_location" >
+        tools:layout="@layout/fragment_cities" >
         <action
             android:id="@+id/action_locationFragment_to_clothesFragment2"
             app:destination="@id/clothesFragment2" />

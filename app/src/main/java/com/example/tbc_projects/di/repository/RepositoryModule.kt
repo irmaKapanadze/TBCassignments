@@ -1,10 +1,12 @@
 package com.example.tbc_projects.di.repository
 
 import com.example.tbc_projects.data.repository.AuthRepositoryImpl
+import com.example.tbc_projects.data.repository.CityRepositoryImpl
 import com.example.tbc_projects.data.repository.ClothesRepositoryImpl
 import com.example.tbc_projects.data.repository.LogInRepositoryImpl
 import com.example.tbc_projects.data.repository.RegisterRepositoryImpl
 import com.example.tbc_projects.domain.repository.AuthRepository
+import com.example.tbc_projects.domain.repository.CityRepository
 import com.example.tbc_projects.domain.repository.ClothesRepository
 import com.example.tbc_projects.domain.repository.LogInRepository
 import com.example.tbc_projects.domain.repository.RegisterRepository
@@ -29,12 +31,21 @@ abstract class RepositoryModule {
     ): LogInRepository
 
     @Binds
+    @Singleton
     abstract fun bindClothesRepository(
         impl: ClothesRepositoryImpl
     ): ClothesRepository
 
     @Binds
+    @Singleton
     abstract fun bindAuthRepository(
         impl: AuthRepositoryImpl
     ): AuthRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindCitiesRepository(
+        impl: CityRepositoryImpl
+    ): CityRepository
+
 }
