@@ -1,6 +1,5 @@
 package com.example.tbc_projects.data.remote
 
-import android.util.Log
 import com.google.firebase.firestore.FirebaseFirestore
 import javax.inject.Inject
 import com.example.tbc_projects.data.models.GarmentDto
