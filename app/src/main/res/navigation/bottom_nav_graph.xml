@@ -3,46 +3,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/bottom_nav_graph"
-    app:startDestination="@id/clothesFragment2">
+    app:startDestination="@id/clothesFragment">
     <fragment
-        android:id="@+id/clothesFragment2"
+        android:id="@+id/clothesFragment"
         android:name="com.example.tbc_projects.presentation.screen.bottom_nav_fragments.clothes_fragment.ClothesFragment"
-        android:label="ClothesFragment" >
-        <action
-            android:id="@+id/action_clothesFragment2_to_locationFragment"
-            app:destination="@id/locationFragment" />
-        <action
-            android:id="@+id/action_clothesFragment2_to_profileInfoFragment"
-            app:destination="@id/profileInfoFragment" />
-        <action
-            android:id="@+id/action_clothesFragment2_to_locationFragment2"
-            app:destination="@id/locationFragment" />
-    </fragment>
+        android:label="ClothesFragment" />
     <fragment
-        android:id="@+id/locationFragment"
+        android:id="@+id/citiesFragment"
         android:name="com.example.tbc_projects.presentation.screen.bottom_nav_fragments.cities_fragment.CitiesFragment"
-        android:label="fragment_location"
-        tools:layout="@layout/fragment_cities" >
-        <action
-            android:id="@+id/action_locationFragment_to_clothesFragment2"
-            app:destination="@id/clothesFragment2" />
-        <action
-            android:id="@+id/action_locationFragment_to_profileInfoFragment"
-            app:destination="@id/profileInfoFragment" />
-        <action
-            android:id="@+id/action_locationFragment_to_profileInfoFragment2"
-            app:destination="@id/profileInfoFragment" />
-    </fragment>
-    <fragment
-        android:id="@+id/profileInfoFragment"
-        android:name="com.example.tbc_projects.presentation.screen.bottom_nav_fragments.profile_info_fragment.ProfileInfoFragment"
-        android:label="fragment_profile_info"
-        tools:layout="@layout/fragment_profile_info" >
-        <action
-            android:id="@+id/action_profileInfoFragment_to_locationFragment"
-            app:destination="@id/locationFragment" />
-        <action
-            android:id="@+id/action_profileInfoFragment_to_clothesFragment2"
-            app:destination="@id/clothesFragment2" />
-    </fragment>
+        android:label="CitiesFragment" />
 </navigation>

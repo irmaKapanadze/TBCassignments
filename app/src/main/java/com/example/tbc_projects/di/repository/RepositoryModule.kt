@@ -1,5 +1,6 @@
 package com.example.tbc_projects.di.repository
 
+import com.example.tbc_projects.data.local.datastore.TemperatureStorageImpl
 import com.example.tbc_projects.data.repository.AuthRepositoryImpl
 import com.example.tbc_projects.data.repository.CityRepositoryImpl
 import com.example.tbc_projects.data.repository.ClothesRepositoryImpl
@@ -10,6 +11,7 @@ import com.example.tbc_projects.domain.repository.CityRepository
 import com.example.tbc_projects.domain.repository.ClothesRepository
 import com.example.tbc_projects.domain.repository.LogInRepository
 import com.example.tbc_projects.domain.repository.RegisterRepository
+import com.example.tbc_projects.domain.storage.TemperatureStorage
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -48,4 +50,9 @@ abstract class RepositoryModule {
         impl: CityRepositoryImpl
     ): CityRepository
 
+    @Binds
+    @Singleton
+    abstract fun bindTemperatureStorageRepository(
+        impl: TemperatureStorageImpl
+    ): TemperatureStorage
 }

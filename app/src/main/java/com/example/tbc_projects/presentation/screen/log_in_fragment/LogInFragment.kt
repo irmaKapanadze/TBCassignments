@@ -40,20 +40,13 @@ class LogInFragment : BaseFragment<FragmentLogInBinding>(FragmentLogInBinding::i
                         }
 
                         LogInSideEffect.NavigateNext -> {
-                            Toast.makeText(
-                                requireContext(),
-                                "log in success!",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                            findNavController().navigate(LogInFragmentDirections.actionLogInFragmentToRegistrationFragment())
+                            findNavController().navigate(LogInFragmentDirections.actionLogInFragmentToProfileFragment2())
                         }
 
+                        LogInSideEffect.NavigateToRegister->{
+                            findNavController().navigate(LogInFragmentDirections.actionLogInFragmentToRegistrationFragment())
+                        }
                         LogInSideEffect.NavigateBack -> {
-                            Toast.makeText(
-                                requireContext(),
-                                "log in canceled!",
-                                Toast.LENGTH_SHORT
-                            ).show()
                             findNavController().navigate(
                                 LogInFragmentDirections
                                     .actionLogInFragmentToHomeFragment(),

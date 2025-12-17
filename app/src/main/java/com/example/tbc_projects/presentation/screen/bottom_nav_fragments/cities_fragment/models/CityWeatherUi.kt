@@ -1,5 +1,9 @@
 package com.example.tbc_projects.presentation.screen.bottom_nav_fragments.cities_fragment.models
 
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
+
+@Parcelize
 data class CityWeatherUi(
     val id: String,
     val city: String,
@@ -10,4 +14,4 @@ data class CityWeatherUi(
     val humidity: Int,
     val lat: Double,
     val lng: Double,
-)
+): Parcelable

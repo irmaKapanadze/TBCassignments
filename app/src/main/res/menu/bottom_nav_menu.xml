@@ -2,17 +2,13 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
-        android:id="@+id/clothesFragment2"
+        android:id="@+id/clothesFragment"
         android:icon="@drawable/sleeves_purple_black_football_shirt_svgrepo_com"
         android:title="@string/clothes" />
 
     <item
-        android:id="@+id/locationFragment"
+        android:id="@+id/citiesFragment"
         android:icon="@drawable/location_svgrepo_com"
         android:title="@string/location"/>
 
-    <item
-        android:id="@+id/profileInfoFragment"
-        android:icon="@drawable/avatar_profile_svgrepo_com"
-        android:title="@string/personal_info"/>
 </menu>

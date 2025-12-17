@@ -7,7 +7,7 @@ import com.example.tbc_projects.domain.models.Season
 import com.example.tbc_projects.domain.models.Style
 import com.example.tbc_projects.domain.models.Weather
 
-class FilterGarmentsByConditionsUseCase {
+class FilterClothesByConditionsUseCase {
     operator fun invoke(
         garments: List<Garment>,
         gender: Gender,

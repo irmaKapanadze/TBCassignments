@@ -1,10 +1,13 @@
 package com.example.tbc_projects.presentation.screen.bottom_nav_fragments.cities_fragment
 
+import android.annotation.SuppressLint
 import android.widget.ArrayAdapter
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.findNavController
+import com.example.tbc_projects.NavGraphDirections
 import com.example.tbc_projects.R
 import com.example.tbc_projects.databinding.FragmentCitiesBinding
 import com.example.tbc_projects.presentation.common.BaseFragment
@@ -38,7 +41,9 @@ class CitiesFragment :
             MarkerOptions()
                 .position(latLng)
                 .title(city.city)
-        )
+        )?.apply {
+            tag = city
+        }
 
         map.animateCamera(
             CameraUpdateFactory.newLatLngZoom(latLng, 12f)
@@ -74,9 +79,27 @@ class CitiesFragment :
         }
     }
 
+    @SuppressLint("PotentialBehaviorOverride")
     override fun onMapReady(map: GoogleMap) {
         googleMap = map
         map.uiSettings.isZoomControlsEnabled = true
+        viewModel.state.value.selectedCity?.let {
+            showSelectedCity(it)
+        }
+        map.setOnMarkerClickListener { marker ->
+            val city = marker.tag as? CityWeatherUi
+                ?: return@setOnMarkerClickListener false
+            val parentNavController =
+                requireActivity()
+                    .findNavController(R.id.fragmentContainer)
+
+            val direction =
+                NavGraphDirections.actionGlobalCitiesBottomSheet(city)
+
+            parentNavController.navigate(direction)
+
+            true
+        }
     }
     private fun setupCityDropdown(cities: List<CityWeatherUi>) {
         val adapter = ArrayAdapter(

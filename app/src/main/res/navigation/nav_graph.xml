@@ -3,55 +3,89 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
     app:startDestination="@id/splashFragment">
+
+    <action
+        android:id="@+id/action_global_citiesBottomSheet"
+        app:destination="@id/citiesBottomSheet" />
+
     <fragment
         android:id="@+id/splashFragment"
         android:name="com.example.tbc_projects.presentation.screen.splash_fragment.SplashFragment"
-        android:label="SplashFragment" >
+        android:label="SplashFragment">
+
         <action
             android:id="@+id/action_splashFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
+
         <action
             android:id="@+id/action_splashFragment_to_profileFragment2"
-            app:destination="@id/profileFragment2" />
+            app:destination="@id/profileFragment" />
     </fragment>
+
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.example.tbc_projects.presentation.screen.home_fragment.HomeFragment"
-        android:label="HomeFragment" >
+        android:label="HomeFragment">
+
         <action
             android:id="@+id/action_homeFragment_to_logInFragment"
             app:destination="@id/logInFragment" />
+
         <action
             android:id="@+id/action_homeFragment_to_registrationFragment"
             app:destination="@id/registrationFragment" />
     </fragment>
+
     <fragment
         android:id="@+id/logInFragment"
         android:name="com.example.tbc_projects.presentation.screen.log_in_fragment.LogInFragment"
-        android:label="LogInFragment" >
+        android:label="LogInFragment">
+
         <action
             android:id="@+id/action_logInFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
+
         <action
             android:id="@+id/action_logInFragment_to_registrationFragment"
             app:destination="@id/registrationFragment" />
+
         <action
             android:id="@+id/action_logInFragment_to_profileFragment2"
-            app:destination="@id/profileFragment2" />
+            app:destination="@id/profileFragment" />
     </fragment>
+
     <fragment
         android:id="@+id/registrationFragment"
         android:name="com.example.tbc_projects.presentation.screen.register_fragment.RegistrationFragment"
-        android:label="RegistrationFragment" >
+        android:label="RegistrationFragment">
+
         <action
             android:id="@+id/action_registrationFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
+
         <action
             android:id="@+id/action_registrationFragment_to_logInFragment"
             app:destination="@id/logInFragment" />
     </fragment>
+
     <fragment
-        android:id="@+id/profileFragment2"
+        android:id="@+id/profileFragment"
         android:name="com.example.tbc_projects.presentation.screen.bottom_nav_fragments.container_fragment.ProfileFragment"
         android:label="ProfileFragment" />
+
+    <dialog
+        android:id="@+id/citiesBottomSheet"
+        android:name="com.example.tbc_projects.presentation.screen.bottom_nav_fragments.cities_bottom_sheet.CitiesBottomSheet"
+        android:label="CitiesBottomSheet">
+
+        <argument
+            android:name="city"
+            app:argType="com.example.tbc_projects.presentation.screen.bottom_nav_fragments.cities_fragment.models.CityWeatherUi" />
+    </dialog>
+    <action
+        android:id="@+id/action_global_to_home"
+        app:destination="@id/homeFragment"
+        app:popUpTo="@id/profileFragment"
+        app:popUpToInclusive="true" />
+
 </navigation>

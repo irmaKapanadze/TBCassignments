@@ -11,6 +11,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.tbc_projects.databinding.FragmentRegistrationBinding
 import com.example.tbc_projects.presentation.common.BaseFragment
 import com.example.tbc_projects.presentation.extensions.setVisible
+import com.example.tbc_projects.presentation.screen.log_in_fragment.LogInFragmentDirections
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -39,24 +40,13 @@ class RegistrationFragment : BaseFragment<FragmentRegistrationBinding>(FragmentR
                         }
 
                         RegisterSideEffect.NavigateNext -> {
-                            Toast.makeText(
-                                requireContext(),
-                                "Registration success!",
-                                Toast.LENGTH_SHORT
-                            ).show()
                             findNavController().navigate(RegistrationFragmentDirections.actionRegistrationFragmentToLogInFragment())
                         }
                         RegisterSideEffect.NavigateBack -> {
-                            Toast.makeText(
-                                requireContext(),
-                                "Registration canceled!",
-                                Toast.LENGTH_SHORT
-                            ).show()
                             findNavController().navigate(
-                                RegistrationFragmentDirections
-                                    .actionRegistrationFragmentToHomeFragment(),
+                                RegistrationFragmentDirections.actionRegistrationFragmentToHomeFragment(),
                                 NavOptions.Builder()
-                                    .setPopUpTo(R.id.registrationFragment, true)
+                                    .setPopUpTo(R.id.logInFragment, true)
                                     .build()
                             )
                         }

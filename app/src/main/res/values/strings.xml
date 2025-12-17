@@ -27,4 +27,11 @@
     <string name="personal_info">Personal Info</string>
     <string name="choose_city">Choose a city</string>
     <string name="select_city">Select a city</string>
+    <string name="city_tv">City:</string>
+    <string name="country_tv">Country:</string>
+    <string name="condition_tv">Condition:</string>
+    <string name="temperature_tv">Temperature:</string>
+    <string name="humidity_tv">Humidity:</string>
+    <string name="clothes_fragment_statement">\tHello!We will find a perfect match for you today.</string>
+    <string name="log_out">Log Out</string>
 </resources>
