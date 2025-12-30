@@ -7,13 +7,5 @@
     <color name="blue">#0000FF</color>
     <color name="gray">#8E8E93</color>
     <color name="green">#32D74B</color>
-    <color name="navigation_bar_color">#30444E</color>
-    <color name="lavender">#E6E6FA</color>
-    <color name="lilac">#C8A2C8</color>
-    <color name="mauve">#E0B0FF</color>
-    <color name="amethyst">#9966CC</color>
-    <color name="wisteria">#C9A0DC</color>
-    <color name="orchid">#DA70D6</color>
-    <color name="periwinkle">#CCCCFF</color>
-    <color name="dark_amethyst">#4A2C5E</color>
+    <color name="light_gray">#F5F5F5</color>
 </resources>

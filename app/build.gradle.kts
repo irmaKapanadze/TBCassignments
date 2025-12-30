@@ -14,12 +14,6 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        resValue(
-            "string",
-            "google_maps_key",
-            "AIzaSyCKhvEfGX7lV1K4wpmG3SW3hCQNtbfEkVU"
-        )
-
         defaultConfig {
             applicationId = "com.example.tbc_projects"
             minSdk = 31
