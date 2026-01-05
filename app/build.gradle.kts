@@ -32,7 +32,7 @@ android {
             buildConfigField(
                 "String",
                 "BASE_URL",
-                "\"http://34.52.231.181:8080/api/\""
+                "\"https://reqres.in/api/\""
             )
         }
         release {
@@ -44,7 +44,7 @@ android {
             buildConfigField(
                 "String",
                 "BASE_URL",
-                "\"http://34.52.231.181:8080/api/\""
+                "\"https://reqres.in/api/\""
             )
         }
     }
