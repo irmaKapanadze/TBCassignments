@@ -1,13 +1,6 @@
-package com.example.homework3.presentation.authentication.home_page_fragment
+package com.example.homework3.presentation
 
-import android.view.ViewGroup
-import androidx.recyclerview.widget.DiffUtil
-import com.example.homework3.data.auth.models.User
-import androidx.recyclerview.widget.ListAdapter
-import androidx.recyclerview.widget.RecyclerView
-import com.example.homework3.databinding.UserItemBinding
-import android.view.LayoutInflater
-
+/*
 class UsersAdapter:ListAdapter<User,UsersAdapter.UserViewHolder>(diffUtil){
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -37,4 +30,4 @@ class UsersAdapter:ListAdapter<User,UsersAdapter.UserViewHolder>(diffUtil){
          }
      }
  }
-}
+}*/

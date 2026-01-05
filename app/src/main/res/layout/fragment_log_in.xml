@@ -5,8 +5,7 @@
     android:id="@+id/log_in_fragment_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    tools:context=".presentation.authentication.log_in_fragment.LogInFragment">
+    android:background="@color/white">
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/elipse1"

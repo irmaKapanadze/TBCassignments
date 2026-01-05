@@ -6,7 +6,7 @@
     app:startDestination="@id/splashFragment">
     <fragment
         android:id="@+id/splashFragment"
-        android:name="com.example.homework3.presentation.authentication.splash_fragment.SplashFragment"
+        android:name="com.example.homework3.presentation.screen.splash.SplashFragment"
         android:label="SplashFragment" >
         <action
             android:id="@+id/action_splashFragment_to_logInFragment2"
@@ -21,7 +21,7 @@
     </fragment>
     <fragment
         android:id="@+id/homePageFragment2"
-        android:name="com.example.homework3.presentation.authentication.home_page_fragment.HomePageFragment"
+        android:name="com.example.homework3.presentation.screen.home.HomePageFragment"
         android:label="HomePageFragment" >
         <action
             android:id="@+id/action_homePageFragment2_to_profileInfoFragment"
@@ -29,7 +29,7 @@
     </fragment>
     <fragment
         android:id="@+id/logInFragment2"
-        android:name="com.example.homework3.presentation.authentication.log_in_fragment.LogInFragment"
+        android:name="com.example.homework3.presentation.screen.log_in.LogInFragment"
         android:label="fragment_log_in"
         tools:layout="@layout/fragment_log_in" >
         <action
@@ -41,7 +41,7 @@
     </fragment>
     <fragment
         android:id="@+id/registerFragment2"
-        android:name="com.example.homework3.presentation.authentication.register_fragment.RegisterFragment"
+        android:name="com.example.homework3.presentation.screen.register.RegisterFragment"
         android:label="fragment_register"
         tools:layout="@layout/fragment_register" >
         <action
@@ -50,7 +50,7 @@
     </fragment>
     <fragment
         android:id="@+id/profileInfoFragment"
-        android:name="com.example.homework3.presentation.authentication.profile_info_fragment.ProfileInfoFragment"
+        android:name="com.example.homework3.presentation.screen.profile.ProfileInfoFragment"
         android:label="ProfileInfoFragment" >
         <action
             android:id="@+id/action_profileInfoFragment_to_logInFragment2"
