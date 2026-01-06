@@ -3,7 +3,9 @@ package com.example.homework3
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.homework3.databinding.ActivityMainBinding
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class TBCActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
