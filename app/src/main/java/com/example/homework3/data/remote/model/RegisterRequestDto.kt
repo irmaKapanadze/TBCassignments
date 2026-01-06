@@ -5,8 +5,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class RegisterRequestDto(
-    @SerialName("email")
     val email: String,
-    @SerialName("password")
     val password: String,
 )

@@ -1,5 +1,6 @@
 package com.example.homework3.data.repository
 
+import android.util.Log
 import com.example.homework3.data.common.HandleResponse
 import com.example.homework3.data.common.asResource
 import com.example.homework3.data.remote.mapper.toDomain
@@ -17,10 +18,12 @@ class RegisterRepositoryImpl @Inject constructor(
     val handleResponse: HandleResponse,
 ) : RegisterRepository {
     override fun registerUser(request: RegisterRequest): Flow<Resource<RegisterResponse>>{
+        Log.d("RegisterRepository", "request=$request")
         return handleResponse.safeApiCall {
             service.registerUser(request.toDto())
-        }.asResource {
-            it.toDomain()
+        }.asResource {dto->
+            Log.d("RegisterRepository", "response dto=$dto")
+            dto.toDomain()
         }
     }
 }

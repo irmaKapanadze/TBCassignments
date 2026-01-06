@@ -9,6 +9,7 @@ import retrofit2.http.Headers
 import retrofit2.http.POST
 
 interface RegisterService {
+    @Headers("x-api-key: reqres-free-v1")
     @POST("register")
     suspend fun registerUser(@Body request: RegisterRequestDto): Response<RegisterResponseDto>
 }
