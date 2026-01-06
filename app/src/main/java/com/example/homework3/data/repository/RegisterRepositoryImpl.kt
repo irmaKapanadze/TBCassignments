@@ -1,8 +1,7 @@
 package com.example.homework3.data.repository
 
 import com.example.homework3.data.common.HandleResponse
-import com.example.homework3.data.common.mapData
-import com.example.homework3.data.common.mapResource
+import com.example.homework3.data.common.asResource
 import com.example.homework3.data.remote.mapper.toDomain
 import com.example.homework3.data.remote.service.RegisterService
 import com.example.homework3.domain.common.Resource
@@ -12,7 +11,6 @@ import com.example.homework3.domain.repository.RegisterRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import com.example.homework3.data.remote.mapper.toDto
-import kotlinx.coroutines.flow.map
 
 class RegisterRepositoryImpl @Inject constructor(
     val service: RegisterService,
@@ -21,7 +19,7 @@ class RegisterRepositoryImpl @Inject constructor(
     override fun registerUser(request: RegisterRequest): Flow<Resource<RegisterResponse>> {
         return handleResponse.safeApiCall {
             service.registerUser(request.toDto())
-        }.mapResource {
+        }.asResource {
             it.toDomain()
         }
     }
