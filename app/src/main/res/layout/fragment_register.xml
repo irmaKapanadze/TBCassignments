@@ -1,34 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/register_fragment_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
+
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/back_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_margin="36dp"
         android:src="@drawable/left_arrow_svgrepo_com"
-        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        android:layout_margin="36dp"/>
+        app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/elipse1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:src="@drawable/ellipse_1"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:src="@drawable/ellipse_1" />
+        app:layout_constraintTop_toTopOf="parent" />
+
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/elipse2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
+        android:src="@drawable/ellipse_2"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:src="@drawable/ellipse_2" />
+        app:layout_constraintStart_toStartOf="parent" />
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/photo"
@@ -43,10 +44,10 @@
         android:id="@+id/title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="64dp"
         android:fontFamily="@font/roboto_medium"
         android:text="@string/register"
         android:textSize="48sp"
-        android:layout_marginTop="64dp"
         app:layout_constraintBottom_toTopOf="@id/photo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -56,8 +57,8 @@
         android:id="@+id/edit_text_email_layout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
         android:layout_marginHorizontal="32dp"
+        android:layout_marginTop="12dp"
         android:background="@drawable/button_background"
         android:backgroundTint="@color/light_purple"
         android:paddingHorizontal="32dp"
@@ -94,8 +95,8 @@
         android:id="@+id/edit_text_Username_layout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
         android:layout_marginHorizontal="32dp"
+        android:layout_marginTop="12dp"
         android:background="@drawable/button_background"
         android:backgroundTint="@color/light_purple"
         android:paddingHorizontal="32dp"
@@ -127,10 +128,10 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_marginHorizontal="32dp"
         android:id="@+id/edit_text_password_layout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
         android:layout_marginTop="12dp"
         android:background="@drawable/button_background"
         android:backgroundTint="@color/light_purple"
@@ -156,6 +157,7 @@
             android:layout_marginStart="32dp"
             android:background="@android:color/transparent"
             android:hint="@string/password"
+            android:inputType="textPassword"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/image3"
@@ -164,10 +166,10 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_marginHorizontal="32dp"
         android:id="@+id/edit_text_repeat_password_layout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
         android:layout_marginTop="12dp"
         android:background="@drawable/button_background"
         android:backgroundTint="@color/light_purple"
@@ -193,6 +195,7 @@
             android:layout_marginStart="32dp"
             android:background="@android:color/transparent"
             android:hint="@string/repeat"
+            android:inputType="textPassword"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/image4"
@@ -206,16 +209,24 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="32dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/edit_text_repeat_password_layout"
         android:layout_marginTop="12dp"
         android:background="@drawable/button_background"
         android:backgroundTint="@color/purple"
+        android:fontFamily="@font/roboto_medium"
         android:text="@string/register"
-        android:textColor="@color/white"
         android:textAllCaps="false"
+        android:textColor="@color/white"
         android:textSize="23sp"
-        android:fontFamily="@font/roboto_medium"/>
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edit_text_repeat_password_layout" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="36dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

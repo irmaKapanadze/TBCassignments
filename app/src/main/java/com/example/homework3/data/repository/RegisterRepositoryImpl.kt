@@ -16,7 +16,7 @@ class RegisterRepositoryImpl @Inject constructor(
     val service: RegisterService,
     val handleResponse: HandleResponse,
 ) : RegisterRepository {
-    override fun registerUser(request: RegisterRequest): Flow<Resource<RegisterResponse>> {
+    override fun registerUser(request: RegisterRequest): Flow<Resource<RegisterResponse>>{
         return handleResponse.safeApiCall {
             service.registerUser(request.toDto())
         }.asResource {

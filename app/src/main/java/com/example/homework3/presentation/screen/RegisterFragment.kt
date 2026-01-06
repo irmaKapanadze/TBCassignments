@@ -1,30 +1,68 @@
 package com.example.homework3.presentation.screen
 
-import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.util.Log
 import androidx.fragment.app.viewModels
-import com.example.homework3.R
 import com.example.homework3.databinding.FragmentRegisterBinding
-import com.example.homework3.domain.model.RegisterRequest
 import com.example.homework3.presentation.common.BaseFragment
+import com.example.homework3.presentation.extensions.collectWithLifecycle
+import com.example.homework3.presentation.extensions.setVisible
+import com.example.homework3.presentation.extensions.showSnackBar
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class RegisterFragment : BaseFragment<FragmentRegisterBinding>(FragmentRegisterBinding::inflate) {
     private val registerViewModel: RegisterViewModel by viewModels()
-    override fun bind() {
-        //....
-    }
-
     override fun listeners() {
-        registerViewModel.register(RegisterRequest("eve.holt@reqres.in","pk"))
+        with(binding) {
+            registerButton.setOnClickListener {
+                val email = emailInput.text.toString().trim()
+                val username = usernameInput.text.toString().trim()
+                val password1 = passwordInput.text.toString().trim()
+                val password2 = passwordInput2.text.toString().trim()
+                Log.d("RegisterFragment", "email=${email}, password=${password1}")
+                registerViewModel.onEvent(
+                    RegisterEvent.OnRegisterClicked(
+                        email,
+                        username,
+                        password1,
+                        password2
+                    )
+                )
+            }
+            backButton.setOnClickListener {
+                registerViewModel.onEvent(RegisterEvent.OnBackClicked)
+            }
+        }
     }
 
     override fun observes() {
-        //....
-    }
+        collectWithLifecycle {
+            with(binding) {
+                launch {
+                    registerViewModel.state.collect { state ->
+                        progressBar.setVisible(state.isLoading)
+                    }
+                }
 
+                launch {
+                    registerViewModel.sideEffect.collect { effect ->
+                        when (effect) {
+                            RegisterSideEffect.NavigateToLogIn -> {
+                                // navigation to login
+                            }
+
+                            RegisterSideEffect.NavigateBack -> {
+                                // popBackStack()
+                            }
+
+                            is RegisterSideEffect.ShowError -> {
+                                root.showSnackBar(effect.errorMessage)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

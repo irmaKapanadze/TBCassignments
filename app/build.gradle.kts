@@ -99,7 +99,6 @@ dependencies {
     implementation(libs.google.protobuf.kotlin.lite)
     implementation(libs.androidx.viewpager2)
     implementation(libs.material.v1130)
-    implementation(libs.converter.gson)
 }
 protobuf {
     protoc {
