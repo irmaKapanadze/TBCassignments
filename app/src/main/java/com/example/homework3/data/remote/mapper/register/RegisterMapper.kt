@@ -1,4 +1,4 @@
-package com.example.homework3.data.remote.mapper
+package com.example.homework3.data.remote.mapper.register
 
 import com.example.homework3.data.remote.model.register.RegisterRequestDto
 import com.example.homework3.data.remote.model.register.RegisterResponseDto

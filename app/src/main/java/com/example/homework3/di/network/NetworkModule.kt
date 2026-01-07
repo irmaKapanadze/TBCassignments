@@ -3,6 +3,7 @@ package com.example.homework3.di.network
 import com.example.homework3.data.remote.service.register.RegisterService
 import com.example.homework3.BuildConfig
 import com.example.homework3.data.remote.service.login.LogInService
+import com.example.homework3.data.remote.service.user.UserService
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
@@ -24,6 +25,7 @@ object NetworkModule {
         HttpLoggingInterceptor().apply {
             level = HttpLoggingInterceptor.Level.BODY
         }
+
     @Provides
     @Singleton
     fun provideOkHttpClient(
@@ -64,4 +66,10 @@ object NetworkModule {
     @Singleton
     fun provideLogInService(retrofit: Retrofit): LogInService =
         retrofit.create(LogInService::class.java)
+
+    @Provides
+    @Singleton
+    fun provideUsersService(retrofit: Retrofit): UserService =
+        retrofit.create(UserService::class.java)
+
 }

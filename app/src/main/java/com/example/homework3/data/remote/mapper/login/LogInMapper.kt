@@ -1,4 +1,4 @@
-package com.example.homework3.data.remote.mapper
+package com.example.homework3.data.remote.mapper.login
 
 import com.example.homework3.data.remote.model.login.LogInRequestDto
 import com.example.homework3.data.remote.model.login.LogInResponseDto
