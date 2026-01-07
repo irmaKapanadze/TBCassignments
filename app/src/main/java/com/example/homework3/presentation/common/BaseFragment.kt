@@ -24,7 +24,7 @@ abstract class BaseFragment<VB : ViewBinding>(private val inflate: (LayoutInflat
         listeners()
         observes()
     }
-    protected abstract fun listeners()
+    protected open fun listeners() {}
     protected abstract fun observes()
     override fun onDestroyView() {
         _binding = null
