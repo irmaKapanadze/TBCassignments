@@ -1,4 +1,5 @@
 package com.example.homework3.presentation.screen.home
 
-class HomeSideEffect {
+sealed interface HomeSideEffect {
+    data object NavigateToProfile: HomeSideEffect
 }

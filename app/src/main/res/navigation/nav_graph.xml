@@ -29,9 +29,21 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.example.homework3.presentation.screen.home.HomeFragment"
-        android:label="HomeFragment" />
+        android:label="HomeFragment" >
+        <action
+            android:id="@+id/action_homeFragment_to_profileInfoFragment"
+            app:destination="@id/profileInfoFragment" />
+    </fragment>
     <fragment
         android:id="@+id/registerFragment"
         android:name="com.example.homework3.presentation.screen.register.RegisterFragment"
         android:label="RegisterFragment" />
+    <fragment
+        android:id="@+id/profileInfoFragment"
+        android:name="com.example.homework3.presentation.profile_info.ProfileInfoFragment"
+        android:label="ProfileInfoFragment" >
+        <action
+            android:id="@+id/action_profileInfoFragment_to_logInFragment"
+            app:destination="@id/logInFragment" />
+    </fragment>
 </navigation>
