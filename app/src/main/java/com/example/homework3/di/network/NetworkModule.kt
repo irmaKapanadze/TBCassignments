@@ -35,7 +35,7 @@ object NetworkModule {
             .addInterceptor { chain ->
                 val newRequest = chain.request()
                     .newBuilder()
-                    .addHeader("x-api-key", "reqres-free-v1")
+        //            .addHeader("x-api-key", "reqres-free-v1")
                     .build()
 
                 chain.proceed(newRequest)
