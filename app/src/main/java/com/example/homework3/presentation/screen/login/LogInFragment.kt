@@ -38,6 +38,7 @@ class LogInFragment : BaseFragment<FragmentLogInBinding>(FragmentLogInBinding::i
             }
         }
     }
+
     override fun observes() {
         collectWithLifecycle {
             with(binding) {
@@ -53,9 +54,11 @@ class LogInFragment : BaseFragment<FragmentLogInBinding>(FragmentLogInBinding::i
                             is LogInSideEffect.NavigateToHome -> {
                                 findNavController().navigate(LogInFragmentDirections.actionLogInFragmentToHomeFragment())
                             }
+
                             is LogInSideEffect.ShowError -> {
                                 root.showSnackBar(effect.errorMessage)
                             }
+
                             is LogInSideEffect.NavigateToRegister -> {
                                 findNavController().navigate(LogInFragmentDirections.actionLogInFragmentToRegisterFragment())
                             }

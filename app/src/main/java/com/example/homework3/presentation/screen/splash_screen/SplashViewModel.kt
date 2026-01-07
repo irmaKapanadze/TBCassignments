@@ -2,7 +2,7 @@ package com.example.homework3.presentation.screen.splash_screen
 
 import androidx.lifecycle.viewModelScope
 import com.example.homework3.domain.use_case.datastore.GetPreferencesUseCase
-import com.example.homework3.domain.use_case.datastore.PreferencesKey
+import com.example.homework3.domain.datastore.PreferencesKey
 import com.example.homework3.presentation.common.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job

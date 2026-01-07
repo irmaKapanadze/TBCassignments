@@ -25,16 +25,17 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun registerUser(
-        requestUi: RegisterRequestUi
+        requestUi: RegisterRequestUi,
     ) {
         viewModelScope.launch {
             registerUseCase(requestUi.toDomain()).collect { resource ->
                 when (resource) {
-                            is Resource.Loader -> {
+                    is Resource.Loader -> {
                         updateState {
                             copy(isLoading = resource.isLoading)
                         }
                     }
+
                     is Resource.Success -> emitSideEffect(RegisterSideEffect.NavigateToLogIn)
                     is Resource.Error -> emitSideEffect(RegisterSideEffect.ShowError(resource.errorMessage))
                 }

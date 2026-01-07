@@ -22,6 +22,6 @@ class LogInUseCase @Inject constructor(private val repository: LogInRepository) 
                 repository.logInUser(
                     LogInRequest(email, password)
                 )
-        )
+                )
     }
 }

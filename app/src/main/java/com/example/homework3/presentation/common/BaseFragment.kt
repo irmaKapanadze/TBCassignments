@@ -13,7 +13,7 @@ abstract class BaseFragment<VB : ViewBinding>(private val inflate: (LayoutInflat
     protected val binding get() = _binding!!
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         _binding = inflate(inflater, container, false)
         return binding.root
@@ -25,6 +25,7 @@ abstract class BaseFragment<VB : ViewBinding>(private val inflate: (LayoutInflat
         listeners()
         observes()
     }
+
     protected open fun listeners() {}
     protected open fun binds() {}
     protected abstract fun observes()

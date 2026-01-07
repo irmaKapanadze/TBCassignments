@@ -11,9 +11,10 @@ fun RegisterRequest.toDto(): RegisterRequestDto {
         password = this.password
     )
 }
-fun RegisterResponseDto.toDomain(): RegisterResponse{
+
+fun RegisterResponseDto.toDomain(): RegisterResponse {
     return RegisterResponse(
-        id=this.id,
-        token=this.token
+        id = this.id,
+        token = this.token
     )
 }

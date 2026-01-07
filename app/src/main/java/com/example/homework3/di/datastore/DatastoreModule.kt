@@ -19,13 +19,13 @@ object DatastoreModule {
     @Provides
     @Singleton
     fun provideDataStore(
-        @ApplicationContext context: Context
+        @ApplicationContext context: Context,
     ): DataStore<Preferences> = context.dataStore
 
     @Provides
     @Singleton
     fun provideDataStoreManager(
-        dataStore: DataStore<Preferences>
+        dataStore: DataStore<Preferences>,
     ): DataStoreManager =
         DataStoreManagerImpl(dataStore)
 }

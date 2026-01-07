@@ -2,7 +2,7 @@ package com.example.homework3.presentation.screen.login
 
 import androidx.lifecycle.viewModelScope
 import com.example.homework3.domain.common.Resource
-import com.example.homework3.domain.use_case.datastore.PreferencesKey
+import com.example.homework3.domain.datastore.PreferencesKey
 import com.example.homework3.domain.use_case.datastore.SetPreferencesUseCase
 import com.example.homework3.domain.use_case.login.LogInUseCase
 import com.example.homework3.presentation.common.BaseViewModel
@@ -33,6 +33,7 @@ class LogInViewModel @Inject constructor(
             LogInEvent.OnRegisterClicked -> emitSideEffect(LogInSideEffect.NavigateToRegister)
         }
     }
+
     private fun onEmailChanged(email: String) {
         updateButtonState(email = email, password = currentPassword)
     }
@@ -40,6 +41,7 @@ class LogInViewModel @Inject constructor(
     private fun onPasswordChanged(password: String) {
         updateButtonState(email = currentEmail, password = password)
     }
+
     private fun updateButtonState(email: String, password: String) {
         currentEmail = email
         currentPassword = password
@@ -49,6 +51,7 @@ class LogInViewModel @Inject constructor(
             )
         }
     }
+
     private fun login(request: LogInRequestUi) {
         viewModelScope.launch {
             logInUseCase(request.toDomain()).collect { resource ->
@@ -56,6 +59,10 @@ class LogInViewModel @Inject constructor(
                     is Resource.Loader -> updateState { copy(isLoading = resource.isLoading) }
                     is Resource.Success -> {
                         val token = resource.data.token
+                        setPreferencesUseCase(
+                            PreferencesKey.USER_EMAIL,
+                            request.email
+                        )
                         if (state.value.rememberMe) {
                             setPreferencesUseCase(
                                 PreferencesKey.AUTH_TOKEN,
@@ -64,6 +71,7 @@ class LogInViewModel @Inject constructor(
                         }
                         emitSideEffect(LogInSideEffect.NavigateToHome)
                     }
+
                     is Resource.Error -> emitSideEffect(LogInSideEffect.ShowError(resource.errorMessage))
                 }
             }

@@ -1,8 +1,8 @@
-package com.example.homework3.domain.use_case.datastore
+package com.example.homework3.domain.datastore
 
 import androidx.datastore.preferences.core.stringPreferencesKey
 
-object PreferencesKeys {
+object PreferencesKey {
     val AUTH_TOKEN = stringPreferencesKey("auth_token")
     val USER_EMAIL = stringPreferencesKey("user_email")
 }

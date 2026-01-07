@@ -10,12 +10,12 @@ import javax.inject.Inject
 
 class RegisterUseCase @Inject constructor(private val repository: RegisterRepository) {
     operator fun invoke(
-        request: RegisterRequest
+        request: RegisterRequest,
     ): Flow<Resource<RegisterResponse>> {
-        val email=request.email
-        val username=request.username
-        val password1=request.password
-        val password2=request.password2
+        val email = request.email
+        val username = request.username
+        val password1 = request.password
+        val password2 = request.password2
         if (email.isBlank() || username!!.isBlank() || password1.isBlank() || password2!!.isBlank()) {
             return flowOf(Resource.Error("Fill the fields!"))
         }

@@ -4,5 +4,5 @@ data class UserResponseUi(
     val page: Int,
     val perPage: Int,
     val total: Int,
-    val totalPages: Int
+    val totalPages: Int,
 )

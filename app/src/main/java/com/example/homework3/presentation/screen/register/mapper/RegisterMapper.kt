@@ -6,6 +6,8 @@ import com.example.homework3.presentation.screen.register.model.RegisterRequestU
 fun RegisterRequestUi.toDomain(): RegisterRequest {
     return RegisterRequest(
         email = this.email,
-        password = this.password
+        password = this.password,
+        username = this.username,
+        password2 = this.password2
     )
 }

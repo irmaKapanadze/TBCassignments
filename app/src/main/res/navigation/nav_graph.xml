@@ -37,10 +37,14 @@
     <fragment
         android:id="@+id/registerFragment"
         android:name="com.example.homework3.presentation.screen.register.RegisterFragment"
-        android:label="RegisterFragment" />
+        android:label="RegisterFragment" >
+        <action
+            android:id="@+id/action_registerFragment_to_logInFragment"
+            app:destination="@id/logInFragment" />
+    </fragment>
     <fragment
         android:id="@+id/profileInfoFragment"
-        android:name="com.example.homework3.presentation.profile_info.ProfileInfoFragment"
+        android:name="com.example.homework3.presentation.screen.profile_info.ProfileInfoFragment"
         android:label="ProfileInfoFragment" >
         <action
             android:id="@+id/action_profileInfoFragment_to_logInFragment"

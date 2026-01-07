@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
     alias(libs.plugins.protobuf)
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -14,7 +15,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.tbc_collab_android"
+        applicationId = "com.example.homework3"
         minSdk = 31
         targetSdk = 36
         versionCode = 1
@@ -99,6 +100,7 @@ dependencies {
     implementation(libs.google.protobuf.kotlin.lite)
     implementation(libs.androidx.viewpager2)
     implementation(libs.material.v1130)
+    implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
 }
 protobuf {
     protoc {

@@ -1,7 +1,7 @@
 package com.example.homework3.presentation.screen.register
 
-import android.util.Log
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import com.example.homework3.databinding.FragmentRegisterBinding
 import com.example.homework3.presentation.common.BaseFragment
 import com.example.homework3.presentation.extensions.collectWithLifecycle
@@ -21,14 +21,13 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(FragmentRegisterB
                 val username = usernameInput.text.toString().trim()
                 val password1 = passwordInput.text.toString().trim()
                 val password2 = passwordInput2.text.toString().trim()
-                Log.d("RegisterFragment", "email=${email}, password=${password1}")
                 registerViewModel.onEvent(
                     RegisterEvent.OnRegisterClicked(
                         RegisterRequestUi(
-                            email,
-                            username,
-                            password1,
-                            password2
+                            email=email,
+                            username=username,
+                            password=password1,
+                            password2=password2
                         )
                     )
                 )
@@ -52,11 +51,14 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(FragmentRegisterB
                     registerViewModel.sideEffect.collect { effect ->
                         when (effect) {
                             RegisterSideEffect.NavigateToLogIn -> {
-                                // navigation to login
+                                findNavController().navigate(
+                                    RegisterFragmentDirections
+                                        .actionRegisterFragmentToLogInFragment()
+                                )
                             }
 
                             RegisterSideEffect.NavigateBack -> {
-                                // popBackStack()
+                                findNavController().popBackStack()
                             }
 
                             is RegisterSideEffect.ShowError -> {

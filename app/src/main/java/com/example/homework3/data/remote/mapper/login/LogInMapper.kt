@@ -11,8 +11,9 @@ fun LogInRequest.toDto(): LogInRequestDto {
         password = this.password
     )
 }
+
 fun LogInResponseDto.toDomain(): LogInResponse {
     return LogInResponse(
-        token=this.token
+        token = this.token
     )
 }

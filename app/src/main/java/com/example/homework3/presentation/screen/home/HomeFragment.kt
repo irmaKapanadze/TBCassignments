@@ -1,17 +1,21 @@
 package com.example.homework3.presentation.screen.home
 
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.lifecycleScope
-import androidx.navigation.fragment.R
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.homework3.databinding.FragmentHomePageBinding
 import com.example.homework3.presentation.common.BaseFragment
 import com.example.homework3.presentation.extensions.collectWithLifecycle
 import com.example.homework3.presentation.screen.home.adapter.UsersAdapter
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
 
-class HomeFragment : BaseFragment<FragmentHomePageBinding>(FragmentHomePageBinding::inflate) {
+@AndroidEntryPoint
+class HomeFragment :
+    BaseFragment<FragmentHomePageBinding>(FragmentHomePageBinding::inflate) {
+
     private val homeViewModel: HomeViewModel by viewModels()
+
     private val homeAdapter by lazy {
         UsersAdapter()
     }
@@ -33,7 +37,7 @@ class HomeFragment : BaseFragment<FragmentHomePageBinding>(FragmentHomePageBindi
 
     override fun observes() {
         collectWithLifecycle {
-            homeViewModel.users.collect{ pagingData ->
+            homeViewModel.users.collectLatest { pagingData ->
                 homeAdapter.submitData(pagingData)
             }
         }
@@ -42,7 +46,8 @@ class HomeFragment : BaseFragment<FragmentHomePageBinding>(FragmentHomePageBindi
                 when (effect) {
                     HomeSideEffect.NavigateToProfile -> {
                         findNavController().navigate(
-                            HomeFragmentDirections.actionHomeFragmentToProfileInfoFragment()
+                            HomeFragmentDirections
+                                .actionHomeFragmentToProfileInfoFragment()
                         )
                     }
                 }
