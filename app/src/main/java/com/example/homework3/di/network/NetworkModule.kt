@@ -1,7 +1,8 @@
 package com.example.homework3.di.network
 
-import com.example.homework3.data.remote.service.RegisterService
+import com.example.homework3.data.remote.service.register.RegisterService
 import com.example.homework3.BuildConfig
+import com.example.homework3.data.remote.service.login.LogInService
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
@@ -17,27 +18,33 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
-
     @Provides
     @Singleton
-    fun provideOkHttpClient(): OkHttpClient =
+    fun provideLoggingInterceptor(): HttpLoggingInterceptor =
+        HttpLoggingInterceptor().apply {
+            level = HttpLoggingInterceptor.Level.BODY
+        }
+    @Provides
+    @Singleton
+    fun provideOkHttpClient(
+        loggingInterceptor: HttpLoggingInterceptor
+    ): OkHttpClient =
         OkHttpClient.Builder()
-            .addInterceptor(
-                HttpLoggingInterceptor().apply {
-                    level = HttpLoggingInterceptor.Level.BODY
-                }
-            )
+            .addInterceptor { chain ->
+                val newRequest = chain.request()
+                    .newBuilder()
+                    .addHeader("x-api-key", "reqres-free-v1")
+                    .build()
+
+                chain.proceed(newRequest)
+            }
+            .addInterceptor(loggingInterceptor)
             .build()
 
     @Provides
     @Singleton
-    fun provideRetrofit(
-        okHttpClient: OkHttpClient,
-    ): Retrofit {
-        val json = Json {
-            ignoreUnknownKeys = true
-            encodeDefaults = true
-        }
+    fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
+        val json = Json { ignoreUnknownKeys = true }
 
         return Retrofit.Builder()
             .baseUrl(BuildConfig.BASE_URL)
@@ -50,8 +57,11 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideRegisterService(
-        retrofit: Retrofit,
-    ): RegisterService =
+    fun provideRegisterService(retrofit: Retrofit): RegisterService =
         retrofit.create(RegisterService::class.java)
+
+    @Provides
+    @Singleton
+    fun provideLogInService(retrofit: Retrofit): LogInService =
+        retrofit.create(LogInService::class.java)
 }

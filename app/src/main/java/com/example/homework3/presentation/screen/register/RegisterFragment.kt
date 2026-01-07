@@ -1,4 +1,4 @@
-package com.example.homework3.presentation.screen
+package com.example.homework3.presentation.screen.register
 
 import android.util.Log
 import androidx.fragment.app.viewModels
@@ -7,6 +7,7 @@ import com.example.homework3.presentation.common.BaseFragment
 import com.example.homework3.presentation.extensions.collectWithLifecycle
 import com.example.homework3.presentation.extensions.setVisible
 import com.example.homework3.presentation.extensions.showSnackBar
+import com.example.homework3.presentation.screen.register.model.RegisterRequestUi
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -23,10 +24,12 @@ class RegisterFragment : BaseFragment<FragmentRegisterBinding>(FragmentRegisterB
                 Log.d("RegisterFragment", "email=${email}, password=${password1}")
                 registerViewModel.onEvent(
                     RegisterEvent.OnRegisterClicked(
-                        email,
-                        username,
-                        password1,
-                        password2
+                        RegisterRequestUi(
+                            email,
+                            username,
+                            password1,
+                            password2
+                        )
                     )
                 )
             }

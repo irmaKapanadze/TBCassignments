@@ -1,13 +1,14 @@
-package com.example.homework3.presentation.screen
+package com.example.homework3.presentation.screen.register
 
 import androidx.lifecycle.viewModelScope
 import com.example.homework3.domain.common.Resource
-import com.example.homework3.domain.use_case.RegisterUseCase
+import com.example.homework3.domain.use_case.register.RegisterUseCase
 import com.example.homework3.presentation.common.BaseViewModel
+import com.example.homework3.presentation.screen.register.mapper.toDomain
+import com.example.homework3.presentation.screen.register.model.RegisterRequestUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import android.util.Log
 
 @HiltViewModel
 class RegisterViewModel @Inject constructor(
@@ -16,10 +17,7 @@ class RegisterViewModel @Inject constructor(
     override fun onEvent(event: RegisterEvent) {
         when (event) {
             is RegisterEvent.OnRegisterClicked -> registerUser(
-                event.email,
-                event.username,
-                event.password1,
-                event.password2
+                event.requestUi
             )
 
             is RegisterEvent.OnBackClicked -> emitSideEffect(RegisterSideEffect.NavigateBack)
@@ -27,14 +25,10 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun registerUser(
-        email: String,
-        username: String,
-        password1: String,
-        password2: String,
+        requestUi: RegisterRequestUi
     ) {
         viewModelScope.launch {
-            Log.d("RegisterViewModel", "calling useCase")
-            registerUseCase(email, username, password1, password2).collect { resource ->
+            registerUseCase(requestUi.toDomain()).collect { resource ->
                 when (resource) {
                             is Resource.Loader -> {
                         updateState {

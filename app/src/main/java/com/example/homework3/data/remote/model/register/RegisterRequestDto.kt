@@ -1,6 +1,5 @@
-package com.example.homework3.data.remote.model
+package com.example.homework3.data.remote.model.register
 
-import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable

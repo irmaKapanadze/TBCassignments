@@ -1,7 +1,6 @@
-package com.example.homework3.presentation.screen
+package com.example.homework3.presentation.screen.register
 
 data class RegisterState(
     val isLoading: Boolean = false,
-    val isRegisterEnabled: Boolean = false,
     val errorMessage: String? = null
 )
