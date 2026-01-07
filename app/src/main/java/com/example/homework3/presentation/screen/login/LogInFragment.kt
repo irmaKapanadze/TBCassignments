@@ -2,6 +2,7 @@ package com.example.homework3.presentation.screen.login
 
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import com.example.homework3.databinding.FragmentLogInBinding
 import com.example.homework3.presentation.common.BaseFragment
 import com.example.homework3.presentation.extensions.collectWithLifecycle
@@ -32,6 +33,9 @@ class LogInFragment : BaseFragment<FragmentLogInBinding>(FragmentLogInBinding::i
                     LogInEvent.OnRememberMeChanged(isChecked)
                 )
             }
+            registerButton.setOnClickListener {
+                logInViewModel.onEvent(LogInEvent.OnRegisterClicked)
+            }
         }
     }
     override fun observes() {
@@ -47,11 +51,13 @@ class LogInFragment : BaseFragment<FragmentLogInBinding>(FragmentLogInBinding::i
                     logInViewModel.sideEffect.collect { effect ->
                         when (effect) {
                             is LogInSideEffect.NavigateToHome -> {
-                                // navigation to home
+                                findNavController().navigate(LogInFragmentDirections.actionLogInFragmentToHomeFragment())
                             }
-
                             is LogInSideEffect.ShowError -> {
                                 root.showSnackBar(effect.errorMessage)
+                            }
+                            is LogInSideEffect.NavigateToRegister -> {
+                                findNavController().navigate(LogInFragmentDirections.actionLogInFragmentToRegisterFragment())
                             }
                         }
                     }

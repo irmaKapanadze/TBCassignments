@@ -1,4 +1,4 @@
-package com.example.homework3.presentation.screen
+package com.example.homework3.presentation.screen.home
 
 /*
 class UsersAdapter:ListAdapter<User,UsersAdapter.UserViewHolder>(diffUtil){

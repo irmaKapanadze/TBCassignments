@@ -29,6 +29,8 @@ class LogInViewModel @Inject constructor(
                     copy(rememberMe = event.checked)
                 }
             }
+
+            LogInEvent.OnRegisterClicked -> emitSideEffect(LogInSideEffect.NavigateToRegister)
         }
     }
     private fun onEmailChanged(email: String) {
