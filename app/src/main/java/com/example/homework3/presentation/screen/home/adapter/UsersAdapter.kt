@@ -26,8 +26,12 @@ class UsersAdapter : ListAdapter<UserUi, UsersAdapter.UserViewHolder>(diffUtil) 
     inner class UserViewHolder(private val binding: UserItemBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind() {
-            val user = getItem(adapterPosition)
-            binding.emailTextView.text = user.email
+            with(binding) {
+                val user = getItem(adapterPosition)
+                emailTextView.text = user.email
+                f.text = user.firstName
+                binding.lastNameTextView.text = user.lastName
+            }
         }
     }
 
