@@ -1,0 +1,86 @@
+package com.example.challenge.presentation.screen.connection
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.challenge.VSS.presentation.mapper.connection.toPresenter
+import com.example.challenge.data.common.Resource
+import com.example.challenge.domain.usecase.connection.GetConnectionsUseCase
+import com.example.challenge.domain.usecase.datastore.ClearDataStoreUseCase
+import com.example.challenge.presentation.event.conection.ConnectionEvent
+import com.example.challenge.presentation.state.connection.ConnectionState
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+
+@HiltViewModel
+class ConnectionsViewModel @Inject constructor(
+    private val getConnectionsUseCase: GetConnectionsUseCase,
+    private val clearDataStoreUseCase: ClearDataStoreUseCase
+) : ViewModel() {
+    private val _state = MutableStateFlow(ConnectionState())
+    val state: StateFlow<ConnectionState> = _state.asStateFlow()
+    private val _uiEvent = MutableSharedFlow<ConnectionUiEvent>()
+    val uiEvent: SharedFlow<ConnectionUiEvent> = _uiEvent
+    fun onEvent(event: ConnectionEvent) {
+        when (event) {
+            is ConnectionEvent.FetchConnections -> fetchConnections()
+            is ConnectionEvent.LogOut -> logOut()
+            is ConnectionEvent.ResetErrorMessage -> clearError()
+        }
+    }
+    private fun fetchConnections() {
+        viewModelScope.launch {
+            getConnectionsUseCase().collect { result ->
+                when (result) {
+
+                    is Resource.Loading -> {
+                        _state.update {
+                            it.copy(isLoading = result.loading)
+                        }
+                    }
+
+                    is Resource.Success -> {
+                        _state.update {
+                            it.copy(
+                                isLoading = false,
+                                connections = result.data.map { item ->
+                                    item.toPresenter()
+                                }
+                            )
+                        }
+                    }
+
+                    is Resource.Error -> {
+                        _state.update {
+                            it.copy(
+                                isLoading = false,
+                                errorMessage = result.errorMessage
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+    private fun logOut() {
+        viewModelScope.launch {
+            clearDataStoreUseCase()
+            _uiEvent.emit(ConnectionUiEvent.NavigateToLogIn)
+        }
+    }
+    private fun clearError() {
+        _state.update {
+            it.copy(errorMessage = null)
+        }
+    }
+    sealed interface ConnectionUiEvent {
+        object NavigateToLogIn : ConnectionUiEvent
+    }
+}
