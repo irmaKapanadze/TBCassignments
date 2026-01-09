@@ -11,5 +11,5 @@ data class UserDto(
     val firstName: String,
     @SerialName("last_name")
     val lastName: String,
-    val avatar: String,
+    val avatar: String?,
 )

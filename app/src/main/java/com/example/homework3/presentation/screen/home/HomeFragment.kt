@@ -9,9 +9,8 @@ import com.example.homework3.presentation.extensions.collectWithLifecycle
 import com.example.homework3.presentation.screen.home.adapter.UsersAdapter
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
-
 @AndroidEntryPoint
-class HomeFragment :
+class HomeFragment:
     BaseFragment<FragmentHomePageBinding>(FragmentHomePageBinding::inflate) {
 
     private val homeViewModel: HomeViewModel by viewModels()
@@ -19,7 +18,6 @@ class HomeFragment :
     private val homeAdapter by lazy {
         UsersAdapter()
     }
-
     override fun listeners() {
         with(binding) {
             button.setOnClickListener {

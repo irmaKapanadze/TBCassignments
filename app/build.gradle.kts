@@ -101,6 +101,7 @@ dependencies {
     implementation(libs.androidx.viewpager2)
     implementation(libs.material.v1130)
     implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
+    implementation("com.google.firebase:firebase-messaging")
 }
 protobuf {
     protoc {
