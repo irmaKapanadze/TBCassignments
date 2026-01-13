@@ -100,8 +100,9 @@ dependencies {
     implementation(libs.google.protobuf.kotlin.lite)
     implementation(libs.androidx.viewpager2)
     implementation(libs.material.v1130)
-    implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
-    implementation("com.google.firebase:firebase-messaging")
+    implementation("com.google.firebase:firebase-storage-ktx:21.0.1")
+    implementation("com.google.firebase:firebase-messaging:23.4.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
 }
 protobuf {
     protoc {

@@ -24,10 +24,6 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>(FragmentSplashBinding
                         SplashSideEffect.NavigateToHome -> {
                             findNavController().navigate(SplashFragmentDirections.actionSplashFragmentToHomeFragment())
                         }
-
-                        SplashSideEffect.NavigateToLogin -> {
-                            findNavController().navigate(SplashFragmentDirections.actionSplashFragmentToLogInFragment())
-                        }
                     }
                 }
             }
