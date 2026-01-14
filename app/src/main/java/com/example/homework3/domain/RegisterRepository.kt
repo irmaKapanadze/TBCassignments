@@ -1,0 +1,7 @@
+package com.example.homework3.domain
+
+import kotlinx.coroutines.flow.Flow
+
+interface RegisterRepository {
+    suspend fun registerUser(email:String,password:String): Flow<Resource<>>
+}

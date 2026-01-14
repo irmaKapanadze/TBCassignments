@@ -1,8 +1,10 @@
 package com.example.homework3.data.common
 
 import com.example.homework3.domain.Resource
+import com.google.firebase.auth.FirebaseAuthException
 import kotlinx.coroutines.flow.flow
 import java.io.IOException
+import javax.inject.Inject
 
 class HandleFirebase @Inject constructor() {
 
@@ -12,23 +14,20 @@ class HandleFirebase @Inject constructor() {
             val result = call()
             emit(Resource.Success(result))
         } catch (e: Exception) {
-            when (e) {
-                is IOException -> {
-                    emit(
-                        Resource.Error(
-                            "Network error. Check your internet connection."
-                        )
-                    )
-                }
 
-                else -> {
-                    emit(
-                        Resource.Error(
-                            e.message ?: "Unknown error occurred"
-                        )
-                    )
-                }
+            val message = when (e) {
+
+                is IOException ->
+                    e.message ?: "no network connection"
+
+                is FirebaseAuthException ->
+                    e.message ?: "firebase authentication error"
+
+                else ->
+                    e.message ?: "unknown exception"
             }
+
+            emit(Resource.Error(message))
         }
         emit(Resource.Loader(false))
     }
