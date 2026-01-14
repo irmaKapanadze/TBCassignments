@@ -5,7 +5,6 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.homework3.databinding.ActivityMainBinding
 import android.os.Bundle
 import android.content.Intent
-import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
