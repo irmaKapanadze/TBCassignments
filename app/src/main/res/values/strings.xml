@@ -1,19 +1,7 @@
 <resources>
     <string name="app_name">homework3</string>
-    <string name="image">Image</string>
-    <string name="add_image">Add image</string>
-    <string name="take_picture">Take a picture</string>
-    <string name="choose_from_gallery">Choose from gallery</string>
-    <string name="upload">Upload</string>
-    <string name="camera_file_name">camera_%1$d.jpg</string>
-    <string name="fileprovider_format">%1$s.fileprovider</string>
-    <string name="upload_success">Upload was successful!</string>
-    <string name="mime_type_image">image/*</string>
-    <string name="bottom_sheet_tag">PickImageBottomSheet</string>
-    <string name="choose_picture">Choose the picture</string>
-    <string name="image_process_error">Image processing failed</string>
-    <string name="upload_error">Upload failed</string>
-    <string name="compress_error">Bitmap compress failed</string>
-    <string name="compressed_file_name">compressed_%1$d.jpg</string>
-    <string name="title_activity_tbcactivity">TBCActivity</string>
+    <string name="application_name">Guardian</string>
+    <string name="login">Log In</string>
+    <string name="register">Register</string>
+    <string name="next">Next</string>
 </resources>

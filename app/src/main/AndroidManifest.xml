@@ -22,8 +22,7 @@
         android:theme="@style/Theme.Homework3">
         <activity
             android:name=".TBCActivity"
-            android:exported="false"
-            android:label="@string/title_activity_tbcactivity"
+            android:exported="true"
             android:launchMode="singleTop"
             android:theme="@style/Theme.Homework3">
             <intent-filter>

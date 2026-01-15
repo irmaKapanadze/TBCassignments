@@ -1,6 +1,5 @@
 package com.example.homework3.di.repository
 
-import com.example.homework3.domain.repository.FirebaseRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
