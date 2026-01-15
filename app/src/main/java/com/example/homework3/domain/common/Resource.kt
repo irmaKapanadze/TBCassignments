@@ -1,4 +1,4 @@
-package com.example.homework3.domain
+package com.example.homework3.domain.common
 
 sealed interface Resource<out T> {
 

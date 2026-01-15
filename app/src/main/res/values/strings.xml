@@ -7,13 +7,16 @@
     <string name="register">Register</string>
     <string name="next">next</string>
     <string name="sign_up">sign up</string>
-    <string name="content">By signing up, you agree to Photo’s Terms of Service and
-     Privacy Policy.</string>
+    <string name="content1">By signing up, you agree to Photo’s</string>
+    <string name="content2">Terms of Service</string>
+    <string name="content3">and Privacy Policy.</string>
     <string name="error">Please fill all of the fields.</string>
     <string name="error2">Please enter valid e-mail.</string>
     <string name="success">Log in successful.</string>
     <string name="error3">This account does not exist.</string>
     <string name="message">Sign up successful!</string>
     <string name="error4">Error</string>
+    <string name="title_activity_tbcactivity">TBCActivity</string>
+    <string name="password">Password</string>
 
 </resources>

@@ -1,6 +1,6 @@
 package com.example.homework3.data.common
 
-import com.example.homework3.domain.Resource
+import com.example.homework3.domain.common.Resource
 import com.google.firebase.auth.FirebaseAuthException
 import kotlinx.coroutines.flow.flow
 import java.io.IOException
