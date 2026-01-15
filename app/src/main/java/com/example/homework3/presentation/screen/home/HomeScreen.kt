@@ -22,6 +22,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,7 +33,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -42,11 +42,29 @@ import com.example.homework3.ui.theme.Black
 import com.example.homework3.ui.theme.White
 
 @Composable
-fun HomeScreen(navController: NavController) {
+fun HomeScreen(
+    navController: NavController,
+    viewModel: HomeViewModel = HomeViewModel(),
+) {
+    LaunchedEffect(Unit) {
+        viewModel.sideEffect.collect { effect ->
+            when (effect) {
+
+                HomeSideEffect.NavigateToLogInPage -> {
+                    navController.navigate(Screen.Login.route)
+                }
+
+                HomeSideEffect.NavigateToRegisterPage -> {
+                    navController.navigate(Screen.Register.route)
+                }
+            }
+        }
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(White).padding(24.dp)
+            .background(White)
+            .padding(24.dp)
     ) {
         Spacer(modifier = Modifier.weight(1f))
         Row(
@@ -107,7 +125,7 @@ fun HomeScreen(navController: NavController) {
         ) {
             OutlinedButton(
                 onClick = {
-                    navController.navigate(Screen.Login.route)
+                    viewModel.onEvent(HomeEvent.OnLogInClick)
                 },
                 modifier = Modifier
                     .height(52.dp)
@@ -125,7 +143,7 @@ fun HomeScreen(navController: NavController) {
             Spacer(modifier = Modifier.width(8.dp))
             Button(
                 onClick = {
-                    navController.navigate(Screen.Register.route)
+                    viewModel.onEvent(HomeEvent.OnRegisterClick)
                 },
                 modifier = Modifier
                     .height(52.dp)
