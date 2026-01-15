@@ -12,4 +12,7 @@
     <string name="age">Age</string>
     <string name="sleep_time">Sleep time</string>
     <string name="wake_up_time">Wake up time</string>
+    <string name="sex">Sex</string>
+    <string name="female">Female</string>
+    <string name="male">Male</string>
 </resources>

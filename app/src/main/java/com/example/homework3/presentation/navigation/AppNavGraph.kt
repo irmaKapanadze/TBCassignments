@@ -33,7 +33,7 @@ fun AppNavGraph() {
         }
 
         composable(Screen.RegisterStep2.route) {
-            RegisterStep2Screen(navController)
+          //  RegisterStep2Screen(navController)
         }
     }
 }

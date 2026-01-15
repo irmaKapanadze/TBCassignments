@@ -5,15 +5,19 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -21,6 +25,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.White
@@ -36,16 +43,22 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.homework3.R
 import com.example.homework3.presentation.navigation.Screen
 
 @Preview
 @Composable
+fun RegisterStep2Preview() {
+    RegisterStep2Screen(rememberNavController())
+}
+@Composable
 fun RegisterStep2Screen(
- //   navController: NavController,
-  //  viewModel: RegisterStep2ViewModel= hiltViewModel()
+  navController: NavController,
+  viewModel: RegisterStep2ViewModel= hiltViewModel()
 ) {
-    /*val email =
+    var expanded by remember { mutableStateOf(true) }
+    val email =
         navController
             .previousBackStackEntry
             ?.savedStateHandle
@@ -85,7 +98,7 @@ fun RegisterStep2Screen(
                 }
             }
         }
-    }*/
+    }
     Column(
         Modifier
             .fillMaxSize()
@@ -94,9 +107,9 @@ fun RegisterStep2Screen(
     ) {
         IconButton(
             onClick = {
-             //  viewModel.onEvent(
-              //      RegisterStep2Event.OnBackButtonClick
-              //  )
+               viewModel.onEvent(
+                   RegisterStep2Event.OnBackButtonClick
+                )
             },
             Modifier.padding(4.dp)
         ) {
@@ -115,9 +128,9 @@ fun RegisterStep2Screen(
         )
         Spacer(modifier = Modifier.height(24.dp))
         OutlinedTextField(
-            value ="fegeg",     //state.username,
+            value =state.username,
             onValueChange = {
-              //  viewModel.onEvent(RegisterStep2Event.OnUsernameChange(it))
+                viewModel.onEvent(RegisterStep2Event.OnUsernameChange(it))
                 },
             placeholder = {
                 Text(stringResource(R.string.username))
@@ -128,23 +141,88 @@ fun RegisterStep2Screen(
             singleLine = true,
         )
         Spacer(modifier = Modifier.height(16.dp))
-        OutlinedTextField(
-            value ="fegeg",     //state.username,
-            onValueChange = {
-                //  viewModel.onEvent(RegisterStep2Event.OnUsernameChange(it))
-            },
-            placeholder = {
-                Text(stringResource(R.string.username))
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
-            singleLine = true,
-        )
+        Row(Modifier.fillMaxWidth()) {
+            OutlinedTextField(
+                value = state.age,
+                onValueChange = {
+                    viewModel.onEvent(RegisterStep2Event.OnAgeChange(age=it))
+                },
+                placeholder = {
+                    Text(stringResource(R.string.age))
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(2.dp, Color.Black, RoundedCornerShape(2.dp))
+                    .weight(1f),
+                singleLine = true
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            OutlinedTextField(
+                value = state.weight,
+                onValueChange = {
+                    viewModel.onEvent(RegisterStep2Event.OnWeightChange(weight=it))
+                },
+                placeholder = {
+                    Text(stringResource(R.string.weight))
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(2.dp, Color.Black, RoundedCornerShape(2.dp))
+                    .weight(1f),
+                singleLine = true,
+            )
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Row(Modifier.fillMaxWidth()) {
+            OutlinedTextField(
+                value = state.height,
+                onValueChange = {
+                     viewModel.onEvent(RegisterStep2Event.OnHeightChange(it))
+                },
+                placeholder = {
+                    Text(stringResource(R.string.height))
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(2.dp, Color.Black, RoundedCornerShape(2.dp))
+                    .weight(1f),
+                singleLine = true,
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            OutlinedTextField(
+                value = state.height,
+                onValueChange = {
+                    viewModel.onEvent(RegisterStep2Event.OnHeightChange(it))
+                },
+                placeholder = {
+                    Text(stringResource(R.string.height))
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(2.dp, Color.Black, RoundedCornerShape(2.dp))
+                    .weight(1f),
+                singleLine = true,
+            )
+            DropdownMenu(
+                expanded=true,
+                onDismissRequest = { /*TODO*/ },
+                Modifier.weight(1f)
+            ) {
+                DropdownMenuItem(
+                    text = { Text("Male") },
+                    onClick = { expanded = false }
+                )
+
+                DropdownMenuItem(
+                    text = { Text("Female") },
+                    onClick = { expanded = false }
+                )
+            }
+        }
         Spacer(modifier = Modifier.height(16.dp))
         Button(
             onClick = {
-           //   viewModel.onEvent(RegisterStep2Event.OnRegisterButtonClick(email,password,state.username))
+           viewModel.onEvent(RegisterStep2Event.OnRegisterButtonClick(email,password,state.username))
             },
             modifier = Modifier
                 .height(52.dp)
