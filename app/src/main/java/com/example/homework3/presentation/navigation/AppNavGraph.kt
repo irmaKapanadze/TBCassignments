@@ -7,16 +7,20 @@ import androidx.navigation.compose.rememberNavController
 import com.example.homework3.presentation.screen.home.HomeScreen
 import com.example.homework3.presentation.screen.login.LogInScreen
 import com.example.homework3.presentation.screen.register.RegisterScreen
+import com.example.homework3.presentation.screen.register.RegisterViewModel
 import com.example.homework3.presentation.screen.register_step2.RegisterStep2Screen
+import com.example.homework3.presentation.screen.splash.SplashScreen
 
 @Composable
 fun AppNavGraph() {
     val navController = rememberNavController()
-
     NavHost(
         navController = navController,
-        startDestination = Screen.HomeScreen.route
+        startDestination = Screen.Splash.route
     ) {
+        composable(Screen.Splash.route) {
+            SplashScreen(navController)
+        }
 
         composable(Screen.Login.route) {
             LogInScreen(navController)

@@ -1,5 +1,6 @@
 package com.example.homework3.presentation.screen.register_step2
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -11,19 +12,18 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -31,19 +31,62 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.homework3.R
+import com.example.homework3.presentation.navigation.Screen
 import com.example.homework3.ui.theme.White
 
 @Composable
-fun RegisterStep2Screen(navController: NavController) {
-    var email by remember { mutableStateOf("") }
+fun RegisterStep2Screen(
+    navController: NavController,
+    viewModel: RegisterStep2ViewModel= hiltViewModel()
+) {
+    val email =
+        navController
+            .previousBackStackEntry
+            ?.savedStateHandle
+            ?.get<String>("email") ?: ""
+
+    val password =
+        navController
+            .previousBackStackEntry
+            ?.savedStateHandle
+            ?.get<String>("password") ?: ""
+    val state by viewModel.state.collectAsState()
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        viewModel.sideEffect.collect { effect ->
+            when (effect) {
+
+                RegisterStep2SideEffect.NavigateBack -> {
+                    navController.popBackStack(
+                        Screen.Register.route,
+                        false
+                    )
+                }
+
+                RegisterStep2SideEffect.NavigateHome -> {
+                    navController.navigate(Screen.HomeScreen.route) {
+                        popUpTo(0)
+                    }
+
+                }
+
+                is RegisterStep2SideEffect.ShowError -> {
+                    Toast.makeText(
+                        context,
+                        effect.error,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
     Column(
         Modifier
             .fillMaxSize()
@@ -52,7 +95,9 @@ fun RegisterStep2Screen(navController: NavController) {
     ) {
         IconButton(
             onClick = {
-                navController.popBackStack()
+                viewModel.onEvent(
+                    RegisterStep2Event.OnBackButtonClick
+                )
             },
             Modifier.padding(4.dp)
         ) {
@@ -71,15 +116,13 @@ fun RegisterStep2Screen(navController: NavController) {
         )
         Spacer(modifier = Modifier.height(24.dp))
         OutlinedTextField(
-            value = email,
-            onValueChange = { email = it },
+            value = state.username,
+            onValueChange = {
+                viewModel.onEvent(RegisterStep2Event.OnUsernameChange(it))},
             modifier = Modifier
                 .fillMaxWidth()
                 .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
             singleLine = true,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Email
-            )
         )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
@@ -101,7 +144,9 @@ fun RegisterStep2Screen(navController: NavController) {
 
         Spacer(modifier = Modifier.height(16.dp))
         Button(
-            onClick = { },
+            onClick = {
+                viewModel.onEvent(RegisterStep2Event.OnRegisterButtonClick(email,password,state.username))
+            },
             modifier = Modifier
                 .height(52.dp)
                 .fillMaxWidth(),
