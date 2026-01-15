@@ -116,6 +116,7 @@ dependencies {
     implementation("com.google.firebase:firebase-storage-ktx:21.0.1")
     implementation("com.google.firebase:firebase-messaging:23.4.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
 }
 protobuf {
     protoc {

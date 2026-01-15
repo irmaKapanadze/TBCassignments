@@ -1,5 +1,6 @@
 package com.example.homework3.presentation.screen.login
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,9 +19,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.White
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.Font
@@ -28,17 +33,19 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.homework3.R
-
+import com.example.homework3.presentation.navigation.Screen
 
 @Composable
-fun LogInScreen(navController: NavController
+fun LogInScreen(
+    navController: NavController,
+    viewModel: LogInViewModel = hiltViewModel(),
 ) {
-    /*val state by viewModel.state.collectAsState()
+    val state by viewModel.state.collectAsState()
     val context = LocalContext.current
     LaunchedEffect(Unit) {
         viewModel.sideEffect.collect { effect ->
@@ -64,7 +71,7 @@ fun LogInScreen(navController: NavController
                 }
             }
         }
-    }*/
+    }
     Column(
         Modifier
             .fillMaxSize()
@@ -73,7 +80,7 @@ fun LogInScreen(navController: NavController
     ) {
         IconButton(
             onClick = {
-                //    viewModel.onEvent(LogInEvent.OnBackButtonClick)
+                viewModel.onEvent(LogInEvent.OnBackButtonClick)
             },
             Modifier.padding(4.dp)
         ) {
@@ -92,9 +99,9 @@ fun LogInScreen(navController: NavController
         )
         Spacer(modifier = Modifier.height(24.dp))
         OutlinedTextField(
-            value = "dnefen",
+            value = state.email,
             onValueChange = {
-                //    viewModel.onEvent(LogInEvent.OnEmailChange(email = it))
+                viewModel.onEvent(LogInEvent.OnEmailChange(email = it))
             },
             modifier = Modifier
                 .fillMaxWidth()
@@ -106,9 +113,9 @@ fun LogInScreen(navController: NavController
         )
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedTextField(
-            value = "ejnikefn ",
+            value = state.password,
             onValueChange = {
-                //   viewModel.onEvent(LogInEvent.OnPasswordChange(password = it))
+                viewModel.onEvent(LogInEvent.OnPasswordChange(password = it))
             },
             modifier = Modifier
                 .fillMaxWidth()
@@ -122,7 +129,7 @@ fun LogInScreen(navController: NavController
         Spacer(modifier = Modifier.height(16.dp))
         Button(
             onClick = {
-                //   viewModel.onEvent(LogInEvent.OnLogInButtonClick(state.email, state.password))
+                viewModel.onEvent(LogInEvent.OnLogInButtonClick(state.email, state.password))
             },
             modifier = Modifier
                 .height(52.dp)

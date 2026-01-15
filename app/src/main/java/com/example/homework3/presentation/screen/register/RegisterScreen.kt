@@ -39,6 +39,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.homework3.R
 import com.example.homework3.presentation.navigation.Screen
+import androidx.compose.runtime.getValue
 
 @Composable
 fun RegisterScreen(
@@ -106,7 +107,7 @@ fun RegisterScreen(
         )
         Spacer(modifier = Modifier.height(24.dp))
         OutlinedTextField(
-            value = "jenfken",
+            value = state.email,
             onValueChange = {
                 viewModel.onEvent(RegisterEvent.OnEmailChange(it))
             },
@@ -120,7 +121,7 @@ fun RegisterScreen(
         )
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedTextField(
-            value = "jdfnief",
+            value = state.password,
             onValueChange = {
                 viewModel.onEvent(RegisterEvent.OnPasswordChange(it))
             },
