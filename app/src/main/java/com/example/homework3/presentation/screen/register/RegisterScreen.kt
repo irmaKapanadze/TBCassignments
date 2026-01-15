@@ -111,6 +111,9 @@ fun RegisterScreen(
             onValueChange = {
                 viewModel.onEvent(RegisterEvent.OnEmailChange(it))
             },
+            placeholder = {
+                Text(stringResource(R.string.email))
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .border(2.dp, Black, RoundedCornerShape(2.dp)),
@@ -124,6 +127,9 @@ fun RegisterScreen(
             value = state.password,
             onValueChange = {
                 viewModel.onEvent(RegisterEvent.OnPasswordChange(it))
+            },
+            placeholder = {
+                Text(stringResource(R.string.password))
             },
             modifier = Modifier
                 .fillMaxWidth()
@@ -149,7 +155,7 @@ fun RegisterScreen(
                 .fillMaxWidth(),
             shape = RoundedCornerShape(6.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color.Black
+                containerColor = Black
             )
         ) {
             Text(

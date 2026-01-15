@@ -100,6 +100,9 @@ fun LogInScreen(
         Spacer(modifier = Modifier.height(24.dp))
         OutlinedTextField(
             value = state.email,
+            placeholder = {
+                Text(stringResource(R.string.email))
+            },
             onValueChange = {
                 viewModel.onEvent(LogInEvent.OnEmailChange(email = it))
             },
@@ -116,6 +119,9 @@ fun LogInScreen(
             value = state.password,
             onValueChange = {
                 viewModel.onEvent(LogInEvent.OnPasswordChange(password = it))
+            },
+            placeholder = {
+                Text(stringResource(R.string.password))
             },
             modifier = Modifier
                 .fillMaxWidth()

@@ -1,5 +1,6 @@
 package com.example.homework3.presentation.screen.register_step2
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,9 +18,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.White
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.buildAnnotatedString
@@ -29,13 +34,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.homework3.R
+import com.example.homework3.presentation.navigation.Screen
 
+@Preview
 @Composable
 fun RegisterStep2Screen(
-    navController: NavController
-) { /*val email =
+ //   navController: NavController,
+  //  viewModel: RegisterStep2ViewModel= hiltViewModel()
+) {
+    /*val email =
         navController
             .previousBackStackEntry
             ?.savedStateHandle
@@ -84,9 +94,9 @@ fun RegisterStep2Screen(
     ) {
         IconButton(
             onClick = {
-            /*    viewModel.onEvent(
-                    RegisterStep2Event.OnBackButtonClick
-                )*/
+             //  viewModel.onEvent(
+              //      RegisterStep2Event.OnBackButtonClick
+              //  )
             },
             Modifier.padding(4.dp)
         ) {
@@ -105,10 +115,27 @@ fun RegisterStep2Screen(
         )
         Spacer(modifier = Modifier.height(24.dp))
         OutlinedTextField(
-            value = "sjdnjf",
+            value ="fegeg",     //state.username,
             onValueChange = {
-                //viewModel.onEvent(RegisterStep2Event.OnUsernameChange(it))
+              //  viewModel.onEvent(RegisterStep2Event.OnUsernameChange(it))
                 },
+            placeholder = {
+                Text(stringResource(R.string.username))
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
+            singleLine = true,
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedTextField(
+            value ="fegeg",     //state.username,
+            onValueChange = {
+                //  viewModel.onEvent(RegisterStep2Event.OnUsernameChange(it))
+            },
+            placeholder = {
+                Text(stringResource(R.string.username))
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
@@ -117,7 +144,7 @@ fun RegisterStep2Screen(
         Spacer(modifier = Modifier.height(16.dp))
         Button(
             onClick = {
-            //    viewModel.onEvent(RegisterStep2Event.OnRegisterButtonClick(email,password,state.username))
+           //   viewModel.onEvent(RegisterStep2Event.OnRegisterButtonClick(email,password,state.username))
             },
             modifier = Modifier
                 .height(52.dp)

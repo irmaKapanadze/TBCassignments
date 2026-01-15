@@ -1,7 +1,6 @@
-package com.example.homework3.data
+package com.example.homework3.data.common
 
 import com.example.homework3.domain.common.Resource
-import com.google.firebase.storage.StorageException
 import kotlinx.coroutines.flow.flow
 import java.io.IOException
 import javax.inject.Inject
@@ -22,15 +21,6 @@ class HandleFirebase @Inject constructor() {
                         )
                     )
                 }
-
-                is StorageException -> {
-                    emit(
-                        Resource.Error(
-                            "Firebase error: ${e.message}"
-                        )
-                    )
-                }
-
                 else -> {
                     emit(
                         Resource.Error(

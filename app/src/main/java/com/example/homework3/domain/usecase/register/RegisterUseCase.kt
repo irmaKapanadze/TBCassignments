@@ -1,4 +1,4 @@
-package com.example.homework3.domain.usecase
+package com.example.homework3.domain.usecase.register
 
 import com.example.homework3.domain.common.ValidationResult
 import javax.inject.Inject

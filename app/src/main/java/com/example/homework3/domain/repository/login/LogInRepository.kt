@@ -1,4 +1,4 @@
-package com.example.homework3.domain.repository
+package com.example.homework3.domain.repository.login
 
 import com.example.homework3.domain.common.Resource
 import kotlinx.coroutines.flow.Flow
