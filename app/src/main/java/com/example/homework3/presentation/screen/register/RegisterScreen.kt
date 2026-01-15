@@ -1,5 +1,6 @@
 package com.example.homework3.presentation.screen.register
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,10 +19,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.Black
 import androidx.compose.ui.graphics.Color.Companion.White
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.Font
@@ -32,44 +36,48 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.homework3.R
+import com.example.homework3.presentation.navigation.Screen
 
 @Composable
-fun RegisterScreen(navController: NavController
+fun RegisterScreen(
+    navController: NavController,
+    viewModel: RegisterViewModel = viewModel(),
 ) {
-//    val state by viewModel.state.collectAsState()
-    //   val context = LocalContext.current
-    /*   LaunchedEffect(Unit) {
-            viewModel.sideEffect.collect { effect ->
-                when (effect) {
+    val state by viewModel.state.collectAsState()
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        viewModel.sideEffect.collect { effect ->
+            when (effect) {
 
-                    RegisterSideEffect.NavigateBack -> {
-                        navController.popBackStack()
-                    }
+                RegisterSideEffect.NavigateBack -> {
+                    navController.popBackStack()
+                }
 
-                    RegisterSideEffect.NavigateToStep2 -> {
-                        navController.currentBackStackEntry
-                            ?.savedStateHandle
-                            ?.set("email", state.email)
+                RegisterSideEffect.NavigateToStep2 -> {
+                    navController.currentBackStackEntry
+                        ?.savedStateHandle
+                        ?.set("email", state.email)
 
-                        navController.currentBackStackEntry
-                            ?.savedStateHandle
-                            ?.set("password", state.password)
+                    navController.currentBackStackEntry
+                        ?.savedStateHandle
+                        ?.set("password", state.password)
 
-                        navController.navigate(Screen.RegisterStep2.route)
-                    }
+                    navController.navigate(Screen.RegisterStep2.route)
+                }
 
-                    is RegisterSideEffect.ShowError -> {
-                        Toast.makeText(
-                            context,
-                            effect.error,
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    }
+                is RegisterSideEffect.ShowError -> {
+                    Toast.makeText(
+                        context,
+                        effect.error,
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
-        }*/
+        }
+    }
     Column(
         Modifier
             .fillMaxSize()
@@ -78,9 +86,9 @@ fun RegisterScreen(navController: NavController
     ) {
         IconButton(
             onClick = {
-                // viewModel.onEvent(
-                //      RegisterEvent.OnBackButtonClick
-                //  )
+                viewModel.onEvent(
+                    RegisterEvent.OnBackButtonClick
+                )
             },
             Modifier.padding(4.dp)
         ) {
@@ -101,7 +109,7 @@ fun RegisterScreen(navController: NavController
         OutlinedTextField(
             value = "jenfken",
             onValueChange = {
-                //    viewModel.onEvent(RegisterEvent.OnEmailChange(it))
+                viewModel.onEvent(RegisterEvent.OnEmailChange(it))
             },
             modifier = Modifier
                 .fillMaxWidth()
@@ -115,7 +123,7 @@ fun RegisterScreen(navController: NavController
         OutlinedTextField(
             value = "jdfnief",
             onValueChange = {
-                //    viewModel.onEvent(RegisterEvent.OnPasswordChange(it))
+                viewModel.onEvent(RegisterEvent.OnPasswordChange(it))
             },
             modifier = Modifier
                 .fillMaxWidth()
@@ -129,12 +137,12 @@ fun RegisterScreen(navController: NavController
         Spacer(modifier = Modifier.height(16.dp))
         Button(
             onClick = {
-               /* viewModel.onEvent(
+                viewModel.onEvent(
                     RegisterEvent.OnNextButtonClick(
                         email = state.email,
                         password = state.password
                     )
-                )*/
+                )
             },
             modifier = Modifier
                 .height(52.dp)
