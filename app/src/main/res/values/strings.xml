@@ -15,4 +15,5 @@
     <string name="upload_error">Upload failed</string>
     <string name="compress_error">Bitmap compress failed</string>
     <string name="compressed_file_name">compressed_%1$d.jpg</string>
+    <string name="title_activity_tbcactivity">TBCActivity</string>
 </resources>
