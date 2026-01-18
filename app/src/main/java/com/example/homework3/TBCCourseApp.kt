@@ -11,8 +11,11 @@ import kotlinx.serialization.Serializable
 data object SplashRoute
 @Serializable
 data object MenuRoute
+@Serializable
 data object LogInRoute
+@Serializable
 data object RegisterRoute
+@Serializable
 data object RegisterStep2Route
 @Composable
 fun TBCAppTheme(){
