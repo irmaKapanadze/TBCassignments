@@ -1,4 +1,4 @@
-package com.example.homework3.presentation.screen.home
+package com.example.homework3.presentation.screen.menu
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -19,51 +19,58 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
 import com.example.homework3.R
-import com.example.homework3.presentation.navigation.Screen
-import com.example.homework3.ui.theme.Black
-import com.example.homework3.ui.theme.White
+import com.example.homework3.presentation.screen.home.MenuViewModel
+import com.example.homework3.ui.theme.TBCTheme
+
 
 @Composable
-fun HomeScreen(
-    navController: NavController,
-    viewModel: HomeViewModel = HomeViewModel(),
+fun MenuScreen(
+    onLoginClick:()->Unit,
+    onRegisterClick:()->Unit,
+    viewModel: MenuViewModel = MenuViewModel(),
 ) {
     LaunchedEffect(Unit) {
         viewModel.sideEffect.collect { effect ->
             when (effect) {
 
-                HomeSideEffect.NavigateToLogInPage -> {
-                    navController.navigate(Screen.Login.route)
+                MenuSideEffect.NavigateToLogInPage -> {
+                    //     navController.navigate(Screen.Login.route)
                 }
 
-                HomeSideEffect.NavigateToRegisterPage -> {
-                    navController.navigate(Screen.Register.route)
+                MenuSideEffect.NavigateToRegisterPage -> {
+                    //      navController.navigate(Screen.Register.route)
                 }
             }
         }
     }
+    DisposableEffect(Unit) {
+        onDispose{
+
+        }
+    }
+    MenuContent(onLoginClick =onLoginClick, onRegisterClick = onRegisterClick)
+}
+@Composable
+private fun MenuContent(onLoginClick:()->Unit,onRegisterClick:()->Unit){
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(White)
+            .background(MaterialTheme.colorScheme.background)
             .padding(24.dp)
     ) {
         Spacer(modifier = Modifier.weight(1f))
@@ -88,9 +95,8 @@ fun HomeScreen(
             Spacer(modifier = Modifier.width(24.dp))
             Text(
                 text = stringResource(R.string.photo),
-                fontSize = 48.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = FontFamily(Font(R.font.comfortaa_regular))
+                style = MaterialTheme.typography.headlineLarge,
+                color = MaterialTheme.colorScheme.onBackground
             )
         }
 
@@ -108,14 +114,14 @@ fun HomeScreen(
             Column {
                 Text(
                     text = stringResource(R.string.name1),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = stringResource(R.string.name2),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Light,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             }
         }
@@ -125,41 +131,50 @@ fun HomeScreen(
         ) {
             OutlinedButton(
                 onClick = {
-                    viewModel.onEvent(HomeEvent.OnLogInClick)
+                    onLoginClick
                 },
                 modifier = Modifier
                     .height(52.dp)
                     .weight(1f),
                 shape = RoundedCornerShape(6.dp),
-                border = BorderStroke(2.dp, Black)
+                border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.onPrimary
+                )
             ) {
                 Text(
                     stringResource(R.string.log_in).uppercase(),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Black
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             }
             Spacer(modifier = Modifier.width(8.dp))
             Button(
                 onClick = {
-                    viewModel.onEvent(HomeEvent.OnRegisterClick)
+                    onRegisterClick
                 },
                 modifier = Modifier
                     .height(52.dp)
                     .weight(1f),
                 shape = RoundedCornerShape(6.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Black
+                    containerColor = MaterialTheme.colorScheme.onBackground
                 )
             ) {
                 Text(
                     stringResource(R.string.register).uppercase(),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onPrimary
                 )
             }
         }
+    }
+}
+
+@Composable
+@Preview(showBackground = true)
+fun MenuScreenPreview() {
+    TBCTheme {
+        MenuScreen(onLoginClick = {},{})
     }
 }

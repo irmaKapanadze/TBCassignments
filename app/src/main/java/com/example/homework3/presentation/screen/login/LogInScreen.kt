@@ -22,9 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -38,15 +35,12 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
 import com.example.homework3.R
-import com.example.homework3.presentation.navigation.Screen
 import com.example.homework3.ui.theme.White
 
 @Composable
 fun LogInScreen(
-    navController: NavController,
-    viewModel: LogInViewModel = hiltViewModel(),
+    viewModel: LogInViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
@@ -55,14 +49,14 @@ fun LogInScreen(
             when (effect) {
 
                 LogInSideEffect.NavigateBack -> {
-                    navController.popBackStack()
+               //     navController.popBackStack()
                 }
 
                 LogInSideEffect.NavigateHome -> {
-                    navController.navigate(Screen.HomeScreen.route) {
+               /*     navController.navigate(Screen.HomeScreen.route) {
                         popUpTo(0)
                     }
-
+*/
                 }
 
                 is LogInSideEffect.ShowError -> {
@@ -107,6 +101,9 @@ fun LogInScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
+            placeholder = {
+                Text(stringResource(R.string.email))
+            },
             singleLine = true,
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email
@@ -120,6 +117,9 @@ fun LogInScreen(
                 .fillMaxWidth()
                 .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
             singleLine = true,
+            placeholder = {
+                Text(stringResource(R.string.password))
+            },
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Password

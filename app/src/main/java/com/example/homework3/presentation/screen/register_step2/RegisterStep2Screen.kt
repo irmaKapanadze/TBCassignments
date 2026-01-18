@@ -36,17 +36,15 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
 import com.example.homework3.R
-import com.example.homework3.presentation.navigation.Screen
 import com.example.homework3.ui.theme.White
 
 @Composable
 fun RegisterStep2Screen(
-    navController: NavController,
     viewModel: RegisterStep2ViewModel= hiltViewModel()
 ) {
-    val email =
+    val state by viewModel.state.collectAsState()
+/*   val email =
         navController
             .previousBackStackEntry
             ?.savedStateHandle
@@ -57,7 +55,7 @@ fun RegisterStep2Screen(
             .previousBackStackEntry
             ?.savedStateHandle
             ?.get<String>("password") ?: ""
-    val state by viewModel.state.collectAsState()
+
     val context = LocalContext.current
     LaunchedEffect(Unit) {
         viewModel.sideEffect.collect { effect ->
@@ -85,8 +83,7 @@ fun RegisterStep2Screen(
                     ).show()
                 }
             }
-        }
-    }
+        }*/
     Column(
         Modifier
             .fillMaxSize()
@@ -123,6 +120,9 @@ fun RegisterStep2Screen(
                 .fillMaxWidth()
                 .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
             singleLine = true,
+            placeholder = {
+                Text(stringResource(R.string.username))
+            }
         )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
@@ -145,7 +145,7 @@ fun RegisterStep2Screen(
         Spacer(modifier = Modifier.height(16.dp))
         Button(
             onClick = {
-                viewModel.onEvent(RegisterStep2Event.OnRegisterButtonClick(email,password,state.username))
+                viewModel.onEvent(RegisterStep2Event.OnRegisterButtonClick("dnwind","wjndn",state.username))
             },
             modifier = Modifier
                 .height(52.dp)

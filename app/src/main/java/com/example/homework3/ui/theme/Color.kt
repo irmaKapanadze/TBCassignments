@@ -1,5 +1,6 @@
 package com.example.homework3.ui.theme
 
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
 val Purple80 = Color(0xFFD0BCFF)
@@ -12,3 +13,11 @@ val Pink40 = Color(0xFF7D5260)
 val Black=Color(0xFF000000)
 
 val White=Color(0xFFFFFFFF)
+val LightGray = Color(0xFFE0E0E0)
+val AppColors = lightColorScheme(
+    background = White,
+    primary = Black,
+    onPrimary = White,
+    outline = Black,
+    onBackground = Black
+)

@@ -37,13 +37,11 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.homework3.R
-import com.example.homework3.presentation.navigation.Screen
 import com.example.homework3.ui.theme.White
 
 @Composable
 fun RegisterScreen(
-    navController: NavController,
-    viewModel: RegisterViewModel = hiltViewModel(),
+    viewModel: RegisterViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
@@ -52,11 +50,11 @@ fun RegisterScreen(
             when (effect) {
 
                 RegisterSideEffect.NavigateBack -> {
-                    navController.popBackStack()
+             //       navController.popBackStack()
                 }
 
                 RegisterSideEffect.NavigateToStep2 -> {
-                    navController.currentBackStackEntry
+              /*      navController.currentBackStackEntry
                         ?.savedStateHandle
                         ?.set("email", state.email)
 
@@ -64,7 +62,7 @@ fun RegisterScreen(
                         ?.savedStateHandle
                         ?.set("password", state.password)
 
-                    navController.navigate(Screen.RegisterStep2.route)
+                    navController.navigate(Screen.RegisterStep2.route)*/
                 }
 
                 is RegisterSideEffect.ShowError -> {
@@ -110,6 +108,9 @@ fun RegisterScreen(
                 .fillMaxWidth()
                 .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
             singleLine = true,
+            placeholder = {
+                Text(stringResource(R.string.email))
+            },
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email
             )
@@ -122,6 +123,9 @@ fun RegisterScreen(
                 .fillMaxWidth()
                 .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
             singleLine = true,
+            placeholder = {
+                Text(stringResource(R.string.password))
+            },
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Password

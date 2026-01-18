@@ -18,5 +18,6 @@
     <string name="error4">Error</string>
     <string name="title_activity_tbcactivity">TBCActivity</string>
     <string name="password">Password</string>
-
+    <string name="email">Email</string>
+    <string name="username">Username</string>
 </resources>

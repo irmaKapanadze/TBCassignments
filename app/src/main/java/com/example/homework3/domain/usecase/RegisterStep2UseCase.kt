@@ -1,7 +1,6 @@
 package com.example.homework3.domain.usecase
 
 import com.example.homework3.domain.common.Resource
-import com.example.homework3.domain.common.ValidationResult
 import com.example.homework3.domain.repository.register.RegisterRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
