@@ -1,4 +1,4 @@
-package com.example.homework3.presentation.screen.home
+package com.example.homework3.presentation.screen.menu
 
 import com.example.homework3.presentation.common.BaseViewModel
 import com.example.homework3.presentation.screen.menu.MenuEvent

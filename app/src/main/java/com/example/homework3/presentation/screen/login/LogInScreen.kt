@@ -40,7 +40,9 @@ import com.example.homework3.ui.theme.White
 
 @Composable
 fun LogInScreen(
-    viewModel: LogInViewModel = hiltViewModel()
+    onBackClick: () -> Unit,
+    onLogInClick: () -> Unit,
+    viewModel: LogInViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
@@ -49,14 +51,11 @@ fun LogInScreen(
             when (effect) {
 
                 LogInSideEffect.NavigateBack -> {
-               //     navController.popBackStack()
+                    onBackClick()
                 }
 
                 LogInSideEffect.NavigateHome -> {
-               /*     navController.navigate(Screen.HomeScreen.route) {
-                        popUpTo(0)
-                    }
-*/
+                    onLogInClick()
                 }
 
                 is LogInSideEffect.ShowError -> {
@@ -69,6 +68,22 @@ fun LogInScreen(
             }
         }
     }
+    LogInContent(
+        { viewModel.onEvent(LogInEvent.OnBackButtonClick) },
+        { viewModel.onEvent(LogInEvent.OnLogInButtonClick(state.email, state.password)) },
+        state = state,
+        onEmailChanged = { email -> viewModel.onEvent(LogInEvent.OnEmailChange(email)) },
+        onPasswordChanged = { password -> viewModel.onEvent(LogInEvent.OnPasswordChange(password)) })
+}
+
+@Composable
+fun LogInContent(
+    onBackClick: () -> Unit,
+    onLogInClick: () -> Unit,
+    state: LogInState,
+    onEmailChanged: (email: String) -> Unit,
+    onPasswordChanged: (password: String) -> Unit,
+) {
     Column(
         Modifier
             .fillMaxSize()
@@ -77,7 +92,7 @@ fun LogInScreen(
     ) {
         IconButton(
             onClick = {
-                viewModel.onEvent(LogInEvent.OnBackButtonClick)
+                onBackClick()
             },
             Modifier.padding(4.dp)
         ) {
@@ -97,7 +112,7 @@ fun LogInScreen(
         Spacer(modifier = Modifier.height(24.dp))
         OutlinedTextField(
             value = state.email,
-            onValueChange = { viewModel.onEvent(LogInEvent.OnEmailChange(email=it)) },
+            onValueChange = { onEmailChanged(it) },
             modifier = Modifier
                 .fillMaxWidth()
                 .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
@@ -112,7 +127,7 @@ fun LogInScreen(
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedTextField(
             value = state.password,
-            onValueChange = { viewModel.onEvent(LogInEvent.OnPasswordChange(password=it))  },
+            onValueChange = { onPasswordChanged(it) },
             modifier = Modifier
                 .fillMaxWidth()
                 .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
@@ -128,7 +143,7 @@ fun LogInScreen(
         Spacer(modifier = Modifier.height(16.dp))
         Button(
             onClick = {
-                viewModel.onEvent(LogInEvent.OnLogInButtonClick(state.email,state.password))
+                onLogInClick()
             },
             modifier = Modifier
                 .height(52.dp)

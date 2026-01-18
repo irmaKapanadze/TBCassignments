@@ -16,9 +16,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -27,42 +29,34 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
 import com.example.homework3.R
+import com.example.homework3.ui.theme.TBCTheme
 import com.example.homework3.ui.theme.White
 
 @Composable
 fun RegisterScreen(
-    viewModel: RegisterViewModel = hiltViewModel()
+    onRegisterClick: (email: String, password: String) -> Unit,
+    onBackClick: () -> Unit,
+    viewModel: RegisterViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
     LaunchedEffect(Unit) {
         viewModel.sideEffect.collect { effect ->
             when (effect) {
-
                 RegisterSideEffect.NavigateBack -> {
-             //       navController.popBackStack()
+                    onBackClick()
                 }
 
                 RegisterSideEffect.NavigateToStep2 -> {
-              /*      navController.currentBackStackEntry
-                        ?.savedStateHandle
-                        ?.set("email", state.email)
-
-                    navController.currentBackStackEntry
-                        ?.savedStateHandle
-                        ?.set("password", state.password)
-
-                    navController.navigate(Screen.RegisterStep2.route)*/
+                    onRegisterClick(state.email, state.password)
                 }
 
                 is RegisterSideEffect.ShowError -> {
@@ -75,6 +69,35 @@ fun RegisterScreen(
             }
         }
     }
+    DisposableEffect(Unit) {
+        onDispose {
+
+        }
+    }
+    RegisterContent(
+        onRegisterClick = {
+            viewModel.onEvent(
+                RegisterEvent.OnNextButtonClick(
+                    state.email,
+                    state.password
+                )
+            )
+        },
+        onBackClick = { viewModel.onEvent(RegisterEvent.OnBackButtonClick) },
+        state = state,
+        onEmailChange = { email -> viewModel.onEvent(RegisterEvent.OnEmailChange(email)) },
+        onPasswordChange = { password -> viewModel.onEvent(RegisterEvent.OnPasswordChange(password)) }
+    )
+}
+
+@Composable
+fun RegisterContent(
+    onRegisterClick: () -> Unit,
+    onBackClick: () -> Unit,
+    state: RegisterState,
+    onEmailChange: (email: String) -> Unit,
+    onPasswordChange: (password: String) -> Unit,
+) {
     Column(
         Modifier
             .fillMaxSize()
@@ -82,9 +105,9 @@ fun RegisterScreen(
             .padding(24.dp, 48.dp)
     ) {
         IconButton(
-            onClick = {  viewModel.onEvent(
-                RegisterEvent.OnBackButtonClick
-            ) },
+            onClick = {
+                onBackClick()
+            },
             Modifier.padding(4.dp)
         ) {
             Image(
@@ -96,17 +119,17 @@ fun RegisterScreen(
         Spacer(modifier = Modifier.height(24.dp))
         Text(
             text = stringResource(R.string.register),
-            fontSize = 36.sp,
-            fontWeight = FontWeight(400),
-            fontFamily = FontFamily(Font(R.font.comfortaa_regular))
+            style = MaterialTheme.typography.headlineMedium
         )
         Spacer(modifier = Modifier.height(24.dp))
         OutlinedTextField(
             value = state.email,
-            onValueChange = { viewModel.onEvent(RegisterEvent.OnEmailChange(it))},
+            onValueChange = {
+                onEmailChange(it)
+            },
             modifier = Modifier
                 .fillMaxWidth()
-                .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
+                .border(2.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(2.dp)),
             singleLine = true,
             placeholder = {
                 Text(stringResource(R.string.email))
@@ -118,10 +141,12 @@ fun RegisterScreen(
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedTextField(
             value = state.password,
-            onValueChange = { viewModel.onEvent(RegisterEvent.OnPasswordChange(it)) },
+            onValueChange = {
+                onPasswordChange(it)
+            },
             modifier = Modifier
                 .fillMaxWidth()
-                .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
+                .border(2.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(2.dp)),
             singleLine = true,
             placeholder = {
                 Text(stringResource(R.string.password))
@@ -134,12 +159,7 @@ fun RegisterScreen(
         Spacer(modifier = Modifier.height(16.dp))
         Button(
             onClick = {
-                viewModel.onEvent(
-                    RegisterEvent.OnNextButtonClick(
-                        email =state.email,
-                        password = state.password
-                    )
-                )
+                onRegisterClick()
             },
             modifier = Modifier
                 .height(52.dp)
@@ -156,5 +176,18 @@ fun RegisterScreen(
                 color = Color.White
             )
         }
+    }
+}
+
+@Composable
+@Preview(showBackground = true)
+fun RegisterScreenPreview() {
+    TBCTheme {
+        RegisterContent(
+            onRegisterClick = {},
+            onBackClick = {},
+            state = RegisterState(),
+            {},
+            {})
     }
 }

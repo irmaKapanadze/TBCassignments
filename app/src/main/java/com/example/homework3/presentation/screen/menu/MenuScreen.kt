@@ -33,8 +33,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.homework3.R
-import com.example.homework3.presentation.screen.home.MenuViewModel
 import com.example.homework3.ui.theme.TBCTheme
 
 
@@ -42,18 +42,18 @@ import com.example.homework3.ui.theme.TBCTheme
 fun MenuScreen(
     onLoginClick:()->Unit,
     onRegisterClick:()->Unit,
-    viewModel: MenuViewModel = MenuViewModel(),
+    viewModel: MenuViewModel = hiltViewModel(),
 ) {
     LaunchedEffect(Unit) {
         viewModel.sideEffect.collect { effect ->
             when (effect) {
 
                 MenuSideEffect.NavigateToLogInPage -> {
-                    //     navController.navigate(Screen.Login.route)
+                   onLoginClick()
                 }
 
                 MenuSideEffect.NavigateToRegisterPage -> {
-                    //      navController.navigate(Screen.Register.route)
+                    onRegisterClick()
                 }
             }
         }
@@ -63,7 +63,7 @@ fun MenuScreen(
 
         }
     }
-    MenuContent(onLoginClick =onLoginClick, onRegisterClick = onRegisterClick)
+    MenuContent(onLoginClick = { viewModel.onEvent(MenuEvent.OnLogInClick) }, onRegisterClick ={ viewModel.onEvent(MenuEvent.OnRegisterClick)})
 }
 @Composable
 private fun MenuContent(onLoginClick:()->Unit,onRegisterClick:()->Unit){
@@ -131,7 +131,7 @@ private fun MenuContent(onLoginClick:()->Unit,onRegisterClick:()->Unit){
         ) {
             OutlinedButton(
                 onClick = {
-                    onLoginClick
+                    onLoginClick()
                 },
                 modifier = Modifier
                     .height(52.dp)
@@ -151,7 +151,7 @@ private fun MenuContent(onLoginClick:()->Unit,onRegisterClick:()->Unit){
             Spacer(modifier = Modifier.width(8.dp))
             Button(
                 onClick = {
-                    onRegisterClick
+                    onRegisterClick()
                 },
                 modifier = Modifier
                     .height(52.dp)
@@ -175,6 +175,6 @@ private fun MenuContent(onLoginClick:()->Unit,onRegisterClick:()->Unit){
 @Preview(showBackground = true)
 fun MenuScreenPreview() {
     TBCTheme {
-        MenuScreen(onLoginClick = {},{})
+        MenuContent(onLoginClick = {},{})
     }
 }
