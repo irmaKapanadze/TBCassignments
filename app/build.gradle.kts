@@ -18,28 +18,34 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-        buildConfigField(
-            "String",
-            "BASE_URL",
-            "\"https://485f1216-7379-4a58-8f5e-b010fc392fe7.mock.pstmn.io/\""
-        )
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-
+    buildFeatures{
+        viewBinding=true
+        compose = true
+        buildConfig = true
+    }
     buildTypes {
+        debug{
+            isMinifyEnabled=false
+            buildConfigField(
+                "String",
+                "BASE_URL",
+                "\"https://485f1216-7379-4a58-8f5e-b010fc392fe7.mock.pstmn.io/\""
+            )
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            buildConfigField(
+                "String",
+                "BASE_URL",
+                "\"https://485f1216-7379-4a58-8f5e-b010fc392fe7.mock.pstmn.io/\""
+            )
         }
-    }
-
-    buildFeatures{
-        viewBinding=true
-        compose = true
-        buildConfig = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -87,4 +93,5 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    implementation("com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter:0.8.0")
 }

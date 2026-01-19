@@ -2,7 +2,7 @@ package com.example.homework3.presentation.screen.register_step2
 
 import androidx.lifecycle.viewModelScope
 import com.example.homework3.domain.common.Resource
-import com.example.homework3.domain.usecase.RegisterStep2UseCase
+import com.example.homework3.domain.usecase.register.RegisterStep2UseCase
 import com.example.homework3.presentation.common.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch

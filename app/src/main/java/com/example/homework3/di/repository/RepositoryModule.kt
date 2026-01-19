@@ -1,7 +1,11 @@
 package com.example.homework3.di.repository
 
+import com.example.homework3.data.repository.category.CategoryRepositoryImpl
+import com.example.homework3.data.repository.clothing.ClothingRepositoryImpl
 import com.example.homework3.data.repository.login.LogInRepositoryImpl
 import com.example.homework3.data.repository.register.RegisterRepositoryImpl
+import com.example.homework3.domain.repository.category.CategoryRepository
+import com.example.homework3.domain.repository.clothing.ClothingRepository
 import com.example.homework3.domain.repository.login.LogInRepository
 import com.example.homework3.domain.repository.register.RegisterRepository
 import dagger.Binds
@@ -20,4 +24,12 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindRegisterRepository(registerRepoImpl: RegisterRepositoryImpl): RegisterRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindClothingRepository(clothingRepositoryImpl: ClothingRepositoryImpl): ClothingRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindCategoryRepository(categoryRepositoryImpl: CategoryRepositoryImpl): CategoryRepository
 }

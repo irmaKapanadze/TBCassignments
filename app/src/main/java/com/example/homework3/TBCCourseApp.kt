@@ -5,11 +5,15 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.homework3.presentation.screen.home.HomeScreen
 import com.example.homework3.presentation.screen.login.LogInScreen
 import com.example.homework3.presentation.screen.menu.MenuScreen
 import com.example.homework3.presentation.screen.register.RegisterScreen
 import com.example.homework3.presentation.screen.register_step2.RegisterStep2Screen
 import kotlinx.serialization.Serializable
+
+@Serializable
+data object HomeRoute
 
 @Serializable
 data object SplashRoute
@@ -29,7 +33,10 @@ data class RegisterStep2Route(val email: String, val password: String)
 @Composable
 fun TBCAppTheme() {
     val navController = rememberNavController()
-    NavHost(navController, MenuRoute) {
+    NavHost(navController, HomeRoute) {
+        composable <HomeRoute>{
+            HomeScreen()
+        }
         composable<MenuRoute> {
             MenuScreen({
                 navController.navigate(LogInRoute)

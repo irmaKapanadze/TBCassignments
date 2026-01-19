@@ -1,5 +1,6 @@
-package com.example.homework3.domain.usecase
+package com.example.homework3.domain.usecase.login
 
+import android.util.Patterns
 import com.example.homework3.domain.common.Resource
 import com.example.homework3.domain.repository.login.LogInRepository
 import kotlinx.coroutines.flow.Flow
@@ -18,7 +19,7 @@ class LogInUseCase @Inject constructor(
                 Resource.Error("Fields must not be empty")
             )
         }
-        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             return flowOf(
                 Resource.Error("Invalid email format")
             )

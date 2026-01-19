@@ -1,6 +1,6 @@
 package com.example.homework3.data.repository.register
 
-import com.example.homework3.data.common.HandleFirebase
+import com.example.homework3.data.common.HandleResponse
 import com.example.homework3.domain.common.Resource
 import com.example.homework3.domain.repository.register.RegisterRepository
 import com.google.firebase.auth.FirebaseAuth
@@ -9,7 +9,7 @@ import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 
 class RegisterRepositoryImpl @Inject constructor(
-    private val handleFirebase: HandleFirebase,
+    private val handleFirebase: HandleResponse,
     private val firebaseAuth: FirebaseAuth,
 ) : RegisterRepository {
     override suspend fun registerUser(

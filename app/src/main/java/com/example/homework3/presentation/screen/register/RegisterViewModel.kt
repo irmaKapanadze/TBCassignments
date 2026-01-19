@@ -1,7 +1,7 @@
 package com.example.homework3.presentation.screen.register
 
 import com.example.homework3.domain.common.ValidationResult
-import com.example.homework3.domain.usecase.RegisterUseCase
+import com.example.homework3.domain.usecase.register.RegisterUseCase
 import com.example.homework3.presentation.common.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
