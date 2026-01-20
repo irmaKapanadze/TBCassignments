@@ -15,4 +15,6 @@
     <string name="sex">Sex</string>
     <string name="female">Female</string>
     <string name="male">Male</string>
+    <string name="repeat_password">Repeat password</string>
+    <string name="google_sign_up">Sign up with Google</string>
 </resources>

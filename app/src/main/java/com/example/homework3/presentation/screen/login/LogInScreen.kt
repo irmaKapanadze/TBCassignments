@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -28,15 +29,19 @@ import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.homework3.R
+import com.example.homework3.ui.theme.Black
+import com.example.homework3.ui.theme.TBCTheme
 
 @Composable
 fun LogInScreen(
@@ -73,7 +78,9 @@ fun LogInScreen(
         { viewModel.onEvent(LogInEvent.OnLogInButtonClick(state.email, state.password)) },
         state = state,
         onEmailChanged = { email -> viewModel.onEvent(LogInEvent.OnEmailChange(email)) },
-        onPasswordChanged = { password -> viewModel.onEvent(LogInEvent.OnPasswordChange(password)) })
+        onPasswordChanged = { password -> viewModel.onEvent(LogInEvent.OnPasswordChange(password)) },
+        onIconClick = { viewModel.onEvent(LogInEvent.PasswordVisibilityChange(!state.isPasswordVisible)) }
+    )
 }
 
 @Composable
@@ -83,6 +90,7 @@ fun LogInContent(
     state: LogInState,
     onEmailChanged: (email: String) -> Unit,
     onPasswordChanged: (password: String) -> Unit,
+    onIconClick: () -> Unit,
 ) {
     Column(
         Modifier
@@ -120,6 +128,9 @@ fun LogInContent(
                 Text(stringResource(R.string.email))
             },
             singleLine = true,
+            textStyle = TextStyle(
+                fontSize = 18.sp
+            ),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email
             )
@@ -132,14 +143,41 @@ fun LogInContent(
                 .fillMaxWidth()
                 .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
             singleLine = true,
+            textStyle = TextStyle(
+                fontSize = 18.sp
+            ),
             placeholder = {
                 Text(stringResource(R.string.password))
             },
-            visualTransformation = PasswordVisualTransformation(),
+
+            visualTransformation = if (!state.isPasswordVisible) {
+                PasswordVisualTransformation()
+            } else {
+                androidx.compose.ui.text.input.VisualTransformation.None
+            },
+
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Password
-            )
+            ),
+            trailingIcon = {
+                IconButton(onClick = { onIconClick() }) {
+                    if (!state.isPasswordVisible) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.eye_closed_svgrepo_com),
+                            contentDescription = "Eye icon",
+                            tint = Color.Black
+                        )
+                    } else {
+                        Icon(
+                            painter = painterResource(id = R.drawable.eye_svgrepo_com),
+                            contentDescription = "Eye icon",
+                            tint = Black
+                        )
+                    }
+                }
+            }
         )
+
         Spacer(modifier = Modifier.height(16.dp))
         Button(
             onClick = {
@@ -157,8 +195,16 @@ fun LogInContent(
                 stringResource(R.string.login).uppercase(),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White
+                color = White
             )
         }
+    }
+}
+
+@Composable
+@Preview(showBackground = true)
+fun LogInScreenPreview() {
+    TBCTheme {
+        LogInContent({}, {}, LogInState(), {}, {}, {})
     }
 }

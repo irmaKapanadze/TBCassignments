@@ -117,7 +117,7 @@ dependencies {
     implementation("com.google.firebase:firebase-auth")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
     implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
-
+    implementation("com.google.android.gms:play-services-auth:20.7.0")
 }
 protobuf {
     protoc {

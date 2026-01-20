@@ -20,6 +20,10 @@ class RegisterRepositoryImpl @Inject constructor(
             firebaseAuth
                 .createUserWithEmailAndPassword(email, password)
                 .await()
+            firebaseAuth.currentUser
+                ?.sendEmailVerification()
+                ?.await()
+            firebaseAuth.signOut()
         }
     }
 }

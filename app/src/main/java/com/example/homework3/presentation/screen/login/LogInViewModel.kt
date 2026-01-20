@@ -2,9 +2,7 @@ package com.example.homework3.presentation.screen.login
 
 import androidx.lifecycle.viewModelScope
 import com.example.homework3.domain.common.Resource
-import com.example.homework3.domain.usecase.datastore.SetPreferencesUseCase
 import com.example.homework3.domain.usecase.login.LogInUseCase
-import com.example.homework3.domain.usecase.token.GetFirebaseTokenUseCase
 import com.example.homework3.presentation.common.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -12,9 +10,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LogInViewModel @Inject constructor(
-    private val useCase: LogInUseCase,
-    private val getFirebaseTokenUseCase: GetFirebaseTokenUseCase,
-    private val saveUserTokenUseCase: SetPreferencesUseCase
+    private val useCase: LogInUseCase
 ) : BaseViewModel<LogInState, LogInEvent, LogInSideEffect>(LogInState()) {
     override fun onEvent(event: LogInEvent) {
         when (event) {
@@ -23,6 +19,7 @@ class LogInViewModel @Inject constructor(
                 updateState { copy(password = event.password) }
             is LogInEvent.OnLogInButtonClick -> logIn(event.email, event.password)
             is LogInEvent.OnBackButtonClick -> emitSideEffect(LogInSideEffect.NavigateBack)
+            is LogInEvent.PasswordVisibilityChange -> updateState { copy(isPasswordVisible=event.isVisible) }
         }
     }
 
@@ -40,10 +37,6 @@ class LogInViewModel @Inject constructor(
                     }
 
                     is Resource.Success -> {
-                        val token = getFirebaseTokenUseCase()
-                        token?.let {
-                            saveUserTokenUseCase(DatastoreKeys.USER_TOKEN,it)
-                        }
                         updateState {
                             copy(isLoading = false)
                         }

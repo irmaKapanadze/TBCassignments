@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -36,12 +37,17 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.homework3.R
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.homework3.ui.theme.Black
 import com.example.homework3.ui.theme.TBCTheme
+
 
 @Composable
 fun RegisterScreen(
-    onRegisterClick: (email: String, password: String) -> Unit,
+    onRegisterClick: () -> Unit,
     onBackClick: () -> Unit,
     viewModel: RegisterViewModel = hiltViewModel(),
 ) {
@@ -55,7 +61,7 @@ fun RegisterScreen(
                 }
 
                 RegisterSideEffect.NavigateToStep2 -> {
-                    onRegisterClick(state.email, state.password)
+                    onRegisterClick()
                 }
 
                 is RegisterSideEffect.ShowError -> {
@@ -73,14 +79,18 @@ fun RegisterScreen(
             viewModel.onEvent(
                 RegisterEvent.OnNextButtonClick(
                     state.email,
-                    state.password
+                    state.password,
+                    state.password2
                 )
             )
         },
         onBackClick = { viewModel.onEvent(RegisterEvent.OnBackButtonClick) },
         state = state,
         onEmailChange = { email -> viewModel.onEvent(RegisterEvent.OnEmailChange(email)) },
-        onPasswordChange = { password -> viewModel.onEvent(RegisterEvent.OnPasswordChange(password)) }
+        onPassword1Change = { password -> viewModel.onEvent(RegisterEvent.OnPassword1Change(password)) },
+        onPassword2Change = { password -> viewModel.onEvent(RegisterEvent.OnPassword2Change(password)) },
+        onIconClick1 = { viewModel.onEvent(RegisterEvent.OnIcon1Click(!state.isPassword1Visible)) },
+        onIconClick2 = { viewModel.onEvent(RegisterEvent.OnIcon2Click(!state.isPassword2Visible)) }
     )
 }
 
@@ -90,7 +100,10 @@ fun RegisterContent(
     onBackClick: () -> Unit,
     state: RegisterState,
     onEmailChange: (email: String) -> Unit,
-    onPasswordChange: (password: String) -> Unit,
+    onPassword1Change: (password: String) -> Unit,
+    onPassword2Change: (password: String) -> Unit,
+    onIconClick1: () -> Unit,
+    onIconClick2: () -> Unit
 ) {
     Column(
         Modifier
@@ -125,6 +138,9 @@ fun RegisterContent(
                 .fillMaxWidth()
                 .border(2.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(2.dp)),
             singleLine = true,
+            textStyle = TextStyle(
+                fontSize = 18.sp
+            ),
             placeholder = {
                 Text(stringResource(R.string.email))
             },
@@ -136,19 +152,86 @@ fun RegisterContent(
         OutlinedTextField(
             value = state.password,
             onValueChange = {
-                onPasswordChange(it)
+                onPassword1Change(it)
             },
             modifier = Modifier
                 .fillMaxWidth()
                 .border(2.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(2.dp)),
             singleLine = true,
+            textStyle = TextStyle(
+                fontSize = 18.sp
+            ),
             placeholder = {
                 Text(stringResource(R.string.password))
             },
-            visualTransformation = PasswordVisualTransformation(),
+            visualTransformation = if (!state.isPassword1Visible) {
+                PasswordVisualTransformation()
+            } else {
+                VisualTransformation.None
+            },
+
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Password
-            )
+            ),
+            trailingIcon = {
+                IconButton(onClick = { onIconClick1() }) {
+                    if (!state.isPassword1Visible) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.eye_closed_svgrepo_com),
+                            contentDescription = "Eye icon",
+                            tint = Color.Black
+                        )
+                    } else {
+                        Icon(
+                            painter = painterResource(id = R.drawable.eye_svgrepo_com),
+                            contentDescription = "Eye icon",
+                            tint = Black
+                        )
+                    }
+                }
+            }
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedTextField(
+            value = state.password2,
+            onValueChange = {
+                onPassword2Change(it)
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(2.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(2.dp)),
+            singleLine = true,
+            textStyle = TextStyle(
+                fontSize = 18.sp
+            ),
+            placeholder = {
+                Text(stringResource(R.string.repeat_password))
+            },
+            visualTransformation = if (!state.isPassword2Visible) {
+                PasswordVisualTransformation()
+            } else {
+                VisualTransformation.None
+            },
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Password
+            ),
+            trailingIcon = {
+                IconButton(onClick = { onIconClick2() }) {
+                    if (!state.isPassword2Visible) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.eye_closed_svgrepo_com),
+                            contentDescription = "Eye icon",
+                            tint = Color.Black
+                        )
+                    } else {
+                        Icon(
+                            painter = painterResource(id = R.drawable.eye_svgrepo_com),
+                            contentDescription = "Eye icon",
+                            tint = Black
+                        )
+                    }
+                }
+            }
         )
         Spacer(modifier = Modifier.height(16.dp))
         Button(
@@ -164,15 +247,14 @@ fun RegisterContent(
             )
         ) {
             Text(
-                stringResource(R.string.next).uppercase(),
+                stringResource(R.string.register),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White
+                color = White
             )
         }
     }
 }
-
 @Composable
 @Preview(showBackground = true)
 fun RegisterScreenPreview() {
@@ -182,6 +264,11 @@ fun RegisterScreenPreview() {
             onBackClick = {},
             state = RegisterState(),
             {},
-            {})
+            {},
+            {},
+            {},
+            {},
+        )
     }
+
 }

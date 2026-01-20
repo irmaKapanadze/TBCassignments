@@ -12,7 +12,20 @@
           "package_name": "com.example.homework3"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "332828208044-ju6bd19a6tbd8s5bsltfmovtujjejqo2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.homework3",
+            "certificate_hash": "540d20f34752bc7089a5b9e3ef2c163a89240ca7"
+          }
+        },
+        {
+          "client_id": "332828208044-16dmleh2vtn27ernunalr2cq5v28liud.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBH3mLL9wviXQ8NNNzCMYTNIgqUnnpWQ5Q"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "332828208044-16dmleh2vtn27ernunalr2cq5v28liud.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

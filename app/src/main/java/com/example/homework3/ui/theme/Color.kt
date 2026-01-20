@@ -25,8 +25,8 @@ val AppColors = lightColorScheme(
     onBackground = Black,
     primaryContainer = Green,
     onPrimaryContainer = White,
-    secondary = Black,
-    onSecondary = LightGray
+    secondary = LightGray,
+    onSecondary = Black
 )
 val backgroundGradient = Brush.linearGradient(
     colors = listOf(

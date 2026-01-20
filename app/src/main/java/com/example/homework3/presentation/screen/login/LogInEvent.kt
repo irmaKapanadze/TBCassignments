@@ -6,5 +6,6 @@ sealed interface LogInEvent {
     data object OnBackButtonClick: LogInEvent
     data class OnLogInButtonClick(val email:String,val password:String):
         LogInEvent
+    data class PasswordVisibilityChange(val isVisible:Boolean): LogInEvent
 }
 

@@ -1,6 +1,7 @@
 package com.example.homework3.data.common
 
 import com.example.homework3.domain.common.Resource
+import com.google.firebase.auth.FirebaseAuthException
 import kotlinx.coroutines.flow.flow
 import java.io.IOException
 import javax.inject.Inject
@@ -20,6 +21,9 @@ class HandleFirebase @Inject constructor() {
                             "Network error. Check your internet connection."
                         )
                     )
+                }
+                is FirebaseAuthException -> {
+                    e.message?:"Firebase Auth error occurred"
                 }
                 else -> {
                     emit(
