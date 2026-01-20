@@ -1,11 +1,16 @@
 package com.example.homework3.presentation.screen.home
 
-import android.util.Log
 import androidx.lifecycle.viewModelScope
+import com.example.homework3.domain.common.DatastoreKeys
 import com.example.homework3.domain.common.Resource
 import com.example.homework3.domain.usecase.category.CategoryUseCase
 import com.example.homework3.domain.usecase.clothes.ClothesUseCase
+import com.example.homework3.domain.usecase.datastore.RemovePreferencesUseCase
 import com.example.homework3.presentation.common.BaseViewModel
+import com.example.homework3.presentation.screen.home.mapper.category.toUi
+import com.example.homework3.presentation.screen.home.mapper.clothing.toUi
+import com.example.homework3.presentation.screen.home.model.category.CategoryUi
+import com.example.homework3.presentation.screen.home.model.clothing.ClothingUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -14,52 +19,104 @@ import javax.inject.Inject
 class HomeViewModel @Inject constructor(
     val clothesUseCase: ClothesUseCase,
     val categoriesUseCase: CategoryUseCase,
-) : BaseViewModel<Unit, Unit, Unit>(Unit) {
-    override fun onEvent(event: Unit) {
+    val removeTokenUseCase: RemovePreferencesUseCase
+) : BaseViewModel<HomeState, HomeEvent, HomeSideEffect>(HomeState()) {
+    private var allClothes: List<ClothingUi> = emptyList()
+
+    override fun onEvent(event: HomeEvent) {
+        when (event) {
+            is HomeEvent.OnCategorySelected -> {
+                updateState {
+                    copy(selectedCategoryId = event.id)
+                }
+                filterByCategory(event.id)
+            }
+            is HomeEvent.OnScreenStart -> startTheScreen()
+            HomeEvent.Logout -> logout()
+        }
+    }
+    private fun filterByCategory(categoryId: Int) {
+        updateState {
+            copy(clothes = applyFilter(categoryId))
+        }
+    }
+
+    private fun applyFilter(categoryId: Int): List<ClothingUi> {
+        return if (categoryId == 0) {
+            allClothes
+        } else {
+            allClothes.filter { it.id == categoryId }
+        }
+    }
+
+    private fun startTheScreen() {
         viewModelScope.launch {
-            clothesUseCase().collect { result ->
+            categoriesUseCase().collect { result ->
                 when (result) {
 
                     is Resource.Loader -> {
-                        Log.d("CLOTHES_VM", "Loading = ${result.isLoading}")
+                        updateState {
+                            copy(isLoading = result.isLoading)
+                        }
                     }
 
                     is Resource.Success -> {
-                        Log.d(
-                            "CLOTHES_VM",
-                            "SUCCESS -> ${result.data}"
-                        )
+
+                        val apiList = result.data.categories
+                        val list = mutableListOf<CategoryUi>()
+                        list.addAll(apiList.toUi())
+                        updateState {
+                            copy(categories = list)
+                        }
                     }
 
                     is Resource.Error -> {
-                        Log.e(
-                            "CLOTHES_VM",
-                            "ERROR -> ${result.errorMessage}"
+                        emitSideEffect(
+                            HomeSideEffect.ShowError(
+                                result.errorMessage
+                            )
                         )
                     }
                 }
             }
-            categoriesUseCase().collect { result ->
-                when (result) {
-                    is Resource.Loader -> {
-                        Log.d("CATEGORIES_VM", "Loading = ${result.isLoading}")
-                    }
-
-                    is Resource.Success -> {
-                        Log.d(
-                            "CATEGORIES_VM",
-                            "SUCCESS -> ${result.data}"
-                        )
-                    }
-
+            clothesUseCase().collect { result->
+                when(result){
                     is Resource.Error -> {
-                        Log.e(
-                            "CATEGORIES_VM",
-                            "ERROR -> ${result.errorMessage}"
+                        emitSideEffect(
+                            HomeSideEffect.ShowError(
+                                result.errorMessage
+                            )
                         )
                     }
+                    is Resource.Loader -> {
+                        updateState {
+                            copy(isLoading = result.isLoading)
+                        }
+                    }
+                    is Resource.Success -> {
+                        val list = result.data.clothes.toUi()
+
+                        allClothes = list
+
+                        updateState {
+                            copy(
+                                clothes = applyFilter(state.value.selectedCategoryId)
+                            )
+                        }
+                    }
+
                 }
             }
         }
     }
+    private fun logout() {
+        viewModelScope.launch {
+            removeTokenUseCase(
+                listOf(DatastoreKeys.USER_TOKEN)
+            )
+
+            emitSideEffect(HomeSideEffect.NavigateToHome)
+        }
+    }
+
 }

@@ -7,7 +7,7 @@ import com.example.homework3.domain.common.Resource
 import com.example.homework3.domain.model.category.CategoryResponse
 import com.example.homework3.domain.repository.category.CategoryRepository
 import kotlinx.coroutines.flow.Flow
-import com.example.homework3.data.toCategoryDomain
+import com.example.homework3.data.remote.mapper.category.toCategoryDomain
 import javax.inject.Inject
 
 class CategoryRepositoryImpl @Inject constructor(

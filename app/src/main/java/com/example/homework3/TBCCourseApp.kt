@@ -10,6 +10,7 @@ import com.example.homework3.presentation.screen.login.LogInScreen
 import com.example.homework3.presentation.screen.menu.MenuScreen
 import com.example.homework3.presentation.screen.register.RegisterScreen
 import com.example.homework3.presentation.screen.register_step2.RegisterStep2Screen
+import com.example.homework3.presentation.screen.splash.SplashScreen
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -33,9 +34,36 @@ data class RegisterStep2Route(val email: String, val password: String)
 @Composable
 fun TBCAppTheme() {
     val navController = rememberNavController()
-    NavHost(navController, HomeRoute) {
-        composable <HomeRoute>{
-            HomeScreen()
+    NavHost(navController, SplashRoute) {
+        composable<SplashRoute> {
+            SplashScreen(
+                onNavigateMenu = {
+                    navController.navigate(MenuRoute){
+                        popUpTo(SplashRoute) {
+                            inclusive = true
+                        }
+                        launchSingleTop = true
+                    }
+                },
+                onNavigateHome = {
+                    navController.navigate(HomeRoute){
+                        popUpTo(SplashRoute) {
+                            inclusive = true
+                        }
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
+        composable<HomeRoute> {
+            HomeScreen(onLogOutClick = {
+                navController.navigate(MenuRoute) {
+                    popUpTo(HomeRoute) {
+                        inclusive = true
+                    }
+                    launchSingleTop = true
+                }
+            })
         }
         composable<MenuRoute> {
             MenuScreen({
@@ -74,7 +102,7 @@ fun TBCAppTheme() {
                     navController.popBackStack()
                 },
                 onLogInClick = {
-                    navController.navigate(MenuRoute)
+                    navController.navigate(HomeRoute)
                 }
             )
         }

@@ -1,8 +1,6 @@
 package com.example.homework3.presentation.screen.menu
 
 import com.example.homework3.presentation.common.BaseViewModel
-import com.example.homework3.presentation.screen.menu.MenuEvent
-import com.example.homework3.presentation.screen.menu.MenuSideEffect
 
 class MenuViewModel : BaseViewModel<Unit, MenuEvent, MenuSideEffect>(Unit) {
     override fun onEvent(event: MenuEvent) {
