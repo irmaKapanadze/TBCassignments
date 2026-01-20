@@ -14,25 +14,20 @@ class HandleFirebase @Inject constructor() {
             val result = call()
             emit(Resource.Success(result))
         } catch (e: Exception) {
-            when (e) {
-                is IOException -> {
-                    emit(
-                        Resource.Error(
-                            "Network error. Check your internet connection."
-                        )
-                    )
-                }
-                is FirebaseAuthException -> {
-                    e.message?:"Firebase Auth error occurred"
-                }
-                else -> {
-                    emit(
-                        Resource.Error(
-                            e.message ?: "Unknown error occurred"
-                        )
-                    )
-                }
+
+            val message = when (e) {
+
+                is IOException ->
+                    e.message ?: "no network connection"
+
+                is FirebaseAuthException ->
+                    e.message ?: "firebase authentication error"
+
+                else ->
+                    e.message ?: "unknown exception"
             }
+
+            emit(Resource.Error(message))
         }
         emit(Resource.Loader(false))
     }

@@ -74,7 +74,7 @@ fun MenuScreen(
         } catch (e: ApiException) {
             Toast.makeText(
                 context,
-                e.localizedMessage ?: "Google sign-in failed",
+                e.localizedMessage ?: context.getString(R.string.google_sign_in_failed),
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -116,111 +116,113 @@ private fun MenuContent(
     onGoogleRegisterClick: () -> Unit,
     state: MenuState,
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(24.dp)
-    ) {
-        Spacer(modifier = Modifier.weight(1f))
-        Row(
-            Modifier
-                .offset((0).dp, (-32).dp)
-                .align(Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box {
-                Image(
-                    painter = painterResource(R.drawable.guardian_svgrepo_com),
-                    contentDescription = null,
-                    modifier = Modifier.wrapContentSize()
-                )
-            }
-            Spacer(modifier = Modifier.width(24.dp))
-            Text(
-                text = stringResource(R.string.application_name),
-                style = MaterialTheme.typography.headlineLarge,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-        }
-        Spacer(modifier = Modifier.weight(1f))
-        if (state.isLoading) {
-            CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            OutlinedButton(
-                onClick = {
-                    onLoginClick()
-                },
-                modifier = Modifier
-                    .height(52.dp)
-                    .weight(1f),
-                shape = RoundedCornerShape(6.dp),
-                border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondary
-                )
-            ) {
-                Text(
-                    stringResource(R.string.login),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSecondary
-                )
-            }
-            Spacer(modifier = Modifier.width(8.dp))
-            OutlinedButton(
-                onClick = {
-                    onRegisterClick()
-                },
-                modifier = Modifier
-                    .height(52.dp)
-                    .weight(1f),
-                shape = RoundedCornerShape(6.dp),
-                border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondary
-                )
-            ) {
-                Text(
-                    stringResource(R.string.register),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSecondary
-                )
-            }
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-        OutlinedButton(
-            onClick = {
-                onGoogleRegisterClick()
-            },
+    Box {
+        Column(
             modifier = Modifier
-                .height(52.dp)
-                .fillMaxWidth(),
-            shape = RoundedCornerShape(6.dp),
-            border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.secondary
-            )
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .padding(24.dp)
         ) {
+            Spacer(modifier = Modifier.weight(1f))
             Row(
+                Modifier
+                    .offset((0).dp, (-32).dp)
+                    .align(Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    painter = painterResource(R.drawable.google_icon_logo_svgrepo_com),
-                    null,
-                    tint = Color.Unspecified
-                )
-                Spacer(modifier = Modifier.width(16.dp))
+                Box {
+                    Image(
+                        painter = painterResource(R.drawable.guardian_svgrepo_com),
+                        contentDescription = null,
+                        modifier = Modifier.wrapContentSize()
+                    )
+                }
+                Spacer(modifier = Modifier.width(24.dp))
                 Text(
-                    stringResource(R.string.google_sign_up),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSecondary
+                    text = stringResource(R.string.application_name),
+                    style = MaterialTheme.typography.headlineLarge,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             }
+            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(16.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        onLoginClick()
+                    },
+                    modifier = Modifier
+                        .height(52.dp)
+                        .weight(1f),
+                    shape = RoundedCornerShape(6.dp),
+                    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.secondary
+                    )
+                ) {
+                    Text(
+                        stringResource(R.string.login),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSecondary
+                    )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                OutlinedButton(
+                    onClick = {
+                        onRegisterClick()
+                    },
+                    modifier = Modifier
+                        .height(52.dp)
+                        .weight(1f),
+                    shape = RoundedCornerShape(6.dp),
+                    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.secondary
+                    )
+                ) {
+                    Text(
+                        stringResource(R.string.register),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSecondary
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+            OutlinedButton(
+                onClick = {
+                    onGoogleRegisterClick()
+                },
+                modifier = Modifier
+                    .height(52.dp)
+                    .fillMaxWidth(),
+                shape = RoundedCornerShape(6.dp),
+                border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary
+                )
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.google_icon_logo_svgrepo_com),
+                        null,
+                        tint = Color.Unspecified
+                    )
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Text(
+                        stringResource(R.string.google_sign_up),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSecondary
+                    )
+                }
+            }
+        }
+        if (state.isLoading) {
+            CircularProgressIndicator(Modifier.align(Alignment.Center))
         }
     }
 }
