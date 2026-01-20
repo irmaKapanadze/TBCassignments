@@ -22,13 +22,6 @@ class RegisterStep2ViewModel @Inject constructor(private val useCase: RegisterSt
                 event.password,
                 event.username
             )
-
-            is RegisterStep2Event.OnAgeChange -> updateState { copy(age=event.age) }
-            is RegisterStep2Event.OnHeightChange -> updateState { copy(height=event.height) }
-            is RegisterStep2Event.OnWeightChange -> updateState { copy(weight=event.weight) }
-            is RegisterStep2Event.OnSexChange -> updateState { copy(sex=event.sex) }
-            is RegisterStep2Event.OnSleepTimeChange -> updateState { copy(sleepTime=event.sleepTime) }
-            is RegisterStep2Event.OnWakeUpTimeChange -> updateState { copy(wakeUpTime=event.wakeUpTime) }
         }
     }
 
@@ -68,3 +61,4 @@ class RegisterStep2ViewModel @Inject constructor(private val useCase: RegisterSt
         }
     }
 }
+

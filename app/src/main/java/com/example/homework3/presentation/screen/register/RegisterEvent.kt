@@ -6,3 +6,4 @@ sealed interface RegisterEvent {
     data object OnBackButtonClick: RegisterEvent
     data class OnNextButtonClick(val email:String,val password:String): RegisterEvent
 }
+

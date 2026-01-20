@@ -7,3 +7,4 @@ sealed interface LogInEvent {
     data class OnLogInButtonClick(val email:String,val password:String):
         LogInEvent
 }
+

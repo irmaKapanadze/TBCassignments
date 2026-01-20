@@ -36,13 +36,12 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
 import com.example.homework3.R
-import com.example.homework3.presentation.navigation.Screen
 
 @Composable
 fun LogInScreen(
-    navController: NavController,
+    onBackClick: () -> Unit,
+    onLogInClick: () -> Unit,
     viewModel: LogInViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
@@ -52,14 +51,11 @@ fun LogInScreen(
             when (effect) {
 
                 LogInSideEffect.NavigateBack -> {
-                    navController.popBackStack()
+                    onBackClick()
                 }
 
                 LogInSideEffect.NavigateHome -> {
-                    navController.navigate(Screen.HomeScreen.route) {
-                        popUpTo(0)
-                    }
-
+                    onLogInClick()
                 }
 
                 is LogInSideEffect.ShowError -> {
@@ -72,6 +68,22 @@ fun LogInScreen(
             }
         }
     }
+    LogInContent(
+        { viewModel.onEvent(LogInEvent.OnBackButtonClick) },
+        { viewModel.onEvent(LogInEvent.OnLogInButtonClick(state.email, state.password)) },
+        state = state,
+        onEmailChanged = { email -> viewModel.onEvent(LogInEvent.OnEmailChange(email)) },
+        onPasswordChanged = { password -> viewModel.onEvent(LogInEvent.OnPasswordChange(password)) })
+}
+
+@Composable
+fun LogInContent(
+    onBackClick: () -> Unit,
+    onLogInClick: () -> Unit,
+    state: LogInState,
+    onEmailChanged: (email: String) -> Unit,
+    onPasswordChanged: (password: String) -> Unit,
+) {
     Column(
         Modifier
             .fillMaxSize()
@@ -80,7 +92,7 @@ fun LogInScreen(
     ) {
         IconButton(
             onClick = {
-                viewModel.onEvent(LogInEvent.OnBackButtonClick)
+                onBackClick()
             },
             Modifier.padding(4.dp)
         ) {
@@ -100,15 +112,13 @@ fun LogInScreen(
         Spacer(modifier = Modifier.height(24.dp))
         OutlinedTextField(
             value = state.email,
-            placeholder = {
-                Text(stringResource(R.string.email))
-            },
-            onValueChange = {
-                viewModel.onEvent(LogInEvent.OnEmailChange(email = it))
-            },
+            onValueChange = { onEmailChanged(it) },
             modifier = Modifier
                 .fillMaxWidth()
                 .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
+            placeholder = {
+                Text(stringResource(R.string.email))
+            },
             singleLine = true,
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email
@@ -117,16 +127,14 @@ fun LogInScreen(
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedTextField(
             value = state.password,
-            onValueChange = {
-                viewModel.onEvent(LogInEvent.OnPasswordChange(password = it))
-            },
-            placeholder = {
-                Text(stringResource(R.string.password))
-            },
+            onValueChange = { onPasswordChanged(it) },
             modifier = Modifier
                 .fillMaxWidth()
                 .border(2.dp, Color.Black, RoundedCornerShape(2.dp)),
             singleLine = true,
+            placeholder = {
+                Text(stringResource(R.string.password))
+            },
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Password
@@ -135,7 +143,7 @@ fun LogInScreen(
         Spacer(modifier = Modifier.height(16.dp))
         Button(
             onClick = {
-                viewModel.onEvent(LogInEvent.OnLogInButtonClick(state.email, state.password))
+                onLogInClick()
             },
             modifier = Modifier
                 .height(52.dp)
@@ -149,9 +157,8 @@ fun LogInScreen(
                 stringResource(R.string.login).uppercase(),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                color = White
+                color = Color.White
             )
         }
     }
 }
-

@@ -5,3 +5,4 @@ data class LogInState(
     val password: String="",
     val isLoading:Boolean=false
 )
+

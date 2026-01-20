@@ -4,10 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.homework3.presentation.screen.home.HomeScreen
+import com.example.homework3.presentation.screen.menu.HomeScreen
 import com.example.homework3.presentation.screen.login.LogInScreen
 import com.example.homework3.presentation.screen.register.RegisterScreen
-import com.example.homework3.presentation.screen.register_step2.RegisterStep2Screen
 
 @Composable
 fun AppNavGraph() {
