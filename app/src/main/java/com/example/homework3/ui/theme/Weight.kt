@@ -1,4 +1,4 @@
-package com.example.homework3
+package com.example.homework3.ui.theme
 
 object Weight {
     const val weight1 = 1f

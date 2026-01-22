@@ -5,8 +5,10 @@ import androidx.compose.ui.graphics.Color
 val Black=Color(0xFF000000)
 
 val White=Color(0xFFFFFFFF)
-val LightGray = Color(0xFFE0E0E0)
+val LightGray = Color(0xFF9E9E9E)
 val Green=Color(0xFF45E1A1)
+val Orange = Color(0xFFFF9800)
+val Red = Color(0xFFE53935)
 val AppColors = lightColorScheme(
     background = White,
     onBackground = Black,
@@ -14,9 +16,10 @@ val AppColors = lightColorScheme(
     onPrimary = White,
     outline = Black,
     primaryContainer = Green,
-    onPrimaryContainer = White,
+    onPrimaryContainer = Orange,
     secondary = Black,
     onSecondary = LightGray,
-    surfaceVariant = Color.Transparent
+    surfaceVariant = Color.Transparent,
+    secondaryContainer = Red
 )
 

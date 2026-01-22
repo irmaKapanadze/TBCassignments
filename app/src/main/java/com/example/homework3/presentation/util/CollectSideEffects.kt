@@ -2,16 +2,24 @@ package com.example.homework3.presentation.util
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun <T> CollectSideEffect(
     flow: Flow<T>,
-    onEffect: (T) -> Unit
+    action: suspend (T) -> Unit,
 ) {
-    LaunchedEffect(Unit) {
-        flow.collect { effect ->
-            onEffect(effect)
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    LaunchedEffect(lifecycleOwner, flow) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            flow.collect { value ->
+                action(value)
+            }
         }
     }
 }
+
