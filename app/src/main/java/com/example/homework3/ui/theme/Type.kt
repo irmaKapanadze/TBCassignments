@@ -1,6 +1,5 @@
 package com.example.homework3.ui.theme
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -26,7 +25,11 @@ val TBCTypography = Typography(
         fontFamily = FontFamily(Font(R.font.product_sans))
     ),
     bodyLarge = TextStyle(
-        fontSize = 13.sp,
+        fontSize = 16.sp,
         fontWeight = FontWeight.Normal
-    )
+    ),
+    bodyMedium = TextStyle(
+        fontSize = 13.sp,
+    fontWeight = FontWeight.Normal
+)
 )

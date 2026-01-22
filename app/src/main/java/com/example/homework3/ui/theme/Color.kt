@@ -16,6 +16,7 @@ val AppColors = lightColorScheme(
     primaryContainer = Green,
     onPrimaryContainer = White,
     secondary = Black,
-    onSecondary = LightGray
+    onSecondary = LightGray,
+    surfaceVariant = Color.Transparent
 )
 
