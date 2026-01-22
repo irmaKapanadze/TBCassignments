@@ -1,16 +1,15 @@
 package com.example.homework3.presentation.screen.splash
 
 import androidx.lifecycle.viewModelScope
-import com.example.homework3.domain.common.DatastoreKeys
-import com.example.homework3.domain.usecase.datastore.GetPreferencesUseCase
 import com.example.homework3.presentation.common.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class SplashViewModel @Inject constructor(private val userTokenUseCase: GetPreferencesUseCase) :
+class SplashViewModel @Inject constructor() :
     BaseViewModel<Unit, SplashEvent, SplashSideEffect>(Unit) {
     private var job: Job? = null
     override fun onEvent(event: SplashEvent) {
@@ -22,19 +21,11 @@ class SplashViewModel @Inject constructor(private val userTokenUseCase: GetPrefe
 
     private fun startSplash() {
         job = viewModelScope.launch {
-            userTokenUseCase(
-                DatastoreKeys.USER_TOKEN,
-                ""
-            ).collect { token ->
-
-                if (token.isNotEmpty()) {
-                    emitSideEffect(SplashSideEffect.NavigateToHome)
-                } else {
-                    emitSideEffect(SplashSideEffect.NavigateToMenu)
-                }
-            }
+            delay(2000L)
+            emitSideEffect(SplashSideEffect.NavigateToHome)
         }
     }
+
 
     private fun stopSplash() {
         job?.cancel()

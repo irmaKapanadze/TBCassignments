@@ -21,8 +21,7 @@ import com.example.homework3.R
 @Composable
 fun SplashScreen(
     viewModel: SplashViewModel = hiltViewModel(),
-    onNavigateHome: () -> Unit,
-    onNavigateMenu: () -> Unit
+    onNavigateHome: () -> Unit
 ) {
     LaunchedEffect(Unit) {
         viewModel.onEvent(SplashEvent.OnStartSplash)
@@ -36,7 +35,6 @@ fun SplashScreen(
         viewModel.sideEffect.collect { effect ->
             when (effect) {
                 SplashSideEffect.NavigateToHome -> onNavigateHome()
-                SplashSideEffect.NavigateToMenu-> onNavigateMenu()
             }
         }
     }
@@ -63,5 +61,5 @@ fun SplashContent(){
 @Preview
 @Composable
 fun SplashScreenPreview(){
-    SplashScreen(onNavigateHome = {}, onNavigateMenu = {})
+    SplashScreen(onNavigateHome = {})
 }

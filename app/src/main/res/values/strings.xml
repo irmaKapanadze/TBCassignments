@@ -1,25 +1,5 @@
 <resources>
     <string name="app_name">homework3</string>
-    <string name="photo">photo</string>
-    <string name="name1">Pawel Czerwinski</string>
-    <string name="name2">\@pawel_czerwinski</string>
-    <string name="log_in">Log in</string>
-    <string name="register">Register</string>
-    <string name="next">next</string>
-    <string name="sign_up">sign up</string>
-    <string name="content1">By signing up, you agree to Photo’s</string>
-    <string name="content2">Terms of Service</string>
-    <string name="content3">and Privacy Policy.</string>
-    <string name="error">Please fill all of the fields.</string>
-    <string name="error2">Please enter valid e-mail.</string>
-    <string name="success">Log in successful.</string>
-    <string name="error3">This account does not exist.</string>
-    <string name="message">Sign up successful!</string>
-    <string name="error4">Error</string>
+    <string name="my_orders">My Orders</string>
     <string name="title_activity_tbcactivity">TBCActivity</string>
-    <string name="password">Password</string>
-    <string name="email">Email</string>
-    <string name="username">Username</string>
-    <string name="price_format">$%1$d</string>
-    <string name="log_out">Log out</string>
 </resources>
