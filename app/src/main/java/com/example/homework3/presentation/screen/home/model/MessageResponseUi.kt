@@ -1,5 +1,5 @@
 package com.example.homework3.presentation.screen.home.model
 
-data class OrderResponseUi (
-    val data:List<OrderUi>
+data class MessageResponseUi (
+    val data:List<MessageUi>
 )

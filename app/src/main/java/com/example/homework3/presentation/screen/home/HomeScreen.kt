@@ -2,19 +2,23 @@ package com.example.homework3.presentation.screen.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.snapping.SnapPosition
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -25,6 +29,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -42,11 +47,19 @@ import com.example.homework3.R
 import com.example.homework3.ui.theme.Radius
 import com.example.homework3.ui.theme.Spacer
 import com.example.homework3.ui.theme.Weight
-import com.example.homework3.presentation.screen.home.model.OrderUi
+import com.example.homework3.presentation.screen.home.model.MessageUi
 import com.example.homework3.presentation.util.CollectSideEffect
 import com.example.homework3.presentation.util.formatDate
 import com.example.homework3.ui.theme.TBCTheme
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
+import com.example.homework3.ui.theme.DarkBlue
+import com.example.homework3.ui.theme.DarkBlueGray
+import com.example.homework3.ui.theme.Red
 
 @Composable
 fun HomeScreen(
@@ -66,302 +79,122 @@ fun HomeScreen(
             }
         }
     }
-
     HomeContent(
         state = state,
         onEvent = viewModel::onEvent
     )
 }
-
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeContent(
     state: HomeState,
     onEvent: (HomeEvent) -> Unit,
 ) {
-    Column(Modifier.padding(Spacer.spacing16)) {
-        Row {
-            Icon(
-                painterResource(R.drawable.group_33077),
-                contentDescription = null,
-                tint = Color.Unspecified
-            )
-            Spacer(Modifier.weight(Weight.weight1))
-            Text(
-                text = stringResource(R.string.my_orders),
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Spacer(Modifier.weight(Weight.weight1))
-            Icon(
-                painterResource(R.drawable.bell_pin),
-                contentDescription = null,
-                tint = Color.Unspecified
-            )
-        }
-        Spacer(Modifier.height(Spacer.spacing24))
-        LazyRow(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(Spacer.spacing24)
-        ) {
-            items(items = state.statuses, key = { it }) { status ->
-                StatusItem(
-                    text = status,
-                    isSelected = status == state.selectedStatus,
-                    onClick = {
-                        onEvent(HomeEvent.OnStatusSelected(status))
-                    }
-                )
-            }
-        }
-        Spacer(Modifier.height(Spacer.spacing24))
-        PullToRefreshBox(
-            isRefreshing = state.isLoading,
-            onRefresh = { onEvent(HomeEvent.Refresh) },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            LazyColumn(
-                Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(Spacer.spacing16)
-            ) {
-                items(
-                    items = state.orders,
-                    key = { it.trackingNumber }
-                ) { order ->
-                    OrderItem(order) {
-                        onEvent(HomeEvent.OnDetailsClick(order.trackingNumber))
-                    }
-                }
-            }
-        }
-
-    }
-    if (state.showBottomSheet) {
-
-        ModalBottomSheet(
-            onDismissRequest = {
-                onEvent(HomeEvent.CloseBottomSheet)
-            }
-        ) {
-
-            BottomSheetContent(
-                state = state,
-                onEvent = onEvent
-            )
-        }
-    }
-}
-
-@Composable
-fun BottomSheetContent(
-    state: HomeState,
-    onEvent: (HomeEvent) -> Unit,
-) {
-
     Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(Spacer.spacing24),
-        verticalArrangement = Arrangement.spacedBy(Spacer.spacing16)
+        modifier = Modifier
+            .fillMaxSize()
+            .background(DarkBlueGray)
     ) {
 
-        Text(
-            text = stringResource(R.string.change_status),
-            style = MaterialTheme.typography.headlineSmall
-        )
-
-        StatusOption(
-            text = stringResource(R.string.delivered),
-            isSelected = state.tempSelectedStatus == stringResource(R.string.delivered)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = Spacer.spacing24, vertical = Spacer.spacing16),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            onEvent(HomeEvent.OnTempStatusSelected("Delivered"))
-        }
-
-        StatusOption(
-            text = stringResource(R.string.canceled),
-            isSelected = state.tempSelectedStatus == stringResource(R.string.canceled)
-        ) {
-            onEvent(HomeEvent.OnTempStatusSelected("Canceled"))
-        }
-
-        OutlinedButton(
-            modifier = Modifier.fillMaxWidth(),
-            enabled = state.tempSelectedStatus.isNotEmpty(),
-            onClick = {
-                onEvent(
-                    HomeEvent.OnStatusChange(
-                        orderId = state.selectedOrder,
-                        newStatus = state.tempSelectedStatus
+            Card(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(Spacer.spacing48),
+                shape = Radius.radius12,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                )
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = Spacer.spacing24),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.path_2),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSecondary
                     )
+
+                    Spacer(modifier = Modifier.width(Spacer.spacing16))
+
+                    Text(
+                        text = "Search",
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.width(Spacer.spacing16))
+            Box(
+                modifier = Modifier
+                    .size(Spacer.spacing48)
+                    .clip(Radius.radius12)
+                    .background(Color(0xFF4BE3A2)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.group_33077),
+                    contentDescription = null,
+                    tint = Color.Unspecified
                 )
             }
+        }
+        Spacer(modifier = Modifier.height(Spacer.spacing24))
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = Spacer.spacing24),
+            verticalArrangement = Arrangement.spacedBy(Spacer.spacing16)
         ) {
-            Text(stringResource(R.string.confirm))
+            items(state.messages) { message ->
+                MessageItem(message)
+            }
         }
     }
 }
 
 @Composable
-fun StatusOption(
-    text: String,
-    isSelected: Boolean,
-    onClick: () -> Unit,
-) {
-    Box(
+fun MessageItem(item: MessageUi){
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(Radius.radius12)
-            .background(
-                if (isSelected)
-                    MaterialTheme.colorScheme.primary
-                else
-                    MaterialTheme.colorScheme.surfaceVariant
+            .padding(vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+            AsyncImage(
+                model = item.image,
+                contentDescription = null,
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(CircleShape),
+                contentScale = ContentScale.Crop
             )
-            .clickable { onClick() }
-            .padding(Spacer.spacing16)
-    ) {
-        Text(
-            text = text,
-            color = if (isSelected)
-                MaterialTheme.colorScheme.onPrimary
-            else
-                MaterialTheme.colorScheme.onBackground
-        )
-    }
-}
 
-
-@Composable
-private fun StatusItem(
-    text: String,
-    isSelected: Boolean,
-    onClick: () -> Unit,
-) {
-    Box(
-        Modifier
-            .clip(Radius.radius30)
-            .background(
-                if (isSelected) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.colorScheme.surfaceVariant
-                }
+        Spacer(modifier = Modifier.width(16.dp))
+        Column {
+            Text(
+                text = item.owner,
+                color = Color.White,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold
             )
-            .clickable { onClick() }
-            .padding(Spacer.spacing16, Spacer.spacing8),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = text,
-            color = if (isSelected) {
-                MaterialTheme.colorScheme.onPrimary
-            } else {
-                MaterialTheme.colorScheme.onBackground
-            },
-            style = MaterialTheme.typography.bodyLarge
-        )
-    }
-}
 
-@Composable
-private fun OrderItem(item: OrderUi, onDetailsClick: () -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = 2.dp
-        ),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.background
-        )
-    ) {
-        Column(
-            Modifier
-                .wrapContentSize()
-                .clip(Radius.radius12)
-                .padding(Spacer.spacing24)
-        ) {
+            Spacer(modifier = Modifier.height(4.dp))
 
-            Row {
-                Text(
-                    text = stringResource(R.string.order, item.orderNumber),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-                Spacer(Modifier.weight(Weight.weight1))
-                Text(
-                    text = formatDate(item.date),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-            }
-            Spacer(Modifier.height(Spacer.spacing16))
-            Row {
-                Text(
-                    text = stringResource(R.string.tracking_number),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onSecondary
-                )
-                Spacer(Modifier.width(Spacer.spacing16))
-                Text(
-                    text = item.trackingNumber,
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-            }
-            Spacer(Modifier.height(Spacer.spacing16))
-            Row {
-                Text(
-                    text = stringResource(R.string.quantity),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onSecondary
-                )
-                Spacer(Modifier.width(Spacer.spacing16))
-                Text(
-                    text = item.quantity.toString(),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-                Spacer(Modifier.weight(Weight.weight1))
-                Text(
-                    text = stringResource(R.string.subtotal),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onSecondary
-                )
-                Spacer(Modifier.width(Spacer.spacing16))
-                Text(
-                    text = stringResource(R.string.subtotal_value, item.subtotal.toString()),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-            }
-            Spacer(Modifier.height(Spacer.spacing16))
-            Row {
-                Text(
-                    text = item.status.uppercase(),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = when (item.status) {
-                        "Pending" -> MaterialTheme.colorScheme.onPrimaryContainer
-                        "Canceled" -> MaterialTheme.colorScheme.secondaryContainer
-                        "Delivered" -> MaterialTheme.colorScheme.primaryContainer
-                        else -> MaterialTheme.colorScheme.onBackground
-                    }
-                )
-                Spacer(Modifier.weight(Weight.weight1))
-                if (item.status == stringResource(R.string.pending)) {
-                    OutlinedButton(
-                        onClick = { onDetailsClick() },
-                        shape = Radius.radius24
-                    ) {
-                        Text(
-                            text = stringResource(R.string.details),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
-                    }
-                }
-
-            }
+            Text(
+                text = item.lastMessage,
+                color = Color.White.copy(alpha = 0.7f),
+                fontSize = 14.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }

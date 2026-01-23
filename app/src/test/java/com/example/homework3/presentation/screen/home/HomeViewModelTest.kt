@@ -1,8 +1,8 @@
 package com.example.homework3.presentation.screen.home
 
 import com.example.homework3.domain.common.Resource
-import com.example.homework3.domain.model.OrderResponse
-import com.example.homework3.domain.usecase.OrderUseCase
+import com.example.homework3.domain.model.MessageResponse
+import com.example.homework3.domain.usecase.MessageUseCase
 import io.mockk.clearAllMocks
 import io.mockk.every
 import io.mockk.mockk
@@ -26,7 +26,7 @@ class HomeViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
 
-    private lateinit var orderUseCase: OrderUseCase
+    private lateinit var orderUseCase: MessageUseCase
     private lateinit var viewModel: HomeViewModel
 
     @Before
@@ -47,7 +47,7 @@ class HomeViewModelTest {
 
     @Test
     fun `when screen starts and loader emitted then loading is true`() = runTest {
-        val flow: Flow<Resource<OrderResponse>> = flow {
+        val flow: Flow<Resource<MessageResponse>> = flow {
             emit(Resource.Loader(true))
         }
         every { orderUseCase() } returns flow
@@ -61,7 +61,7 @@ class HomeViewModelTest {
     @Test
     fun `when error emitted then show error side effect is sent`() = runTest {
         val errorMessage = "Something went wrong"
-        val flow: Flow<Resource<OrderResponse>> = flow {
+        val flow: Flow<Resource<MessageResponse>> = flow {
             emit(Resource.Error(errorMessage))
         }
         every { orderUseCase() } returns flow
@@ -75,14 +75,14 @@ class HomeViewModelTest {
 
     @Test
     fun `when success emitted and status selected then orders are shown`() = runTest {
-        val response = OrderResponse(
+        val response = MessageResponse(
             data = listOf(
                 testOrder("1", "ACTIVE"),
                 testOrder("2", "COMPLETED")
             )
         )
 
-        val flow: Flow<Resource<OrderResponse>> = flow {
+        val flow: Flow<Resource<MessageResponse>> = flow {
             emit(Resource.Success(response))
         }
 
@@ -122,14 +122,14 @@ class HomeViewModelTest {
 
     @Test
     fun `when status selected then orders are filtered`() = runTest {
-        val response = OrderResponse(
+        val response = MessageResponse(
             data = listOf(
                 testOrder("1", "ACTIVE"),
                 testOrder("2", "COMPLETED")
             )
         )
 
-        val flow: Flow<Resource<OrderResponse>> = flow {
+        val flow: Flow<Resource<MessageResponse>> = flow {
             emit(Resource.Success(response))
         }
 

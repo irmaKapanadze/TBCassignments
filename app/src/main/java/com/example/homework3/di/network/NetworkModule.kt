@@ -1,6 +1,6 @@
 package com.example.homework3.di.network
 
-import com.example.homework3.data.remote.service.OrdersService
+import com.example.homework3.data.remote.service.MessagesService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -60,11 +60,11 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideBaseUrl(): String =
-        "https://485f1216-7379-4a58-8f5e-b010fc392fe7.mock.pstmn.io/"
+        "https://c37108e6-8faf-4a15-a91c-7d1bc9b48d8a.mock.pstmn.io/"
 
     @Provides
     @Singleton
-    fun provideClothing(retrofit: Retrofit): OrdersService{
-        return retrofit.create(OrdersService::class.java)
+    fun provideClothing(retrofit: Retrofit): MessagesService{
+        return retrofit.create(MessagesService::class.java)
     }
 }

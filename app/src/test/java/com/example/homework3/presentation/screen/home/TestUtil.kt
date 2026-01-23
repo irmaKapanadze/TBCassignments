@@ -1,12 +1,12 @@
 package com.example.homework3.presentation.screen.home
 
-import com.example.homework3.domain.model.Order
+import com.example.homework3.domain.model.Message
 
 fun testOrder(
     trackingNumber: String,
     status: String,
-): Order {
-    return Order(
+): Message {
+    return Message(
         trackingNumber = trackingNumber,
         status = status,
         date = System.currentTimeMillis(),
