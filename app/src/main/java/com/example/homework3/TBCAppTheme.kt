@@ -4,15 +4,12 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.homework3.presentation.screen.home.HomeScreen
 import com.example.homework3.presentation.screen.login.LogInScreen
+import com.example.homework3.presentation.screen.main.MainScreen
 import com.example.homework3.presentation.screen.menu.MenuScreen
 import com.example.homework3.presentation.screen.register.RegisterScreen
 import com.example.homework3.presentation.screen.splash.SplashScreen
 import kotlinx.serialization.Serializable
-
-@Serializable
-data object HomeRoute
 
 @Serializable
 data object SplashRoute
@@ -26,6 +23,9 @@ data object LogInRoute
 @Serializable
 data object RegisterRoute
 
+@Serializable
+data object MainRoute
+
 @Composable
 fun TBCAppTheme() {
     val navController = rememberNavController()
@@ -33,7 +33,7 @@ fun TBCAppTheme() {
         composable<SplashRoute> {
             SplashScreen(
                 onNavigateMenu = {
-                    navController.navigate(MenuRoute){
+                    navController.navigate(MenuRoute) {
                         popUpTo(SplashRoute) {
                             inclusive = true
                         }
@@ -41,7 +41,7 @@ fun TBCAppTheme() {
                     }
                 },
                 onNavigateHome = {
-                    navController.navigate(HomeRoute){
+                    navController.navigate(MainRoute) {
                         popUpTo(SplashRoute) {
                             inclusive = true
                         }
@@ -50,25 +50,15 @@ fun TBCAppTheme() {
                 }
             )
         }
-        composable<HomeRoute> {
-            HomeScreen(
-                /*onLogOutClick = {
-                navController.navigate(MenuRoute) {
-                    popUpTo(HomeRoute) {
-                        inclusive = true
-                    }
-                    launchSingleTop = true
-                }*/
-            )
-        }
         composable<MenuRoute> {
-            MenuScreen({
-                navController.navigate(LogInRoute)
-            }, {
-                navController.navigate(RegisterRoute)
-            },
+            MenuScreen(
                 {
-                    navController.navigate(HomeRoute)
+                    navController.navigate(LogInRoute)
+                }, {
+                    navController.navigate(RegisterRoute)
+                },
+                {
+                    navController.navigate(MainRoute)
                 }
             )
         }
@@ -88,9 +78,15 @@ fun TBCAppTheme() {
                     navController.popBackStack()
                 },
                 onLogInClick = {
-                    navController.navigate(HomeRoute)
+                    navController.navigate(MainRoute) {
+                        popUpTo(LogInRoute) { inclusive = true }
+                        launchSingleTop = true
+                    }
                 }
             )
+        }
+        composable<MainRoute> {
+            MainScreen()
         }
     }
 }
