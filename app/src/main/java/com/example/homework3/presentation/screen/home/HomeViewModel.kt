@@ -74,10 +74,7 @@ class HomeViewModel @Inject constructor(
 
                     is Resource.Success -> {
                         val remoteOrders = result.data.data.map { it.toUi() }
-                        if (allOrders.isEmpty()) {
-                            allOrders = remoteOrders
-                        }
-
+                        allOrders = remoteOrders
                         updateState {
                             copy(
                                 isLoading = false,

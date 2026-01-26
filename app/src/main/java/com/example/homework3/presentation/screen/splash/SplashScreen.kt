@@ -17,6 +17,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.homework3.R
+import com.example.homework3.presentation.util.CollectSideEffect
 
 @Composable
 fun SplashScreen(
@@ -31,13 +32,14 @@ fun SplashScreen(
             viewModel.onEvent(SplashEvent.OnStopSplash)
         }
     }
-    LaunchedEffect(Unit) {
-        viewModel.sideEffect.collect { effect ->
-            when (effect) {
-                SplashSideEffect.NavigateToHome -> onNavigateHome()
-            }
+    CollectSideEffect(
+        flow = viewModel.sideEffect
+    ) { effect ->
+        when (effect) {
+            SplashSideEffect.NavigateToHome -> onNavigateHome()
         }
     }
+
     SplashContent()
 }
 
