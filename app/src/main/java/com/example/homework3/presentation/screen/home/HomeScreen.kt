@@ -38,6 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.example.homework3.R
 import com.example.homework3.presentation.screen.home.model.TourUi
+import com.example.homework3.presentation.util.CollectSideEffect
 import com.example.homework3.ui.theme.Spacer
 import com.example.homework3.ui.theme.TBCTheme
 import com.example.homework3.ui.theme.Weight
@@ -51,12 +52,21 @@ fun HomeScreen(
     LaunchedEffect(Unit) {
         viewModel.onEvent(HomeEvent.LoadTours)
     }
+    CollectSideEffect(viewModel.sideEffect) { effect ->
+        when (effect) {
+            is HomeSideEffect.ShowError -> {
+                snackBarHostState.showSnackbar(
+                    message = effect.error
+                )
+            }
+        }
+    }
     HomeContent(state)
 }
 
 @Composable
 fun HomeContent(
-    state: HomeState,
+    state: HomeState
 ) {
     Box(Modifier
         .fillMaxSize()
@@ -69,13 +79,14 @@ fun HomeContent(
             Text(
                 text = stringResource(R.string.statistics),
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onPrimary,
+                color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.padding(
                     horizontal = Spacer.spacing24,
                     vertical = Spacer.spacing48
                 )
             )
             val pagerState = rememberPagerState(
+                initialPage = state.currentPage,
                 pageCount = { state.tours.size }
             )
             HorizontalPager(

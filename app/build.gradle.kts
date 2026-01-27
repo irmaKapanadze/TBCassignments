@@ -104,4 +104,5 @@ dependencies {
     testImplementation(kotlin("test"))
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.foundation:foundation")
+    testImplementation("app.cash.turbine:turbine:1.0.0")
 }

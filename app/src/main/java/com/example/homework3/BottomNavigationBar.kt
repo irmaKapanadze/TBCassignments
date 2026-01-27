@@ -51,9 +51,9 @@ fun BottomNavigationBar(
                     topEnd = Spacer.spacing16
                 )
             )
-            .background(MaterialTheme.colorScheme.primary)
+            .background(MaterialTheme.colorScheme.background)
     ) {
-        NavigationBar(containerColor =MaterialTheme.colorScheme.primary ){
+        NavigationBar(containerColor =MaterialTheme.colorScheme.secondaryContainer){
             val currentRoute =
                 navController.currentBackStackEntryAsState().value
                     ?.destination
@@ -85,7 +85,7 @@ fun BottomNavigationBar(
                             Icon(
                                 painter = painterResource(item.iconRes),
                                 contentDescription = null,
-                                tint = if (isSelected) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSecondary
+                                tint = if (isSelected) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSecondary
                             )
                         }
                     },

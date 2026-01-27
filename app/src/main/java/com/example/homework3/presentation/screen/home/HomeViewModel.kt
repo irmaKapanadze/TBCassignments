@@ -16,7 +16,8 @@ class HomeViewModel @Inject constructor(
 
     override fun onEvent(event: HomeEvent) {
         when (event) {
-            HomeEvent.LoadTours -> loadTours()
+            is HomeEvent.LoadTours -> loadTours()
+            is HomeEvent.OnPageChanged ->updateState{copy(currentPage=event.page)}
         }
     }
 
