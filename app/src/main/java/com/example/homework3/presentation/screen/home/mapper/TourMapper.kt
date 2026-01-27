@@ -5,6 +5,7 @@ import com.example.homework3.presentation.screen.home.model.TourUi
 
 fun Tour.toUi(): TourUi {
     return TourUi(
+        this.title,
         this.location,
         this.number,
         this.photo,

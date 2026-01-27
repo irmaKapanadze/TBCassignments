@@ -12,4 +12,5 @@ object Spacer {
     val spacing48 = 48.dp
     val spacing182 = 182.dp
     val spacing336 =336.dp
+    val spacing500 =500.dp
 }

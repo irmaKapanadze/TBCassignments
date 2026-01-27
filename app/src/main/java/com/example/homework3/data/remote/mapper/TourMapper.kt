@@ -5,6 +5,7 @@ import com.example.homework3.domain.model.Tour
 
 fun TourDto.toDomain(): Tour {
     return Tour(
+        this.title,
         this.location,
         this.number,
         this.photo,

@@ -1,6 +1,7 @@
 package com.example.homework3.domain.model
 
 data class Tour(
+    val title:String,
     val location: String,
     val number: Int,
     val photo: String,

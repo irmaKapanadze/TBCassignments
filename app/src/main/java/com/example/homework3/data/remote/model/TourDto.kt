@@ -4,6 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class TourDto(
+    val title:String,
     val location: String,
     val number: Int,
     val photo: String,

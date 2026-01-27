@@ -103,4 +103,5 @@ dependencies {
     testImplementation("io.mockk:mockk:1.13.10")
     testImplementation(kotlin("test"))
     implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.foundation:foundation")
 }
