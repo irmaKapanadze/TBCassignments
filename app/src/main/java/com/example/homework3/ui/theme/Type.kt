@@ -25,8 +25,9 @@ val TBCTypography = Typography(
         fontFamily = FontFamily(Font(R.font.product_sans))
     ),
     bodyLarge = TextStyle(
-        fontSize = 16.sp,
-        fontWeight = FontWeight.Normal
+        fontSize = 24.sp,
+        fontWeight = FontWeight.W700,
+        fontFamily = FontFamily(Font(R.font.sfrprodisplay))
     ),
     bodyMedium = TextStyle(
         fontSize = 13.sp,

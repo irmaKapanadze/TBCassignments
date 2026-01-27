@@ -5,6 +5,7 @@ import androidx.compose.ui.unit.dp
 object Spacer {
     val spacing4 = 4.dp
     val spacing8 = 8.dp
+    val spacing10 = 10.dp
     val spacing16 = 16.dp
     val spacing24 = 24.dp
     val spacing32 = 32.dp

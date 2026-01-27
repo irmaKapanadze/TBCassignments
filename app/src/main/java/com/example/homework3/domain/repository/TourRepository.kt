@@ -1,9 +1,9 @@
 package com.example.homework3.domain.repository
 
 import com.example.homework3.domain.common.Resource
-import com.example.homework3.domain.model.OrderResponse
+import com.example.homework3.domain.model.Tour
 import kotlinx.coroutines.flow.Flow
 
-interface OrderRepository {
-    fun getOrders(): Flow<Resource<OrderResponse>>
+interface TourRepository {
+    fun getTours(): Flow<Resource<List<Tour>>>
 }

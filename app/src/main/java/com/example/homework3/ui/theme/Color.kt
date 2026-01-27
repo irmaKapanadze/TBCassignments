@@ -9,6 +9,7 @@ val LightGray = Color(0xFF9E9E9E)
 val Green=Color(0xFF45E1A1)
 val Orange = Color(0xFFFF9800)
 val Red = Color(0xFFE53935)
+val BlueGray900 = Color(0xFF22343C)
 val AppColors = lightColorScheme(
     background = White,
     onBackground = Black,
@@ -20,6 +21,6 @@ val AppColors = lightColorScheme(
     secondary = Black,
     onSecondary = LightGray,
     surfaceVariant = Color.Transparent,
-    secondaryContainer = Red
+    secondaryContainer = BlueGray900
 )
 

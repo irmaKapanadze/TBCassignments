@@ -9,7 +9,7 @@ import com.example.homework3.presentation.screen.home.HomeScreen
 import com.example.homework3.presentation.screen.splash.SplashScreen
 import kotlinx.serialization.Serializable
 @Serializable
-data object HomeRoute
+data object HomeRootRoute
 
 @Serializable
 data object SplashRoute
@@ -23,7 +23,7 @@ fun TBCAppTheme(
         composable<SplashRoute> {
             SplashScreen(
                 onNavigateHome = {
-                    navController.navigate(HomeRoute) {
+                    navController.navigate(HomeRootRoute) {
                         popUpTo(SplashRoute) {
                             inclusive = true
                         }
@@ -32,8 +32,8 @@ fun TBCAppTheme(
                 }
             )
         }
-        composable<HomeRoute> {
-            HomeScreen(snackbarHostState = snackbarHostState)
+        composable<HomeRootRoute> {
+            HomeRootNavigation(snackBarHostState = snackbarHostState)
         }
     }
 }
