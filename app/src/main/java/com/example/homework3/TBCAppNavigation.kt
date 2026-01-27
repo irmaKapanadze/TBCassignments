@@ -5,8 +5,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.homework3.presentation.screen.login.LogInScreen
-import com.example.homework3.presentation.screen.main.MainScreen
 import com.example.homework3.presentation.screen.menu.MenuScreen
+import com.example.homework3.presentation.screen.main.MainScreen
 import com.example.homework3.presentation.screen.register.RegisterScreen
 import com.example.homework3.presentation.screen.splash.SplashScreen
 import kotlinx.serialization.Serializable
@@ -25,6 +25,7 @@ data object RegisterRoute
 
 @Serializable
 data object MainRoute
+
 
 @Composable
 fun TBCAppTheme() {
@@ -78,7 +79,7 @@ fun TBCAppTheme() {
                     navController.popBackStack()
                 },
                 onLogInClick = {
-                    navController.navigate(MainRoute) {
+                   navController.navigate(MainRoute) {
                         popUpTo(LogInRoute) { inclusive = true }
                         launchSingleTop = true
                     }

@@ -20,7 +20,7 @@ val TBCTypography = Typography(
         fontFamily = FontFamily(Font(R.font.comfortaa_light))
     ),
     bodyLarge = TextStyle(
-        fontSize = 13.sp,
+        fontSize = 16.sp,
         fontWeight = FontWeight.Normal
     ),
     labelLarge = TextStyle(
