@@ -1,6 +1,7 @@
 package com.example.homework3.presentation.screen.profile
 
 import android.content.Context
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -48,9 +49,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.core.content.FileProvider
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.example.homework3.R
@@ -58,9 +61,6 @@ import com.example.homework3.ui.theme.Radius
 import com.example.homework3.ui.theme.Spacer
 import com.example.homework3.ui.theme.TBCTheme
 import com.example.homework3.ui.theme.Weight
-import android.net.Uri
-import androidx.compose.ui.platform.LocalContext
-import androidx.core.content.FileProvider
 import java.io.File
 
 @Composable
@@ -68,24 +68,14 @@ fun ProfileScreen(
     viewModel: ProfileViewModel= hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
-    var cameraImageUri by remember { mutableStateOf<Uri?>(null) }
     val context = LocalContext.current
-    val imagePickerLauncher =
-        rememberLauncherForActivityResult(
-            contract = ActivityResultContracts.GetContent()
-        ) { uri ->
-            uri?.let {
-                viewModel.onEvent(ProfileEvent.OnImageSelected(it))
-            }
-        }
+    var pendingCameraUri: Uri? by remember { mutableStateOf(null) }
     val cameraLauncher =
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.TakePicture()
         ) { success ->
             if (success) {
-                cameraImageUri?.let {
-                    viewModel.onEvent(ProfileEvent.OnImageSelected(it))
-                }
+                viewModel.onEvent(ProfileEvent.OnImageSelected(Uri.EMPTY))
             }
         }
     val cameraPermissionLauncher =
@@ -94,24 +84,31 @@ fun ProfileScreen(
         ) { granted ->
             if (granted) {
                 viewModel.onEvent(ProfileEvent.OnCameraPermissionGranted)
-            } else {
-                viewModel.onEvent(ProfileEvent.OnCameraPermissionDenied)
             }
         }
-
+    val imagePickerLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.GetContent()
+        ) { uri ->
+            uri?.let {
+                viewModel.onEvent(ProfileEvent.OnImageSelected(it))
+            }
+        }
     LaunchedEffect(Unit) {
         viewModel.sideEffect.collect { effect ->
             when (effect) {
                 ProfileSideEffect.OpenGallery -> {
                     imagePickerLauncher.launch("image/*")
                 }
-
                 ProfileSideEffect.OpenCamera -> {
                     val uri = createImageUri(context)
-                    cameraImageUri = uri
+                    viewModel.onEvent(ProfileEvent.OnCameraUriPrepared(uri))
                     cameraLauncher.launch(uri)
                 }
-                ProfileSideEffect.RequestCameraPermission -> TODO()
+
+                ProfileSideEffect.RequestCameraPermission -> {
+                    cameraPermissionLauncher.launch(android.Manifest.permission.CAMERA)
+                }
             }
         }
     }
@@ -167,8 +164,8 @@ fun ProfileContent(state: ProfileState, onEvent: (ProfileEvent) -> Unit){
             )
             Spacer(modifier = Modifier.width(Spacer.spacing32))
             BasicTextField(
-                value = "",
-                onValueChange = {},
+                value = state.firstName,
+                onValueChange = {onEvent(ProfileEvent.OnFirstNameChanged(it))},
                 singleLine = true,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(
                     color = MaterialTheme.colorScheme.onBackground
@@ -208,8 +205,8 @@ fun ProfileContent(state: ProfileState, onEvent: (ProfileEvent) -> Unit){
             )
             Spacer(modifier = Modifier.width(Spacer.spacing32))
             BasicTextField(
-                value = "",
-                onValueChange = {},
+                value = state.lastName,
+                onValueChange = {onEvent(ProfileEvent.OnLastNameChanged(it))},
                 singleLine = true,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(
                     color = MaterialTheme.colorScheme.onBackground
@@ -288,7 +285,6 @@ fun ProfileContent(state: ProfileState, onEvent: (ProfileEvent) -> Unit){
                     TextButton(
                         onClick = {
                             val selectedDateMillis = datePickerState.selectedDateMillis
-                            // აქ მიიღებ არჩეულ თარიღს
                             showDatePicker = false
                         }
                     ) {
@@ -482,6 +478,82 @@ fun ProfileContent(state: ProfileState, onEvent: (ProfileEvent) -> Unit){
             )
         }
     }
+    if (state.showImagePickerDialog) {
+        ImagePickerBottomSheet(
+            onGalleryClick = {
+                onEvent(ProfileEvent.OnGallerySelected)
+            },
+            onCameraClick = {
+                onEvent(ProfileEvent.OnCameraSelected)
+            },
+            onDismiss = {
+                onEvent(ProfileEvent.OnDialogDismiss)
+            }
+        )
+    }
+
+}
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ImagePickerBottomSheet(
+    onGalleryClick: () -> Unit,
+    onCameraClick: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    androidx.compose.material3.ModalBottomSheet(
+        onDismissRequest = onDismiss
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = Spacer.spacing16)
+        ) {
+
+            BottomSheetItem(
+                text = "Choose from gallery",
+                onClick = onGalleryClick
+            )
+
+            BottomSheetItem(
+                text = "Take photo",
+                onClick = onCameraClick
+            )
+
+            BottomSheetItem(
+                text = "Cancel",
+                onClick = onDismiss
+            )
+            Spacer(modifier = Modifier.height(Spacer.spacing8))
+        }
+    }
+}
+@Composable
+fun BottomSheetItem(
+    text: String,
+    onClick: () -> Unit
+) {
+    Text(
+        text = text,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(
+                vertical = Spacer.spacing16,
+                horizontal = Spacer.spacing24
+            ),
+        style = MaterialTheme.typography.bodyLarge
+    )
+}
+fun createImageUri(context: Context): Uri {
+    val file = File(
+        context.cacheDir,
+        "camera_${System.currentTimeMillis()}.jpg"
+    )
+    return FileProvider.getUriForFile(
+        context,
+        "${context.packageName}.fileprovider",
+        file
+    )
 }
 
 @Composable
@@ -510,21 +582,7 @@ fun GenderSegment(
                 MaterialTheme.colorScheme.onBackground
         )
     }
-
 }
-fun createImageUri(context: Context): Uri {
-    val imageFile = File(
-        context.cacheDir,
-        "camera_${System.currentTimeMillis()}.jpg"
-    )
-
-    return FileProvider.getUriForFile(
-        context,
-        "${context.packageName}.fileprovider",
-        imageFile
-    )
-}
-
 
 
 @Preview
