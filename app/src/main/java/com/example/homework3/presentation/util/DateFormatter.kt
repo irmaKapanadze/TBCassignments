@@ -1,12 +1,12 @@
 package com.example.homework3.presentation.util
 
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
-fun formatDate(millis: Long): String {
-    return SimpleDateFormat(
-        "dd/MM/yyyy",
-        Locale.getDefault()
-    ).format(Date(millis))
+fun formatDate(timeMillis: Long): String {
+    val formatter = DateTimeFormatter.ofPattern("d MMMM 'at' h:mm a")
+    return Instant.ofEpochMilli(timeMillis)
+        .atZone(ZoneId.systemDefault())
+        .format(formatter)
 }

@@ -1,6 +1,7 @@
 package com.example.homework3.presentation.screen.splash
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -18,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.homework3.R
 import com.example.homework3.presentation.util.CollectSideEffect
+import com.example.homework3.ui.theme.theme.LocalColors
 
 @Composable
 fun SplashScreen(
@@ -32,21 +34,18 @@ fun SplashScreen(
             viewModel.onEvent(SplashEvent.OnStopSplash)
         }
     }
-    CollectSideEffect(
-        flow = viewModel.sideEffect
-    ) { effect ->
+    viewModel.sideEffect.CollectSideEffect { effect ->
         when (effect) {
             SplashSideEffect.NavigateToHome -> onNavigateHome()
         }
     }
-
     SplashContent()
 }
 
 @Composable
 fun SplashContent(){
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().background(LocalColors.current.background),
         contentAlignment = Alignment.Center
     ) {
         Image(

@@ -3,4 +3,8 @@
     <string name="title_activity_tbcactivity">TBCActivity</string>
     <string name="statistics">Statistics</string>
     <string name="price">$%1$s</string>
+    <string name="likes">%1$s Likes</string>
+    <string name="comments">%1$s Comments</string>
+    <string name="share">Share</string>
+    <string name="write_comment">Write a comment</string>
 </resources>

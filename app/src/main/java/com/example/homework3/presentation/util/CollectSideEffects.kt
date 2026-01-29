@@ -8,17 +8,15 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.Flow
 
 @Composable
-fun <T> CollectSideEffect(
-    flow: Flow<T>,
+fun <T> Flow<T>.CollectSideEffect(
+    lifecycleState: Lifecycle.State = Lifecycle.State.STARTED,
     action: suspend (T) -> Unit,
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    LaunchedEffect(lifecycleOwner, flow) {
-        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            flow.collect { value ->
-                action(value)
-            }
+    LaunchedEffect(this, lifecycleOwner) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(lifecycleState) {
+            collect { action(it) }
         }
     }
 }

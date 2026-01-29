@@ -2,5 +2,8 @@
 <!-- Base application theme. -->
 <resources>
     <style name="Theme.Homework3"
-        parent="Theme.MaterialComponents.DayNight.NoActionBar"/>
+        parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+    </style>
+
 </resources>

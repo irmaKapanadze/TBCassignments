@@ -1,7 +1,8 @@
 package com.example.homework3.di.network
 
 import com.example.homework3.BuildConfig
-import com.example.homework3.data.remote.service.ToursService
+import com.example.homework3.data.remote.service.post.PostService
+import com.example.homework3.data.remote.service.story.StoryService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -56,7 +57,13 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideTourService(retrofit: Retrofit): ToursService{
-        return retrofit.create(ToursService::class.java)
+    fun provideTourService(retrofit: Retrofit): StoryService{
+        return retrofit.create(StoryService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun providePostService(retrofit: Retrofit): PostService {
+        return retrofit.create(PostService::class.java)
     }
 }
