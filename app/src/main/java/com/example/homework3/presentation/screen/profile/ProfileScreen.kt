@@ -57,10 +57,10 @@ import androidx.core.content.FileProvider
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.example.homework3.R
-import com.example.homework3.ui.theme.Radius
-import com.example.homework3.ui.theme.Spacer
+import com.example.homework3.ui.theme.util.Radius
+import com.example.homework3.ui.theme.util.Spacer
 import com.example.homework3.ui.theme.TBCTheme
-import com.example.homework3.ui.theme.Weight
+import com.example.homework3.ui.theme.util.Weight
 import java.io.File
 
 @Composable

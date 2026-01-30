@@ -1,4 +1,4 @@
-package com.example.homework3.ui.theme
+package com.example.homework3.ui.theme.util
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
