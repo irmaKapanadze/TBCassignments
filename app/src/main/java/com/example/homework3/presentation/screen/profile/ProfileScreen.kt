@@ -69,7 +69,6 @@ fun ProfileScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
-    var pendingCameraUri: Uri? by remember { mutableStateOf(null) }
     val cameraLauncher =
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.TakePicture()

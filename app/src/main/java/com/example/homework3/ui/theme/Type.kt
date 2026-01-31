@@ -8,7 +8,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.homework3.R
 
-val TBCTypography = Typography(
+val Typography = Typography(
     headlineLarge = TextStyle(
         fontSize = 48.sp,
         fontWeight = FontWeight.SemiBold,

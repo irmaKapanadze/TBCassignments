@@ -42,6 +42,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.homework3.R
 import com.example.homework3.ui.theme.Black
 import com.example.homework3.ui.theme.TBCTheme
+import com.example.homework3.ui.theme.local_theme.LocalTBCColors
 
 @Composable
 fun LogInScreen(
@@ -77,6 +78,7 @@ fun LogInScreen(
         { viewModel.onEvent(LogInEvent.OnBackButtonClick) },
         { viewModel.onEvent(LogInEvent.OnLogInButtonClick(state.email, state.password)) },
         state = state,
+        //onEvent gadaawode rogorc punckia!!!!!
         onEmailChanged = { email -> viewModel.onEvent(LogInEvent.OnEmailChange(email)) },
         onPasswordChanged = { password -> viewModel.onEvent(LogInEvent.OnPasswordChange(password)) },
         onIconClick = { viewModel.onEvent(LogInEvent.PasswordVisibilityChange(!state.isPasswordVisible)) }
@@ -95,7 +97,7 @@ fun LogInContent(
     Column(
         Modifier
             .fillMaxSize()
-            .background(White)
+            .background(LocalTBCColors.current.background)
             .padding(24.dp, 48.dp)
     ) {
         IconButton(

@@ -1,4 +1,57 @@
 package com.example.homework3.ui.theme.local_theme
 
-class TBCAppTypography {
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.example.homework3.R
+
+val main_font = FontFamily(
+    Font(R.font.comfortaa_light, FontWeight.Light),
+    Font(R.font.comfortaa_regular, FontWeight.Normal),
+    Font(R.font.comfortaa_bold, FontWeight.Bold)
+)
+
+
+data class TBCTypography(
+    val headlineLarge: TextStyle,
+    val headlineMedium: TextStyle,
+    val bodyLarge: TextStyle,
+    val labelLarge: TextStyle,
+)
+
+
+val TBCAppTypography = TBCTypography(
+    headlineLarge = TextStyle(
+        fontFamily = main_font,
+        fontSize = 34.sp,
+        fontWeight = FontWeight.SemiBold,
+        lineHeight = 40.sp
+    ),
+    headlineMedium = TextStyle(
+        fontFamily = main_font,
+        fontSize = 22.sp,
+        fontWeight = FontWeight.Normal,
+        lineHeight = 28.sp
+    ),
+
+    bodyLarge = TextStyle(
+        fontFamily = main_font,
+        fontSize = 16.sp,
+        fontWeight = FontWeight.Normal,
+        lineHeight = 22.sp
+    ),
+
+    labelLarge = TextStyle(
+        fontFamily = main_font,
+        fontSize = 14.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = 0.6.sp
+    )
+)
+
+val LocalTBCTypography = staticCompositionLocalOf<TBCTypography> {
+    error("TBCTypography not provided")
 }
