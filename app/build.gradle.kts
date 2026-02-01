@@ -31,7 +31,7 @@ android {
             buildConfigField(
                 "String",
                 "BASE_URL",
-                "\"https://03056980-b9f0-4a60-a0d0-6f1f2917e929.mock.pstmn.io/\""
+                "\"https://14ed6061-2128-4b21-86a7-4d47c2b0f948.mock.pstmn.io/\""
             )
         }
         release {
@@ -43,7 +43,7 @@ android {
             buildConfigField(
                 "String",
                 "BASE_URL",
-                "\"https://03056980-b9f0-4a60-a0d0-6f1f2917e929.mock.pstmn.io/\""
+                "\"https://14ed6061-2128-4b21-86a7-4d47c2b0f948.mock.pstmn.io/\""
             )
         }
     }
