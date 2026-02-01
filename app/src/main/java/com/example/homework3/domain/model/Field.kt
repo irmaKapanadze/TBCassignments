@@ -1,11 +1,11 @@
 package com.example.homework3.domain.model
 
-data class Field (
+data class Field(
     val fieldId: Int,
 
     val hint: String,
 
-    val fieldType: FieldType,
+    val fieldType: String,
 
     val keyboard: String? = null,
 
@@ -13,5 +13,5 @@ data class Field (
 
     val isActive: Boolean,
 
-    val icon: String? = null
+    val icon: String? = null,
 )

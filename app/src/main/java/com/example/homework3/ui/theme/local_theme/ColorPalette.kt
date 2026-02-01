@@ -1,7 +1,9 @@
-package com.example.homework3.ui.theme.theme
+package com.example.homework3.ui.theme.local_theme
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import com.example.homework3.ui.theme.Black
+import com.example.homework3.ui.theme.White
 
 val LocalColors = staticCompositionLocalOf<ColorScheme> {
     error("LocalColors not provided")

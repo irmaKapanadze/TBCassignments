@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.homework3.R
 import com.example.homework3.presentation.util.CollectSideEffect
-import com.example.homework3.ui.theme.theme.LocalColors
+import com.example.homework3.ui.theme.local_theme.LocalColors
 
 @Composable
 fun SplashScreen(

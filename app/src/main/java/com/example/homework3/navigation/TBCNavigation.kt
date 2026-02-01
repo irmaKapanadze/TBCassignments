@@ -6,12 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.homework3.presentation.screen.favorites.navigation.FavoritesTabRoute
-import com.example.homework3.presentation.screen.favorites.navigation.favoritesNavGraph
 import com.example.homework3.presentation.screen.home.navigation.HomeTabRoute
 import com.example.homework3.presentation.screen.home.navigation.homeNavGraph
-import com.example.homework3.presentation.screen.messages.navigation.MessagesTabRoute
-import com.example.homework3.presentation.screen.messages.navigation.messagesNavGraph
 import com.example.homework3.presentation.screen.splash.navigation.SplashRoute
 import com.example.homework3.presentation.screen.splash.navigation.splashNavGraph
 
@@ -23,26 +19,16 @@ fun TBCAppTheme() {
     val currentRoute = backStackEntry.value?.destination?.route
 
     val showBottomBar = currentRoute in listOf(
-        HomeTabRoute::class.qualifiedName,
-        MessagesTabRoute::class.qualifiedName,
-        FavoritesTabRoute::class.qualifiedName
+        HomeTabRoute::class.qualifiedName
     )
 
-    Scaffold(
-        bottomBar = {
-            if (showBottomBar) {
-                BottomNavigationBar(navController)
-            }
-        }
-    ) {
+    Scaffold() {
         NavHost(
             navController = navController,
             startDestination = SplashRoute
         ) {
             splashNavGraph(navController)
             homeNavGraph()
-            messagesNavGraph()
-            favoritesNavGraph()
         }
     }
 }

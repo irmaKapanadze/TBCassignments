@@ -2,86 +2,92 @@ package com.example.homework3.presentation.screen.home
 
 import androidx.lifecycle.viewModelScope
 import com.example.homework3.domain.common.Resource
-import com.example.homework3.domain.usecase.post.PostUseCase
-import com.example.homework3.domain.usecase.story.StoryUseCase
+import com.example.homework3.domain.usecase.field.FieldUseCase
+import com.example.homework3.domain.usecase.field_validate.SubmitFieldsUseCase
 import com.example.homework3.presentation.common.BaseViewModel
-import com.example.homework3.presentation.screen.home.mapper.post.toPresentation
-import com.example.homework3.presentation.screen.home.mapper.story.toPresentation
+import com.example.homework3.presentation.screen.home.mapper.toPresentation
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    val storyUseCase: StoryUseCase,
-    val postUseCase: PostUseCase,
+    val fieldUseCase: FieldUseCase,
+    val submitFieldsUseCase: SubmitFieldsUseCase
 ) : BaseViewModel<HomeState, HomeEvent, HomeSideEffect>(HomeState()) {
     override fun onEvent(event: HomeEvent) {
         when (event) {
-            HomeEvent.LoadScreen -> loadScreen()
-            is HomeEvent.OnCommentChange -> updateState{copy(comment=event.comment)}
+            is HomeEvent.LoadScreen -> loadScreen()
+            is HomeEvent.OnFieldValueChange -> onFieldValueChange(event.fieldId,event.value)
+            is HomeEvent.OnSubmit -> submit()
         }
     }
 
     private fun loadScreen() {
         viewModelScope.launch {
-            postUseCase().collect { result ->
+            fieldUseCase().collect { result ->
                 when (result) {
                     is Resource.Loader -> {
-                        updateState {
-                            copy(isLoading = result.isLoading)
-                        }
+                        updateState { copy(isLoading = result.isLoading) }
                     }
 
                     is Resource.Success -> {
                         updateState {
                             copy(
                                 isLoading = false,
-                                posts = result.data.map { it.toPresentation() }
+                                fieldGroups = result.data.map { groups ->
+                                    groups.map {
+                                        it.toPresentation()
+                                    }
+                                }
                             )
                         }
                     }
 
                     is Resource.Error -> {
-                        updateState {
-                            copy(
-                                isLoading = false
-                            )
-                        }
-                        emitSideEffect(HomeSideEffect.ShowError(result.errorMessage))
-                    }
-                }
-            }
-        }
-        viewModelScope.launch {
-            storyUseCase().collect { result ->
-                when (result) {
-                    is Resource.Loader -> {
-                        updateState {
-                            copy(isLoading = result.isLoading)
-                        }
-                    }
-
-                    is Resource.Success -> {
-                        updateState {
-                            copy(
-                                isLoading = false,
-                                stories = result.data.map { it.toPresentation() }
-                            )
-                        }
-                    }
-
-                    is Resource.Error -> {
-                        updateState {
-                            copy(
-                                isLoading = false
-                            )
-                        }
+                        updateState { copy(isLoading = false) }
                         emitSideEffect(HomeSideEffect.ShowError(result.errorMessage))
                     }
                 }
             }
         }
     }
+
+    private fun onFieldValueChange(fieldId: Int, value: String) {
+        updateState{
+            copy(
+                values = values + (fieldId to value)
+            )
+        }
+    }
+
+    private fun submit() {
+        val result = submitFieldsUseCase(
+            fieldGroups = state.value.fieldGroups.map { group ->
+                group.map { it.toDomain() }
+            },
+            values = state.value.values
+        )
+
+        when (result) {
+            is Resource.Success -> {
+                val container = result.data
+                // აქ უკვე ყველაფერი სწორია
+                // შეგიძლია:
+                // - გააგზავნო სერვერზე
+                // - ან უბრალოდ ჩათვალო წარმატებად
+            }
+
+            is Resource.Error -> {
+                emitSideEffect(
+                    HomeSideEffect.ShowError(result.errorMessage)
+                )
+            }
+
+            else -> Unit
+        }
+    }
+
+
 }
 

@@ -1,6 +1,6 @@
-package com.example.homework3.ui.theme.theme
+package com.example.homework3.ui.theme
 
-import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -8,37 +8,29 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.homework3.R
 
-val LocalTypography = staticCompositionLocalOf<Typography> {
-    error("LocalTypography not provided")
-}
-
-object Typography {
-    val headlineLarge = TextStyle(
+val TBCTypography = Typography(
+    headlineLarge = TextStyle(
         fontSize = 48.sp,
         fontWeight = FontWeight.SemiBold,
         fontFamily = FontFamily(Font(R.font.comfortaa_regular))
-    )
-
-    val headlineMedium = TextStyle(
+    ),
+    headlineMedium = TextStyle(
         fontSize = 36.sp,
         fontWeight = FontWeight.SemiBold,
-        fontFamily = FontFamily(Font(R.font.comfortaa_regular))
-    )
-
-    val headlineSmall = TextStyle(
+        fontFamily = FontFamily(Font(R.font.comfortaa_regular)),
+    ),
+    headlineSmall = TextStyle(
         fontSize = 18.sp,
         fontWeight = FontWeight.W700,
         fontFamily = FontFamily(Font(R.font.product_sans))
-    )
-
-    val bodyLarge = TextStyle(
-        fontSize = 24.sp,
+    ),
+    bodyLarge = TextStyle(
+        fontSize = 18.sp,
         fontWeight = FontWeight.W700,
         fontFamily = FontFamily(Font(R.font.sfrprodisplay))
+    ),
+    bodyMedium = TextStyle(
+        fontSize = 16.sp,
+        fontWeight = FontWeight.W700
     )
-
-    val bodyMedium = TextStyle(
-        fontSize = 13.sp,
-        fontWeight = FontWeight.Normal
-    )
-}
+)

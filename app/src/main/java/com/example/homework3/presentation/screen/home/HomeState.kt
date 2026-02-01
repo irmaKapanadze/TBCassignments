@@ -1,11 +1,9 @@
 package com.example.homework3.presentation.screen.home
 
-import com.example.homework3.presentation.screen.home.model.post.PostUi
-import com.example.homework3.presentation.screen.home.model.story.StoryUi
+import com.example.homework3.presentation.screen.home.model.field.FieldUi
 
 data class HomeState (
-    val stories: List<StoryUi> = emptyList(),
-    val posts: List<PostUi> = emptyList(),
     val isLoading:Boolean =false,
-    val comment:String=""
+    val fieldGroups: List<List<FieldUi>> = emptyList(),
+    val values: Map<Int, String> = emptyMap()
 )

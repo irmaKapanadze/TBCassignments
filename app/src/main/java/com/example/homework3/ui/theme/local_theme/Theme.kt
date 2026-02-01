@@ -1,4 +1,4 @@
-package com.example.homework3.ui.theme.theme
+package com.example.homework3.ui.theme.local_theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable

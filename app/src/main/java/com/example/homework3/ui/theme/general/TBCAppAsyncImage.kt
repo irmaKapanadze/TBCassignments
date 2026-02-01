@@ -8,7 +8,7 @@ import coil.compose.AsyncImage
 import com.example.homework3.R
 
 @Composable
-fun AppAsyncImage(
+fun TBCAppAsyncImage(
     model: Any?,
     modifier: Modifier = Modifier,
 ) {

@@ -2,7 +2,6 @@ package com.example.homework3.data.remote.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import com.example.homework3.domain.model.FieldType
 
 @Serializable
 data class FieldDto(
@@ -12,9 +11,9 @@ data class FieldDto(
     val hint: String,
 
     @SerialName("field_type")
-    val fieldType: FieldType,
+    val fieldType: String,
 
-    val keyboard: String? = null,
+    val keyboard: String?=null,
 
     val required: Boolean,
 
