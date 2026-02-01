@@ -19,6 +19,7 @@ data class TBCTypography(
     val headlineLarge: TextStyle,
     val headlineMedium: TextStyle,
     val bodyLarge: TextStyle,
+    val bodyMedium: TextStyle,
     val labelLarge: TextStyle,
 )
 
@@ -40,8 +41,14 @@ val TBCAppTypography = TBCTypography(
     bodyLarge = TextStyle(
         fontFamily = main_font,
         fontSize = 16.sp,
-        fontWeight = FontWeight.Normal,
+        fontWeight = FontWeight.Bold,
         lineHeight = 22.sp
+    ),
+
+    bodyMedium = TextStyle(
+        fontFamily = main_font,
+        fontSize = 14.sp,
+        fontWeight = FontWeight.Bold
     ),
 
     labelLarge = TextStyle(

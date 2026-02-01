@@ -35,10 +35,11 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.homework3.ui.theme.TBCTheme
 import com.example.homework3.ui.theme.local_theme.LocalTBCColors
 import com.example.homework3.ui.theme.local_theme.LocalTBCTypography
-import com.example.homework3.ui.theme.util.AppButtonType
-import com.example.homework3.ui.theme.util.TBCAppButton
-import com.example.homework3.ui.theme.util.TBCAppCircularProgress
-import com.example.homework3.ui.theme.util.TBCAppGoogleButton
+import com.example.homework3.ui.theme.util.components.AppButtonType
+import com.example.homework3.ui.theme.util.Spacer
+import com.example.homework3.ui.theme.util.components.TBCAppButton
+import com.example.homework3.ui.theme.util.components.TBCAppCircularProgress
+import com.example.homework3.ui.theme.util.components.TBCAppGoogleButton
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
@@ -52,19 +53,24 @@ fun MenuScreen(
     viewModel: MenuViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+
     val context = LocalContext.current
+
     val googleClient = rememberGoogleSignInClient(context)
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
         val data = result.data ?: return@rememberLauncherForActivityResult
         val task = GoogleSignIn.getSignedInAccountFromIntent(data)
+
         try {
             val account = task.getResult(ApiException::class.java)
             val idToken = account.idToken
 
             if (!idToken.isNullOrEmpty()) {
-                viewModel.onEvent(MenuEvent.OnGoogleRegisterClick(idToken))
+                viewModel.onEvent(
+                    MenuEvent.OnGoogleRegisterClick(idToken)
+                )
             }
         } catch (e: ApiException) {
             Toast.makeText(
@@ -74,6 +80,7 @@ fun MenuScreen(
             ).show()
         }
     }
+
     LaunchedEffect(Unit) {
         viewModel.sideEffect.collect { effect ->
             when (effect) {
@@ -96,20 +103,21 @@ fun MenuScreen(
             }
         }
     }
+
     MenuContent(
-        onLoginClick = { viewModel.onEvent(MenuEvent.OnLogInClick) },
-        onRegisterClick = { viewModel.onEvent(MenuEvent.OnRegisterClick) },
-        onGoogleRegisterClick = { launcher.launch(googleClient.signInIntent) },
-        state = state
+        onEvent = viewModel::onEvent,
+        state = state,
+        onGoogleClick = {
+            launcher.launch(googleClient.signInIntent)
+        }
     )
 }
 
 @Composable
 private fun MenuContent(
-    onLoginClick: () -> Unit,
-    onRegisterClick: () -> Unit,
-    onGoogleRegisterClick: () -> Unit,
+    onEvent: (MenuEvent) -> Unit,
     state: MenuState,
+    onGoogleClick: () -> Unit,
 ) {
     Box {
         Column(
@@ -119,6 +127,7 @@ private fun MenuContent(
                 .padding(24.dp)
         ) {
             Spacer(modifier = Modifier.weight(1f))
+
             Row(
                 Modifier
                     .offset((0).dp, (-32).dp)
@@ -132,67 +141,78 @@ private fun MenuContent(
                         modifier = Modifier.wrapContentSize()
                     )
                 }
+
                 Spacer(modifier = Modifier.width(24.dp))
+
                 Text(
                     text = stringResource(R.string.application_name),
                     style = LocalTBCTypography.current.headlineLarge,
                     color = LocalTBCColors.current.onBackground
                 )
             }
+
             Spacer(modifier = Modifier.weight(1f))
-            Spacer(modifier = Modifier.height(16.dp))
+
+  //          Spacer(modifier = Modifier.height(Spacer.spacing16))
+
             Row(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 TBCAppButton(
                     text = stringResource(R.string.login),
-                    onClick = onLoginClick,
+                    onClick = { onEvent(MenuEvent.OnLogInClick) },
                     type = AppButtonType.Outlined,
                     modifier = Modifier
                         .height(52.dp)
                         .weight(1f)
                 )
 
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(Spacer.spacing8))
+
                 TBCAppButton(
                     text = stringResource(R.string.register),
-                    onClick = onRegisterClick,
+                    onClick = { onEvent(MenuEvent.OnRegisterClick) },
                     type = AppButtonType.Outlined,
                     modifier = Modifier
                         .height(52.dp)
                         .weight(1f)
                 )
             }
-                Spacer(modifier = Modifier.height(16.dp))
+
+            Spacer(modifier = Modifier.height(Spacer.spacing16))
+
             TBCAppGoogleButton(
                 text = stringResource(R.string.google_sign_up),
-                onClick = onGoogleRegisterClick,
+                onClick = {
+                    onGoogleClick()
+                },
                 modifier = Modifier.fillMaxWidth()
             )
 
         }
-            if (state.isLoading) {
-                TBCAppCircularProgress(Modifier.align(Alignment.Center))
-            }
-        }
-    }
 
-    @Composable
-    fun rememberGoogleSignInClient(context: Context): GoogleSignInClient {
-        val gso = remember {
-            GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                .requestIdToken(context.getString(R.string.default_web_client_id))
-                .requestEmail()
-                .build()
+        if (state.isLoading) {
+            TBCAppCircularProgress(Modifier.align(Alignment.Center))
         }
-        return remember { GoogleSignIn.getClient(context, gso) }
     }
+}
+
+@Composable
+fun rememberGoogleSignInClient(context: Context): GoogleSignInClient {
+    val gso = remember {
+        GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(context.getString(R.string.default_web_client_id))
+            .requestEmail()
+            .build()
+    }
+    return remember { GoogleSignIn.getClient(context, gso) }
+}
 
 
 @Composable
 @Preview(showBackground = true)
 fun MenuScreenPreview() {
     TBCTheme {
-        MenuContent(onLoginClick = {}, {}, {}, MenuState())
+        MenuContent({ }, MenuState(), {})
     }
 }

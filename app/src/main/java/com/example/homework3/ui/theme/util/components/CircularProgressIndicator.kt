@@ -1,4 +1,4 @@
-package com.example.homework3.ui.theme.util
+package com.example.homework3.ui.theme.util.components
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator

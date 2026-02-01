@@ -1,5 +1,6 @@
 package com.example.homework3.presentation.screen.profile
 
+import android.Manifest
 import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -7,52 +8,44 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.VerticalDivider
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
@@ -60,15 +53,22 @@ import com.example.homework3.R
 import com.example.homework3.ui.theme.util.Radius
 import com.example.homework3.ui.theme.util.Spacer
 import com.example.homework3.ui.theme.TBCTheme
-import com.example.homework3.ui.theme.util.Weight
+import com.example.homework3.ui.theme.local_theme.LocalTBCColors
+import com.example.homework3.ui.theme.local_theme.LocalTBCTypography
+import com.example.homework3.ui.theme.util.components.AppButtonType
+import com.example.homework3.ui.theme.util.components.DatePickerRow
+import com.example.homework3.ui.theme.util.components.TBCAppButton
+import com.example.homework3.ui.theme.util.components.ThinTBCAppTextField
 import java.io.File
 
 @Composable
 fun ProfileScreen(
-    viewModel: ProfileViewModel= hiltViewModel()
+    viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+
     val context = LocalContext.current
+
     val cameraLauncher =
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.TakePicture()
@@ -77,6 +77,7 @@ fun ProfileScreen(
                 viewModel.onEvent(ProfileEvent.OnImageSelected(Uri.EMPTY))
             }
         }
+
     val cameraPermissionLauncher =
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.RequestPermission()
@@ -85,6 +86,7 @@ fun ProfileScreen(
                 viewModel.onEvent(ProfileEvent.OnCameraPermissionGranted)
             }
         }
+
     val imagePickerLauncher =
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.GetContent()
@@ -93,12 +95,14 @@ fun ProfileScreen(
                 viewModel.onEvent(ProfileEvent.OnImageSelected(it))
             }
         }
+
     LaunchedEffect(Unit) {
         viewModel.sideEffect.collect { effect ->
             when (effect) {
                 ProfileSideEffect.OpenGallery -> {
                     imagePickerLauncher.launch("image/*")
                 }
+
                 ProfileSideEffect.OpenCamera -> {
                     val uri = createImageUri(context)
                     viewModel.onEvent(ProfileEvent.OnCameraUriPrepared(uri))
@@ -106,377 +110,235 @@ fun ProfileScreen(
                 }
 
                 ProfileSideEffect.RequestCameraPermission -> {
-                    cameraPermissionLauncher.launch(android.Manifest.permission.CAMERA)
+                    cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
                 }
             }
         }
     }
-    ProfileContent(state,onEvent = viewModel::onEvent)
+
+    ProfileContent(state, onEvent = viewModel::onEvent)
 }
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfileContent(state: ProfileState, onEvent: (ProfileEvent) -> Unit){
-    var showDatePicker by remember { mutableStateOf(false) }
-    val datePickerState = rememberDatePickerState()
+fun ProfileContent(state: ProfileState, onEvent: (ProfileEvent) -> Unit) {
 
     Column(
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .background(LocalTBCColors.current.background)
             .padding(
-                top = Spacer.spacing24,
-                start = Spacer.spacing16,
-                end = Spacer.spacing16,
-                bottom = Spacer.spacing24
+                top = Spacer.spacing64,
+                start = Spacer.spacing24,
+                end = Spacer.spacing24,
+                bottom = Spacer.spacing48
             )
     ) {
-        AsyncImage(
-            model = state.profilePhotoUrl,
-            modifier = Modifier
-                .size(Spacer.spacing100)
-                .clip(CircleShape)
-                .align(Alignment.CenterHorizontally),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            placeholder = painterResource(R.mipmap.user),
-            error = painterResource(R.mipmap.user),
-            fallback = painterResource(R.mipmap.user)
-
-        )
         Spacer(modifier = Modifier.height(Spacer.spacing16))
-        Row(
-            Modifier
-                .align(Alignment.CenterHorizontally)
-                .clickable { onEvent(ProfileEvent.OnEditProfilePictureClick) }) {
-            Text(
-                text = stringResource(R.string.edit_profile_picture),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSecondary
-            )
-        }
-        Spacer(modifier = Modifier.height(Spacer.spacing32))
-        Row {
-            Text(
-                stringResource(R.string.first_name),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Spacer(modifier = Modifier.width(Spacer.spacing32))
-            BasicTextField(
-                value = state.firstName,
-                onValueChange = {onEvent(ProfileEvent.OnFirstNameChanged(it))},
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(
-                    color = MaterialTheme.colorScheme.onBackground
-                ),
-                decorationBox = { innerTextField ->
-                    Column {
-                        Row(Modifier.fillMaxWidth()) {
-                            Box(
-                                modifier = Modifier.weight(Weight.weight1)
-                            ) {
-                                innerTextField()
-                            }
-                            Icon(
-                                painter = painterResource(R.drawable.pencil_edit_button_svgrepo_com),
-                                modifier = Modifier.size(
-                                    Spacer.spacing16
-                                ),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSecondary
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(Spacer.spacing8))
-                        HorizontalDivider(
-                            thickness = Spacer.spacing1_2,
-                            color = MaterialTheme.colorScheme.outline
-                        )
-                    }
-                }
-            )
-        }
-        Spacer(modifier = Modifier.height(Spacer.spacing32))
-        Row {
-            Text(
-                stringResource(R.string.last_name),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Spacer(modifier = Modifier.width(Spacer.spacing32))
-            BasicTextField(
-                value = state.lastName,
-                onValueChange = {onEvent(ProfileEvent.OnLastNameChanged(it))},
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(
-                    color = MaterialTheme.colorScheme.onBackground
-                ),
-                decorationBox = { innerTextField ->
-                    Column {
-                        Row(Modifier.fillMaxWidth()) {
-                            Box(
-                                modifier = Modifier.weight(Weight.weight1)
-                            ) {
-                                innerTextField()
-                            }
-                            Icon(
-                                painter = painterResource(R.drawable.pencil_edit_button_svgrepo_com),
-                                modifier = Modifier.size(
-                                    Spacer.spacing16
-                                ),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSecondary
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(Spacer.spacing8))
-                        HorizontalDivider(
-                            thickness = Spacer.spacing1_2,
-                            color = MaterialTheme.colorScheme.outline
-                        )
-                    }
-                }
-            )
-        }
-        Spacer(modifier = Modifier.height(Spacer.spacing32))
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(
-                    width = Spacer.spacing1_2,
-                    color = MaterialTheme.colorScheme.outline,
-                    shape = RoundedCornerShape(Spacer.spacing12)
-                )
-                .padding(vertical = Spacer.spacing8, horizontal = Spacer.spacing16),
-            contentAlignment = Alignment.Center
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Date of Birth",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
 
-                Spacer(modifier = Modifier.weight(Weight.weight1))
-
-                Text(
-                    text = stringResource(R.string.date_format),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                Spacer(modifier = Modifier.width(Spacer.spacing16))
-
-                Icon(
-                    imageVector = Icons.Default.DateRange,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.clickable {
-                        showDatePicker = true
-                    }
-                )
-            }
-        }
-        if (showDatePicker) {
-            DatePickerDialog(
-                onDismissRequest = { showDatePicker = false },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            val selectedDateMillis = datePickerState.selectedDateMillis
-                            showDatePicker = false
-                        }
-                    ) {
-                        Text("OK")
-                    }
-                },
-                dismissButton = {
-                    TextButton(
-                        onClick = { showDatePicker = false }
-                    ) {
-                        Text("Cancel")
-                    }
-                }
-            ) {
-                DatePicker(
-                    state = datePickerState
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(Spacer.spacing32))
         Text(
-            text = "Gender",
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onBackground
+            text = stringResource(R.string.profile),
+            style = LocalTBCTypography.current.headlineLarge,
+            color = LocalTBCColors.current.onBackground
         )
-        Spacer(modifier = Modifier.height(Spacer.spacing16))
+
+        Spacer(modifier = Modifier.height(Spacer.spacing32))
+
         Box(
+            contentAlignment = Alignment.Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(Spacer.spacing48)
-                .clip(Radius.radius12)
-                .border(
-                    width = Spacer.spacing1,
-                    color = MaterialTheme.colorScheme.outline,
-                    shape = Radius.radius12
-                )
+                .wrapContentHeight()
         ) {
-            Row(
-                modifier = Modifier.fillMaxSize()
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(500.dp),
+
+                shape = Radius.radius16,
+
+                colors = CardDefaults.cardColors(
+                    containerColor = LocalTBCColors.current.surface
+                ),
+
+                elevation = CardDefaults.cardElevation(
+                    defaultElevation = 6.dp
+                )
             ) {
-                GenderSegment(
-                    text = "Male",
-                    selected = true,
-                    modifier = Modifier.weight(Weight.weight1)
-                )
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(vertical = 64.dp, horizontal = 16.dp)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 18.dp)
+                            .clickable { onEvent(ProfileEvent.OnEditProfilePictureClick) },
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.edit_profile_picture),
+                            style = LocalTBCTypography.current.bodyLarge,
+                            color = LocalTBCColors.current.accent
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(Spacer.spacing16))
+                    Row(
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            stringResource(R.string.first_name),
+                            style = LocalTBCTypography.current.bodyMedium,
+                            color = LocalTBCColors.current.onBackground
+                        )
 
-                VerticalDivider()
+                        Spacer(modifier = Modifier.width(Spacer.spacing16))
 
-                GenderSegment(
-                    text = "Female",
-                    selected = false,
-                    modifier = Modifier.weight(Weight.weight1)
-                )
+                        ThinTBCAppTextField(
+                            value = state.firstName,
+                            onValueChange = { onEvent(ProfileEvent.OnFirstNameChanged(it)) },
+                            placeholder = stringResource(R.string.first_name)
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(Spacer.spacing16))
+                    Row(
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            stringResource(R.string.last_name),
+                            style = LocalTBCTypography.current.bodyMedium,
+                            color = LocalTBCColors.current.onBackground
+                        )
+
+                        Spacer(modifier = Modifier.width(Spacer.spacing16))
+
+                        ThinTBCAppTextField(
+                            value = state.lastName,
+                            onValueChange = { onEvent(ProfileEvent.OnFirstNameChanged(it)) },
+                            placeholder = stringResource(R.string.last_name)
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(Spacer.spacing16))
+
+                    DatePickerRow(
+                        label = "Date of birth",
+                        valueText = "14/11/2006",
+                        onClick = { }
+                    )
+
+                    Spacer(modifier = Modifier.height(Spacer.spacing32))
+
+                    SexSelector(
+                        selected = Sex.FEMALE,
+                        onSelected = { }
+                    )
+
+                    Spacer(modifier = Modifier.height(Spacer.spacing32))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.height),
+                                style = LocalTBCTypography.current.bodyMedium,
+                                color = LocalTBCColors.current.onBackground
+                            )
+
+                            Spacer(modifier = Modifier.height(Spacer.spacing8))
+
+                            ThinTBCAppTextField(
+                                value = "",
+                                onValueChange = { },
+                                placeholder = stringResource(R.string.height_placeholder),
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.weight),
+                                style = LocalTBCTypography.current.bodyMedium,
+                                color = LocalTBCColors.current.onBackground
+                            )
+
+                            Spacer(modifier = Modifier.height(Spacer.spacing8))
+
+                            ThinTBCAppTextField(
+                                value = "",
+                                onValueChange = { },
+                                placeholder = stringResource(R.string.weight_placeholder),
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                    }
+
+
+                }
             }
-        }
-        Spacer(modifier = Modifier.height(Spacer.spacing32))
-        Row {
-            Text(
-                stringResource(R.string.weight),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Spacer(modifier = Modifier.width(Spacer.spacing32))
-            BasicTextField(
-                value = "",
-                onValueChange = {},
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(
-                    color = MaterialTheme.colorScheme.onBackground
-                ),
-                decorationBox = { innerTextField ->
-                    Column {
-                        Row(Modifier.fillMaxWidth()) {
-                            Box(
-                                modifier = Modifier.weight(Weight.weight1)
-                            ) {
-                                innerTextField()
-                            }
-                            Icon(
-                                painter = painterResource(R.drawable.pencil_edit_button_svgrepo_com),
-                                modifier = Modifier.size(
-                                    Spacer.spacing16
-                                ),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSecondary
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(Spacer.spacing8))
-                        HorizontalDivider(
-                            thickness = Spacer.spacing1_2,
-                            color = MaterialTheme.colorScheme.outline
-                        )
-                    }
-                }
+            AsyncImage(
+                model = state.profilePhotoUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                placeholder = painterResource(R.mipmap.user),
+                error = painterResource(R.mipmap.user),
+                fallback = painterResource(R.mipmap.user),
+                modifier = Modifier
+                    .size(Spacer.spacing100)
+                    .offset(0.dp, (-240).dp)
+                    .clip(CircleShape)
+                    .border(
+                        3.dp,
+                        LocalTBCColors.current.accent,
+                        CircleShape
+                    )
             )
         }
-        Spacer(modifier = Modifier.height(Spacer.spacing32))
-        Row {
-            Text(
-                stringResource(R.string.height),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Spacer(modifier = Modifier.width(Spacer.spacing32))
-            BasicTextField(
-                value = "",
-                onValueChange = {},
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(
-                    color = MaterialTheme.colorScheme.onBackground
-                ),
-                decorationBox = { innerTextField ->
-                    Column {
-                        Row(Modifier.fillMaxWidth()) {
-                            Box(
-                                modifier = Modifier.weight(Weight.weight1)
-                            ) {
-                                innerTextField()
-                            }
-                            Icon(
-                                painter = painterResource(R.drawable.pencil_edit_button_svgrepo_com),
-                                modifier = Modifier.size(
-                                    Spacer.spacing16
-                                ),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSecondary
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(Spacer.spacing8))
-                        HorizontalDivider(
-                            thickness = Spacer.spacing1_2,
-                            color = MaterialTheme.colorScheme.outline
-                        )
-                    }
-                }
-            )
-        }
-        Spacer(modifier = Modifier.height(Spacer.spacing48))
-        Button(
+
+        Spacer(modifier = Modifier.height(Spacer.spacing24))
+
+
+        TBCAppButton(
+            text = stringResource(R.string.save_changes),
+            type = AppButtonType.Outlined,
+            modifier = Modifier.fillMaxWidth(),
             onClick = {
-            },
-            modifier = Modifier
-                .height(Spacer.spacing48)
-                .fillMaxWidth(),
-            shape = Radius.radius4,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary
-            )
-        ) {
-            Text(
-                stringResource(R.string.save_changes),
-                style=MaterialTheme.typography.bodyLarge,
-                color = White
-            )
-        }
+
+            }
+        )
+
         Spacer(modifier = Modifier.height(Spacer.spacing16))
-        Button(
+
+        TBCAppButton(
+            text = stringResource(R.string.log_out),
+            type = AppButtonType.Outlined,
+            modifier = Modifier.fillMaxWidth(),
             onClick = {
-            },
-            modifier = Modifier
-                .height(Spacer.spacing48)
-                .fillMaxWidth(),
-            shape = Radius.radius4,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary
-            )
-        ) {
-            Text(
-                stringResource(R.string.delete_account),
-                style=MaterialTheme.typography.bodyLarge,
-                color = White
-            )
-        }
+
+            }
+        )
+
         Spacer(modifier = Modifier.height(Spacer.spacing16))
-        Button(
+
+        TBCAppButton(
+            text = stringResource(R.string.delete_account),
+            modifier = Modifier.fillMaxWidth(),
+            type = AppButtonType.Outlined,
             onClick = {
-            },
-            modifier = Modifier
-                .height(Spacer.spacing48)
-                .fillMaxWidth(),
-            shape = Radius.radius4,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color.Black
-            )
-        ) {
-            Text(
-                stringResource(R.string.log_out),
-                style=MaterialTheme.typography.bodyLarge,
-                color = White
-            )
-        }
+
+            }
+        )
     }
+
     if (state.showImagePickerDialog) {
         ImagePickerBottomSheet(
             onGalleryClick = {
@@ -490,16 +352,16 @@ fun ProfileContent(state: ProfileState, onEvent: (ProfileEvent) -> Unit){
             }
         )
     }
-
 }
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ImagePickerBottomSheet(
     onGalleryClick: () -> Unit,
     onCameraClick: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
-    androidx.compose.material3.ModalBottomSheet(
+    ModalBottomSheet(
         onDismissRequest = onDismiss
     ) {
         Column(
@@ -526,10 +388,11 @@ fun ImagePickerBottomSheet(
         }
     }
 }
+
 @Composable
 fun BottomSheetItem(
     text: String,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     Text(
         text = text,
@@ -543,6 +406,7 @@ fun BottomSheetItem(
         style = MaterialTheme.typography.bodyLarge
     )
 }
+
 fun createImageUri(context: Context): Uri {
     val file = File(
         context.cacheDir,
@@ -555,36 +419,72 @@ fun createImageUri(context: Context): Uri {
     )
 }
 
+enum class Sex {
+    MALE, FEMALE
+}
+
 @Composable
-fun GenderSegment(
-    text: String,
-    selected: Boolean,
+fun SexSelector(
+    selected: Sex,
+    onSelected: (Sex) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(
-                color = if (selected)
-                    MaterialTheme.colorScheme.primary
-                else
-                    MaterialTheme.colorScheme.surface
-            ),
-        contentAlignment = Alignment.Center
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodyLarge,
-            color = if (selected)
-                MaterialTheme.colorScheme.onPrimary
-            else
-                MaterialTheme.colorScheme.onBackground
+        SexItem(
+            text = "Male",
+            selected = selected == Sex.MALE,
+            onClick = { onSelected(Sex.MALE) },
+            modifier = Modifier.weight(1f)
+        )
+
+        SexItem(
+            text = "Female",
+            selected = selected == Sex.FEMALE,
+            onClick = { onSelected(Sex.FEMALE) },
+            modifier = Modifier.weight(1f)
         )
     }
 }
 
+@Composable
+private fun SexItem(
+    text: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val background =
+        if (selected) LocalTBCColors.current.onBackground
+        else Color.Transparent
 
-@Preview
+    val textColor =
+        if (selected) LocalTBCColors.current.background
+        else LocalTBCColors.current.onBackground
+
+    val borderColor =
+        if (selected) Color.Transparent
+        else LocalTBCColors.current.border
+
+    Box(
+        modifier = modifier
+            .height(44.dp)
+            .background(background, CircleShape)
+            .border(1.dp, borderColor, CircleShape)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            style = LocalTBCTypography.current.bodyLarge,
+            color = textColor
+        )
+    }
+}
+
+//@Preview
 @Composable
 fun ProfileScreenPreview() {
     TBCTheme {

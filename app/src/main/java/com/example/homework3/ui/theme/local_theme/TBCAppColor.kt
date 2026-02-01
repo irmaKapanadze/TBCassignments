@@ -13,7 +13,8 @@ data class TBCAppColors(
     val textPrimary: Color,
     val textSecondary: Color,
     val border: Color,
-    val accent: Color
+    val accent: Color,
+    val avatarBorder:Color
 )
 
 val LightAppColors = TBCAppColors(
@@ -25,7 +26,8 @@ val LightAppColors = TBCAppColors(
     textPrimary = Color(0xFF111111),
     textSecondary = Color(0xFF6E6E6E),
     border = Color(0xFFE0E0E0),
-    accent = Color(0xFF6650a4)
+    accent = Color(0xFF6650a4),
+    avatarBorder = Color(0xFFD6D6D6)
 )
 
 val DarkAppColors = TBCAppColors(
@@ -37,7 +39,8 @@ val DarkAppColors = TBCAppColors(
     textPrimary = Color(0xFFF2F6F7),
     textSecondary = Color(0xFFB6C2C9),
     border = Color(0xFF3A4A52),
-    accent = Color(0xFF4FB3BF)
+    accent = Color(0xFF4FB3BF),
+    avatarBorder = Color(0xFF3A3A3A)
 )
 
 val LocalTBCColors = staticCompositionLocalOf<TBCAppColors> {

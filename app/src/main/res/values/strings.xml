@@ -26,4 +26,6 @@
     <string name="log_out">Log out</string>
     <string name="delete_account">Delete account</string>
     <string name="date_format">DD / MM / YYYY</string>
+    <string name="height_placeholder">170cm</string>
+    <string name="weight_placeholder">60kg</string>
 </resources>

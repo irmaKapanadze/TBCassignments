@@ -1,9 +1,10 @@
 package com.example.homework3.navigation
 
-import androidx.compose.foundation.layout.padding
+import android.annotation.SuppressLint
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.getValue
+import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
@@ -20,16 +21,19 @@ import com.example.homework3.presentation.screen.profile.navigation.profileNavGr
 @Serializable
 data object MainRoute
 
+@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun TBCAppTheme() {
     val navController = rememberNavController()
 
-    val showBottomBar =
-        navController
-            .currentBackStackEntryAsState()
-            .value
-            ?.destination
-            ?.route == ProfileRoute::class.simpleName
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+
+    val showBottomBar = navBackStackEntry
+        ?.destination
+        ?.hierarchy
+        ?.any { it.route == ProfileRoute::class.qualifiedName } == true
+
+
 
     Scaffold(
         bottomBar = {
@@ -37,11 +41,10 @@ fun TBCAppTheme() {
                 BottomBar(navController)
             }
         }
-    ) { padding ->
+    ) {
         NavHost(
             navController = navController,
-            startDestination = SplashRoute,
-            modifier = Modifier.padding(padding)
+            startDestination = SplashRoute
         ) {
             splashNavGraph(navController)
             menuNavGraph(navController)
