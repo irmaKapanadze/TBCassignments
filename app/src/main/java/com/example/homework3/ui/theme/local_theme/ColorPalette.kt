@@ -17,7 +17,9 @@ data class ColorScheme(
     val secondary: Color,
     val surfaceVariant: Color,
     val onSecondary: Color,
-    val secondaryContainer:Color
+    val secondaryContainer:Color,
+    val accent1:Color,
+    val accent2:Color
 )
 
 val DarkColors = ColorScheme(
@@ -28,7 +30,9 @@ val DarkColors = ColorScheme(
     secondary = Color(0xFF3DD598),
     surfaceVariant = Color.Transparent,
     onSecondary = White,
-    secondaryContainer= Black
+    secondaryContainer= Black,
+    accent1 = Color(0xFF5B7CFA),
+    accent2 = Color(0xFF4FD1A1)
 )
 
 val LightColors = ColorScheme(
@@ -39,6 +43,8 @@ val LightColors = ColorScheme(
     secondary = Color(0xFFF6C1D1),
     surfaceVariant = Color.Transparent,
     onSecondary = White,
-    secondaryContainer=Color(0xFFF6C1D1)
+    secondaryContainer=Color(0xFFF6C1D1),
+    accent1 = Color(0xFF5B7CFA),
+    accent2 = Color(0xFF4FD1A1)
 )
 

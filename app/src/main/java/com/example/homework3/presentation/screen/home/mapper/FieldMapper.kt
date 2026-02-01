@@ -24,6 +24,8 @@ fun FieldUi.toDomain(): Field{
         this.hint,
         this.fieldType.toString().lowercase(),
         this.keyboard.toString().lowercase(),
-
+        this.required,
+        this.isActive,
+        this.icon
     )
 }

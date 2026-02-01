@@ -5,7 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.example.homework3.navigation.TBCAppTheme
-import com.example.homework3.ui.theme.general.AppScaffold
 import com.example.homework3.ui.theme.local_theme.TBCTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -16,9 +15,7 @@ class TBCActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TBCTheme {
-                AppScaffold {
-                    TBCAppTheme()
-                }
+                TBCAppTheme()
             }
         }
     }

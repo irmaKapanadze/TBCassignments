@@ -39,8 +39,8 @@ fun TBCAppGradientButton(
             .background(
                 brush = Brush.horizontalGradient(
                     colors = listOf(
-                        Color(0xFF5B7CFA),
-                        Color(0xFF4FD1A1)
+                        colors.accent1,
+                        colors.accent2
                     )
                 ),
                 shape = Radius.radius32

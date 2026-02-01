@@ -1,7 +1,6 @@
 package com.example.homework3.navigation
 
 import android.annotation.SuppressLint
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -10,6 +9,7 @@ import com.example.homework3.presentation.screen.home.navigation.HomeTabRoute
 import com.example.homework3.presentation.screen.home.navigation.homeNavGraph
 import com.example.homework3.presentation.screen.splash.navigation.SplashRoute
 import com.example.homework3.presentation.screen.splash.navigation.splashNavGraph
+import com.example.homework3.ui.theme.general.TBCAppScaffold
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
@@ -22,7 +22,7 @@ fun TBCAppTheme() {
         HomeTabRoute::class.qualifiedName
     )
 
-    Scaffold() {
+    TBCAppScaffold(navController) {
         NavHost(
             navController = navController,
             startDestination = SplashRoute

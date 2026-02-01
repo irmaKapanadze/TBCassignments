@@ -12,6 +12,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
 
 val LocalSnackbarHostState = compositionLocalOf<SnackbarHostState> {
     error("No SnackbarHostState provided")
@@ -19,10 +20,12 @@ val LocalSnackbarHostState = compositionLocalOf<SnackbarHostState> {
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun AppScaffold(
+fun TBCAppScaffold(
+    navController: NavHostController,
     content: @Composable () -> Unit
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+
     CompositionLocalProvider(
         LocalSnackbarHostState provides snackbarHostState
     ) {
@@ -34,8 +37,9 @@ fun AppScaffold(
                         .windowInsetsPadding(WindowInsets.navigationBars)
                 )
             }
-        ) { padding ->
+        ) {
             content()
         }
     }
 }
+

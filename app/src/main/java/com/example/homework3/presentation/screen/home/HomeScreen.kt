@@ -31,6 +31,9 @@ import com.example.homework3.R
 import com.example.homework3.presentation.screen.home.model.field.FieldType
 import com.example.homework3.presentation.screen.home.model.field.FieldUi
 import com.example.homework3.presentation.screen.home.model.keyboard.Keyboard
+import com.example.homework3.presentation.util.CollectSideEffect
+import com.example.homework3.ui.theme.general.AppLoader
+import com.example.homework3.ui.theme.general.LocalSnackbarHostState
 import com.example.homework3.ui.theme.general.Spacer
 import com.example.homework3.ui.theme.local_theme.LocalColors
 import com.example.homework3.ui.theme.local_theme.LocalTypography
@@ -46,9 +49,20 @@ fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val snackbarHostState = LocalSnackbarHostState.current
+
     LaunchedEffect(Unit) {
         viewModel.onEvent(HomeEvent.LoadScreen)
     }
+
+    viewModel.sideEffect.CollectSideEffect { effect ->
+        when (effect) {
+            is HomeSideEffect.ShowMessage -> {
+                snackbarHostState.showSnackbar(effect.message)
+            }
+        }
+    }
+
     HomeContent(state, viewModel::onEvent)
 }
 
@@ -105,7 +119,7 @@ private fun HomeContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .shadow(3.dp, Radius.radius16, clip = false)
-                        .background(colors.background, Radius.radius16)
+                        .background(colors.primary, Radius.radius16)
                         .padding(24.dp)
                 ) {
                     Column {
@@ -129,18 +143,19 @@ private fun HomeContent(
             }
         }
 
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(vertical = 64.dp, horizontal = 24.dp)
-        ) {
-            TBCAppGradientButton(
-                stringResource(R.string.register),
-                {
-                    onEvent(HomeEvent.OnSubmit)
-                }
+        if (state.isLoading) {
+            AppLoader(
+                modifier = Modifier.size(48.dp).align(Alignment.Center)
             )
         }
+
+        TBCAppGradientButton(
+            text = stringResource(R.string.register),
+            onClick = { onEvent(HomeEvent.OnSubmit) },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(bottom = 32.dp)
+        )
     }
 }
 
@@ -185,7 +200,7 @@ private fun FieldItem(
 @Composable
 private fun HomeScreenPreview() {
     TBCTheme {
-        HomeContent(HomeState(), {})
+        HomeContent(HomeState()) {}
     }
 }
 

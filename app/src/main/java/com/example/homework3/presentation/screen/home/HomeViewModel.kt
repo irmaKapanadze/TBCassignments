@@ -9,6 +9,7 @@ import com.example.homework3.presentation.screen.home.mapper.toPresentation
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.example.homework3.presentation.screen.home.mapper.toDomain
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
@@ -46,7 +47,7 @@ class HomeViewModel @Inject constructor(
 
                     is Resource.Error -> {
                         updateState { copy(isLoading = false) }
-                        emitSideEffect(HomeSideEffect.ShowError(result.errorMessage))
+                        emitSideEffect(HomeSideEffect.ShowMessage(result.errorMessage))
                     }
                 }
             }
@@ -71,23 +72,18 @@ class HomeViewModel @Inject constructor(
 
         when (result) {
             is Resource.Success -> {
-                val container = result.data
-                // აქ უკვე ყველაფერი სწორია
-                // შეგიძლია:
-                // - გააგზავნო სერვერზე
-                // - ან უბრალოდ ჩათვალო წარმატებად
+                emitSideEffect(
+                    HomeSideEffect.ShowMessage("registration successful")
+                )
             }
 
             is Resource.Error -> {
                 emitSideEffect(
-                    HomeSideEffect.ShowError(result.errorMessage)
+                    HomeSideEffect.ShowMessage(result.errorMessage)
                 )
             }
-
-            else -> Unit
+            is Resource.Loader -> Unit
         }
     }
-
-
 }
 
