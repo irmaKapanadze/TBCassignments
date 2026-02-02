@@ -5,11 +5,11 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.homework3.presentation.screen.home.navigation.HomeTabRoute
-import com.example.homework3.presentation.screen.home.navigation.homeNavGraph
-import com.example.homework3.presentation.screen.splash.navigation.SplashRoute
-import com.example.homework3.presentation.screen.splash.navigation.splashNavGraph
-import com.example.homework3.ui.theme.general.TBCAppScaffold
+import com.homework3.core.design.general.TBCAppScaffold
+import com.homework3.feature.field.field.presentation.navigation.HomeTabRoute
+import com.homework3.feature.field.field.presentation.navigation.homeNavGraph
+import com.homework3.feature.splash.presentation.navigation.SplashRoute
+import com.homework3.feature.splash.presentation.navigation.splashNavGraph
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable

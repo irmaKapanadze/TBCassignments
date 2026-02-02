@@ -105,4 +105,10 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.foundation:foundation")
     testImplementation("app.cash.turbine:turbine:1.0.0")
+    implementation(projects.core.data)
+    implementation(projects.core.domain)
+    implementation(projects.core.presentation)
+    implementation(projects.feature.field.presentation)
+    implementation(projects.core.design)
+    implementation(projects.feature.splash.presentation)
 }
